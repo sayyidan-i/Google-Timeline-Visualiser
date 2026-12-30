@@ -586,6 +586,40 @@
   #duel{margin-top:6px}
   .duelrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 9px;border-radius:6px;border:1px solid rgba(140,150,165,.25);margin-top:6px}
   .duelrow b{font-weight:700}
+  /* ---- Custom Studio, Activity Toggles & Strava Overlay Modal ---- */
+  .cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .cust-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}
+  .cust-row label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:0}
+  .cust-checks{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:8px;font-size:11.5px}
+  .cust-checks label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0}
+  .cust-inp{width:100%;font-size:12px;padding:5px 7px;border-radius:6px;border:1px solid rgba(140,150,165,.3);background:rgba(0,0,0,.18);color:inherit}
+  .cust-col{display:flex;align-items:center;gap:6px;font-size:11.5px}
+  .cust-col input[type=color]{width:30px;height:24px;padding:0;border:1px solid rgba(140,150,165,.35);border-radius:4px;background:none;cursor:pointer}
+  .cust-sub{font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.65;margin-top:11px;display:block}
+  .cust-range{width:100%;accent-color:var(--accent,#FF3B30)}
+  .act-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .act-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid rgba(140,150,165,.3);background:rgba(140,150,165,.08);font-family:var(--mono,monospace)}
+  .act-pill b{font-weight:700}
+  .act-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .foot-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(140,150,165,.16);font-size:11.5px}
+  .foot-item:first-child{border-top:0}
+  .foot-item select{font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid rgba(140,150,165,.35);background:rgba(20,24,30,.85);color:#e8eaed}
+  #ovModal{position:fixed;inset:0;z-index:9990;background:rgba(6,8,12,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}
+  #ovModal[hidden]{display:none}
+  .ov-box{width:min(1120px,100%);max-height:94vh;overflow:auto;background:#12151b;color:#e8eaed;border:1px solid rgba(140,150,165,.3);border-radius:12px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .ov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(140,150,165,.2)}
+  .ov-head h3{margin:0;font-size:16px;letter-spacing:.02em}
+  .ov-body{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;margin-top:14px;align-items:start}
+  @media(max-width:780px){.ov-body{grid-template-columns:1fr}}
+  .ov-ctrl label.lbl{display:block;font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin:10px 0 4px}
+  .ov-ctrl select,.ov-ctrl input[type=text]{width:100%;padding:6px 8px;border-radius:6px;border:1px solid rgba(140,150,165,.35);background:#1b2029;color:#e8eaed;font-size:12.5px}
+  .ov-preview{background-image:linear-gradient(45deg,#252a33 25%,transparent 25%),linear-gradient(-45deg,#252a33 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252a33 75%),linear-gradient(-45deg,transparent 75%,#252a33 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;background-color:#1a1e25;border-radius:10px;border:1px solid rgba(140,150,165,.28);padding:10px;display:flex;align-items:center;justify-content:center;min-height:360px;overflow:hidden}
+  #ovCanvas{max-width:100%;max-height:68vh;border-radius:6px;cursor:grab;touch-action:none;display:block}
+  #ovCanvas:active{cursor:grabbing}
+  .ov-btns{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+  .ov-btn-pri{background:#FC4C02;color:#fff;border:0;border-radius:7px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13px}
+  .ov-btn-sec{background:rgba(140,150,165,.15);color:#e8eaed;border:1px solid rgba(140,150,165,.35);border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:12.5px}
+  .ov-btn-pri:hover{filter:brightness(1.08)} .ov-btn-sec:hover{background:rgba(140,150,165,.25)}
 </style>
 <script>(function(){let t="dash";try{t=localStorage.getItem("tx_theme")||"dash"}catch(e){}
 if(!["dash","roadbook","dark"].includes(t))t="dash";
@@ -640,6 +674,19 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
         </div><!--/driveBlock-->
         <p class="hint" id="localHint" hidden>Loading straight from Google Drive is available when you host this tool yourself — grab the <a class="ext" href="https://github.com/jameslashmar/Google-Timeline-Visualiser" target="_blank" rel="noopener">source</a> and run it locally. On the public site, just drop your <code>Timeline.json</code> above.</p>
 
+        <details id="cartoCfg" class="panel" style="margin-top:14px">
+          <summary>CARTO map API key <span class="cnt" id="cartoBadge">not set</span></summary>
+          <div>
+            <p class="hint" style="margin-top:4px">CARTO basemap tiles now require a free API key from <a class="ext" href="https://carto.com/basemaps/apikey/" target="_blank" rel="noopener">carto.com/basemaps/apikey ↗</a> to remove the "API KEY REQUIRED" watermark on the map, ride cards, and flythroughs.</p>
+            <div class="field" style="margin-top:8px"><label for="cartoKey">CARTO Basemaps API key</label><input type="text" id="cartoKey" placeholder="cb1_…" autocomplete="off" spellcheck="false"></div>
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <button type="button" class="export" id="cartoApply" style="flex:1">Apply &amp; reload map</button>
+              <button type="button" class="export" id="cartoClear" style="width:auto;padding-inline:12px">Clear</button>
+            </div>
+            <p class="hint" style="margin-top:6px">Stored locally in your browser (<code>localStorage</code>) and sent only as <code>?key=…</code> to <code>basemaps.cartocdn.com</code>.</p>
+          </div>
+        </details>
+
         <h2 style="margin-top:22px">2 · Pick dates</h2>
         <div class="field"><label for="d1">From</label><input type="date" id="d1" disabled></div>
         <div class="field"><label for="d2">To (inclusive)</label><input type="date" id="d2" disabled></div>
@@ -650,6 +697,122 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
           <button class="chip" data-r="30">Last 30 days</button>
           <button class="chip" data-r="all">Everything</button>
         </div>
+
+        <details id="actFilterCfg" class="panel" style="margin-top:14px" open>
+          <summary>Activity &amp; Data filters <span class="cnt" id="actFilterBadge">clean</span></summary>
+          <div>
+            <div class="cust-checks" style="grid-template-columns:1fr">
+              <label><input type="checkbox" id="fExclVisits" checked> Exclude overnight / long visits (&ge;30m) &amp; drift</label>
+              <label><input type="checkbox" id="fGlitch" checked> Filter WIFI_ONLY / GPS teleport glitches</label>
+              <label><input type="checkbox" id="fAutoValhalla"> Auto Valhalla road-match (off = crisp GPS)</label>
+            </div>
+            <div class="cust-row">
+              <span style="opacity:.75">Glitch max km/h</span>
+              <input type="number" id="fGlitchKmh" class="cust-inp" style="width:74px" min="60" max="300" step="10" value="120">
+            </div>
+            <span class="cust-sub">Include activities on map &amp; stats</span>
+            <div class="cust-checks" style="grid-template-columns:1fr">
+              <label><input type="checkbox" id="fIncRiding" checked> 🏍 Riding / Motorcycle</label>
+              <label><input type="checkbox" id="fIncOnFoot" checked> 🥾 On Foot (Walk / Trek / Run)</label>
+              <label><input type="checkbox" id="fIncOther" checked> 🚗 Other Vehicle (Car / Bus)</label>
+            </div>
+            <div class="cust-row" style="margin-top:10px">
+              <span style="opacity:.75">Privacy blur (start/end)</span>
+              <select id="fPrivacy" class="cust-inp" style="width:92px">
+                <option value="0">Off</option>
+                <option value="250">250 m</option>
+                <option value="500">500 m</option>
+                <option value="1000">1 km</option>
+                <option value="2000">2 km</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <details id="customCfg" class="panel" style="margin-top:10px">
+          <summary>Customize Studio <span class="cnt">colors · duration</span></summary>
+          <div>
+            <span class="cust-sub" style="margin-top:4px">Quick presets</span>
+            <div class="chips" style="margin-top:6px">
+              <button type="button" class="chip" data-preset="touring">Touring ID</button>
+              <button type="button" class="chip" data-preset="strava">Strava</button>
+              <button type="button" class="chip" data-preset="days">Day colors</button>
+              <button type="button" class="chip" data-preset="dash">Default</button>
+            </div>
+            <span class="cust-sub">Route color mode</span>
+            <select id="cRouteMode" class="cust-inp" style="margin-top:4px">
+              <option value="speed">Speed-colored (4 stops)</option>
+              <option value="solid">Single solid color</option>
+              <option value="day">Day-by-day colors</option>
+            </select>
+            <div id="cSolidWrap" class="cust-row" style="display:none">
+              <span>Solid route color</span>
+              <div class="cust-col"><input type="color" id="cSolidColor" value="#FC4C02"></div>
+            </div>
+            <div id="cSpeedWrap">
+              <span class="cust-sub">Speed stops (km/h)</span>
+              <div style="display:flex;gap:4px;margin-top:4px">
+                <input type="number" id="cSp1" class="cust-inp" value="20" min="5" max="120" title="Slow/Medium threshold">
+                <input type="number" id="cSp2" class="cust-inp" value="40" min="10" max="160" title="Medium/Fast threshold">
+                <input type="number" id="cSp3" class="cust-inp" value="60" min="20" max="220" title="Fast/Very Fast threshold">
+              </div>
+            </div>
+            <div class="cust-grid">
+              <div class="cust-col"><input type="color" id="cFootColor" value="#38BDF8"><span>On-foot</span></div>
+              <div class="cust-col"><input type="color" id="cCardAccent" value="#FF3B30"><span>Accent</span></div>
+              <div class="cust-col"><input type="color" id="cCardBg" value="#0A0A0B"><span>Card BG</span></div>
+              <div class="cust-col"><input type="color" id="cCardFg" value="#E8EAED"><span>Card text</span></div>
+            </div>
+            <div class="cust-checks" style="margin-top:6px">
+              <label><input type="checkbox" id="cFootDash" checked> Dashed on-foot</label>
+              <label><input type="checkbox" id="cLineGlow"> Route glow</label>
+            </div>
+            <span class="cust-sub">Line thickness (<span id="cLineWVal">1.0</span>&times;)</span>
+            <input type="range" id="cLineW" class="cust-range" min="0.5" max="3.0" step="0.1" value="1.0">
+            <span class="cust-sub">Card basemap</span>
+            <select id="cBasemap" class="cust-inp" style="margin-top:4px">
+              <option value="theme">Follow theme</option>
+              <option value="dark_all">Dark (Night)</option>
+              <option value="rastertiles/voyager">Light (Road / Voyager)</option>
+              <option value="none">No map (solid BG)</option>
+            </select>
+            <span class="cust-sub">Card title &amp; eyebrow</span>
+            <input type="text" id="cEyebrow" class="cust-inp" placeholder="TIMELINE ROADBOOK" maxlength="36" style="margin-top:4px">
+            <input type="text" id="cTitle" class="cust-inp" placeholder="Auto date range" maxlength="44" style="margin-top:4px">
+            <span class="cust-sub">Show on cards / video</span>
+            <div class="cust-checks">
+              <label><input type="checkbox" id="cShowWeather" checked> Weather</label>
+              <label><input type="checkbox" id="cShowCities" checked> City labels</label>
+              <label><input type="checkbox" id="cShowActStrip" checked> Activity strip</label>
+              <label><input type="checkbox" id="cShowCredit" checked> Map credit</label>
+              <label><input type="checkbox" id="cShowAvg" checked> Avg speed</label>
+              <label><input type="checkbox" id="cShowMax" checked> Max speed</label>
+              <label><input type="checkbox" id="cShowElev" checked> Elevation</label>
+              <label><input type="checkbox" id="cShowBends" checked> Bends</label>
+              <label><input type="checkbox" id="cShowTwist" checked> Twistiness</label>
+            </div>
+            <span class="cust-sub">Flythrough video duration</span>
+            <div class="chips" style="margin-top:4px">
+              <button type="button" class="chip" data-dur="0">Auto</button>
+              <button type="button" class="chip" data-dur="10">10s</button>
+              <button type="button" class="chip" data-dur="15">15s</button>
+              <button type="button" class="chip" data-dur="30">30s</button>
+              <button type="button" class="chip" data-dur="45">45s</button>
+              <button type="button" class="chip" data-dur="60">60s</button>
+            </div>
+            <div class="cust-grid">
+              <div><span style="font-size:10.5px;opacity:.7">Draw (s): <b id="cDrawVal">Auto</b></span><input type="range" id="cFlyDraw" class="cust-range" min="0" max="90" step="1" value="0"></div>
+              <div><span style="font-size:10.5px;opacity:.7">Hold (s): <b id="cHoldVal">3.5</b></span><input type="range" id="cFlyHold" class="cust-range" min="1" max="10" step="0.5" value="3.5"></div>
+            </div>
+            <span class="cust-sub">Flythrough background / format</span>
+            <select id="cFlyBg" class="cust-inp" style="margin-top:4px">
+              <option value="map">Real map (MP4 single-file)</option>
+              <option value="chroma">Green Screen #00FF00 (CapCut)</option>
+              <option value="black">Solid Black (Screen blend)</option>
+            </select>
+            <button type="button" class="export" id="cReset" style="margin-top:10px">↺ Reset Customize Studio</button>
+          </div>
+        </details>
 
         <h2 style="margin-top:22px">3 · Export</h2>
         <div class="btns">
@@ -684,6 +847,7 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
             <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           </button>
         </div>
+        <button class="export" id="openOverlayBtn" disabled style="margin-top:8px;border-color:#FC4C02;color:#FC4C02;font-weight:700">✦ Strava Overlay &amp; Photo Studio <span class="fmt">PNG / PHOTO</span></button>
         <div class="field" style="margin-top:16px"><label>Compare another rider <span style="opacity:.6">(GPX / CSV)</span></label>
           <button class="export" id="addRider" disabled>＋ Add rider track</button>
           <input type="file" id="riderFile" accept=".gpx,.csv" hidden>
@@ -711,6 +875,8 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
           <div class="stat a-route"><div class="v" id="sBends">—</div><div class="k">bends detected (L/R)</div></div>
           <div class="stat a-rose"><div class="v" id="sTwist">—</div><div class="k" id="sTwistK">twistiness</div></div>
         </div>
+        <div id="actBreakdown" class="act-strip" hidden></div>
+        <details id="footWrap" class="panel" hidden><summary>On-foot / Trekking / Running segments <span class="cnt" id="footN"></span></summary><div id="footList"></div></details>
         <div class="refinebar">
           <button id="matchBtn" class="mini" type="button" title="Snap track to OSM road geometry for accurate bend counts">⌖ match to roads</button>
           <button id="bestBtn" class="mini" type="button" disabled title="Frame the twistiest ~10 km of the ride">◎ best 10 km</button>
@@ -741,18 +907,206 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
   </div>
 </div>
 
+<!-- Strava-style Transparent Overlay & Photo Compositor Modal -->
+<div id="ovModal" hidden role="dialog" aria-modal="true" aria-label="Strava Overlay and Photo Studio">
+  <div class="ov-box">
+    <div class="ov-head">
+      <h3>✦ Strava Overlay &amp; Photo Studio</h3>
+      <button type="button" class="ov-btn-sec" id="ovClose">✕ Close</button>
+    </div>
+    <div class="ov-body">
+      <div class="ov-ctrl">
+        <label class="lbl" style="margin-top:0">Overlay template</label>
+        <select id="ovTemplate">
+          <option value="bottom-strip">Bottom Strip (Strava stats + mini route)</option>
+          <option value="corner-stack">Corner Stack (vertical stats + route)</option>
+          <option value="route-only">Route Silhouette Only (no stats)</option>
+          <option value="full-clear">Full Transparent Card (header + route + stats)</option>
+        </select>
+
+        <label class="lbl">Export aspect ratio (without photo)</label>
+        <select id="ovAspect">
+          <option value="story">9:16 Story (1080 &times; 1920)</option>
+          <option value="feed">4:5 Feed (1080 &times; 1350)</option>
+          <option value="square">1:1 Square (1080 &times; 1080)</option>
+          <option value="wide">16:9 Wide (1920 &times; 1080)</option>
+        </select>
+
+        <label class="lbl">Text &amp; route theme</label>
+        <select id="ovTheme">
+          <option value="white">White text (for dark photos)</option>
+          <option value="black">Black text (for bright photos)</option>
+          <option value="strava">White text + Strava Orange #FC4C02</option>
+          <option value="custom">Follow Customize Studio colors</option>
+        </select>
+
+        <label class="lbl">Custom overlay title (optional)</label>
+        <input type="text" id="ovTitle" placeholder="Auto date / title" maxlength="40">
+
+        <div class="cust-checks" style="margin-top:10px">
+          <label><input type="checkbox" id="ovShadow" checked> Drop shadow</label>
+          <label><input type="checkbox" id="ovDots" checked> Start/end dots</label>
+          <label><input type="checkbox" id="ovShowAct" checked> Activity split</label>
+          <label><input type="checkbox" id="ovUseCustomRoute"> Use route colors</label>
+        </div>
+
+        <label class="lbl">Background photo (100% local — never uploaded)</label>
+        <input type="file" id="ovPhotoInp" accept="image/*" class="cust-inp" style="background:#1b2029;color:#e8eaed">
+        <button type="button" class="ov-btn-sec" id="ovClearPhoto" style="width:100%;margin-top:6px" hidden>Remove photo (transparent PNG)</button>
+
+        <label class="lbl">Overlay scale (<span id="ovScaleVal">100</span>%)</label>
+        <input type="range" id="ovScale" class="cust-range" min="35" max="135" step="5" value="100">
+
+        <label class="lbl">Overlay opacity (<span id="ovOpacVal">100</span>%)</label>
+        <input type="range" id="ovOpac" class="cust-range" min="25" max="100" step="5" value="100">
+
+        <label class="lbl">Photo scrim gradient (<span id="ovScrimVal">35</span>%)</label>
+        <input type="range" id="ovScrim" class="cust-range" min="0" max="85" step="5" value="35">
+
+        <p style="font-size:11px;opacity:.65;margin:8px 0 0">Tip: Drag langsung di area preview untuk menggeser posisi overlay di atas foto.</p>
+
+        <div class="ov-btns">
+          <button type="button" class="ov-btn-pri" id="ovDownload">↓ Download Transparent PNG</button>
+          <button type="button" class="ov-btn-sec" id="ovResetPos">↺ Center overlay position</button>
+        </div>
+      </div>
+      <div class="ov-preview">
+        <canvas id="ovCanvas" width="1080" height="1920"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
-let DATA=null, POS=[], DAYS=new Map(); // POS: [tsMillis, iso, lat, lng, speed, alt, source]
+// POS: [tsMillis, iso, lat, lng, speed, alt, source, actType, inLongVisit]
+let DATA=null, POS=[], DAYS=new Map(), VISITS=[], ACT_SEGS=[], FOOT_LABELS={};
 
 const $=id=>document.getElementById(id);
-const APP_VERSION="v1.17";   // bump on each deploy so you can confirm the live site is the latest
+const APP_VERSION="v2.0-studio";   // bump on each deploy so you can confirm the live site is the latest
 if($("verTag"))$("verTag").textContent=APP_VERSION;
+
+// ---- Persistent Customize Studio & Activity Filter State ----
+const DEFAULT_CUSTOM={
+  routeMode:"speed",           // "speed" | "solid" | "day"
+  solidColor:"#FC4C02",
+  dayColors:["#38BDF8","#3DDC5C","#FFB300","#F472B6","#A78BFA","#FB923C"],
+  footColor:"#38BDF8",
+  footDashed:true,
+  speedStops:[20,40,60],
+  lineWidth:1.0,
+  lineGlow:false,
+  cardBg:"",
+  cardFg:"",
+  cardAccent:"",
+  basemap:"theme",             // "theme" | "dark_all" | "rastertiles/voyager" | "none"
+  eyebrow:"TIMELINE ROADBOOK",
+  customTitle:"",
+  showWeather:true,
+  showCities:true,
+  showActStrip:true,
+  showCredit:true,
+  showAvg:true,
+  showMax:true,
+  showElev:true,
+  showBends:true,
+  showTwist:true,
+  flyDrawSec:0,                // 0 = auto
+  flyHoldSec:3.5,
+  flyBg:"map",                 // "map" | "chroma" | "black"
+  excludeVisits:true,
+  glitchFilter:true,
+  glitchMaxKmh:120,
+  incRiding:true,
+  incOnFoot:true,
+  incOther:true,
+  autoValhalla:false,
+  privacyRadiusM:0
+};
+const CUSTOM=(()=>{
+  try{
+    const raw=JSON.parse(localStorage.getItem("tx_custom")||"{}");
+    return Object.assign({},DEFAULT_CUSTOM,raw,{
+      speedStops:Array.isArray(raw.speedStops)&&raw.speedStops.length===3?raw.speedStops.map(Number):[...DEFAULT_CUSTOM.speedStops],
+      dayColors:Array.isArray(raw.dayColors)&&raw.dayColors.length>=3?raw.dayColors:[...DEFAULT_CUSTOM.dayColors]
+    });
+  }catch(e){return Object.assign({},DEFAULT_CUSTOM,{speedStops:[...DEFAULT_CUSTOM.speedStops],dayColors:[...DEFAULT_CUSTOM.dayColors]});}
+})();
+try{FOOT_LABELS=JSON.parse(localStorage.getItem("tx_foot_labels")||"{}");}catch(e){FOOT_LABELS={};}
+function saveCustom(){try{localStorage.setItem("tx_custom",JSON.stringify(CUSTOM));}catch(e){}}
+function saveFootLabels(){try{localStorage.setItem("tx_foot_labels",JSON.stringify(FOOT_LABELS));}catch(e){}}
+
+function speedBucket(kmh){
+  const [t1,t2,t3]=CUSTOM.speedStops||[20,40,60];
+  return kmh<t1?"c0":kmh<t2?"c1":kmh<t3?"c2":"c3";
+}
+function cardPalette(){
+  const base=tcfg().card;
+  return {
+    bg:CUSTOM.cardBg||base.bg,
+    fg:CUSTOM.cardFg||base.fg,
+    sub:base.sub,
+    accent:CUSTOM.cardAccent||base.accent,
+    grid:base.grid,
+    tiles:CUSTOM.basemap&&CUSTOM.basemap!=="theme"&&CUSTOM.basemap!=="none"?CUSTOM.basemap:base.tiles,
+    noMap:CUSTOM.basemap==="none"
+  };
+}
+function routeColor(kmh,dayIdx,actType){
+  if(actType==="onfoot") return CUSTOM.footColor||"#38BDF8";
+  if(CUSTOM.routeMode==="solid") return CUSTOM.solidColor||"#FC4C02";
+  if(CUSTOM.routeMode==="day"){
+    const pal=CUSTOM.dayColors||DEFAULT_CUSTOM.dayColors;
+    return pal[(Math.max(0,dayIdx||0))%pal.length];
+  }
+  return tcfg().speed[speedBucket(kmh)];
+}
+let LAST_ACT_SUMMARY={riding:{km:0,ms:0,segs:0},onfoot:{km:0,ms:0,segs:0,runKm:0,walkKm:0},other:{km:0,ms:0,segs:0}};
+let LAST_GLITCH_DROPPED=0;
+function applyPrivacyTrim(pos){
+  const rad=Number(CUSTOM.privacyRadiusM)||0;
+  if(!rad||pos.length<10)return pos;
+  const rKm=rad/1000, s=pos[0], e=pos[pos.length-1];
+  let i0=0, i1=pos.length-1;
+  while(i0<pos.length-5 && hav(s[2],s[3],pos[i0][2],pos[i0][3])<rKm) i0++;
+  while(i1>i0+4 && hav(e[2],e[3],pos[i1][2],pos[i1][3])<rKm) i1--;
+  return pos.slice(i0,i1+1);
+}
+function isOnFootPt(p){return p&&p[7]==="onfoot";}
+function actLabelText(tp){return tp==="running"?"🏃 Running":tp==="trekking"?"🥾 Trekking":tp==="explore"?"🧭 Explore":"🚶 Walking";}
 // major-cities dataset (name,lat,lon,popThousands), sorted by pop desc — for crisp vector place labels
 let CITIES=null,_citiesP=null;
 function loadCities(){ if(CITIES)return Promise.resolve(CITIES); if(_citiesP)return _citiesP;
-  _citiesP=fetch("cities.json").then(r=>r.ok?r.json():null).then(d=>{CITIES=d||[];return CITIES;}).catch(()=>{CITIES=[];return CITIES;});
+  _citiesP=fetch("cities.json").then(r=>r.ok?r.json():Promise.reject())
+    .catch(()=>fetch("https://jameslashmar.github.io/Google-Timeline-Visualiser/cities.json").then(r=>r.ok?r.json():null))
+    .then(d=>{CITIES=d||[];return CITIES;}).catch(()=>{CITIES=[];return CITIES;});
   return _citiesP; }
+
+// CARTO Basemaps API key (required since late 2026 to remove the "API KEY REQUIRED" tile watermark)
+const CARTO_API_KEY = "";   // optional default for personal self-hosting; or enter in UI / ?carto_key=...
+let cartoRoadLayer=null, cartoNightLayer=null;
+function cartoKey(){
+  const el=$("cartoKey");
+  if(el && el.value.trim()) return el.value.trim();
+  try{ const saved=localStorage.getItem("tx_carto_key"); if(saved && saved.trim()) return saved.trim(); }catch(e){}
+  return CARTO_API_KEY;
+}
+function cartoUrl(url){
+  const k=cartoKey();
+  if(!k) return url;
+  return url+(url.includes("?")?"&":"?")+"key="+encodeURIComponent(k);
+}
+function updateCartoBadge(){
+  const k=cartoKey(), b=$("cartoBadge"), cfgEl=$("cartoCfg");
+  if(b) b.textContent=k?"✓ key active":"not set";
+  if(cfgEl && !k) cfgEl.open=true;
+}
+function refreshCartoLayers(){
+  const roadUrl=cartoUrl("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png");
+  const nightUrl=cartoUrl("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png");
+  if(cartoRoadLayer){ cartoRoadLayer.setUrl(roadUrl); if(LMAP&&LMAP.hasLayer(cartoRoadLayer))cartoRoadLayer.redraw(); }
+  if(cartoNightLayer){ cartoNightLayer.setUrl(nightUrl); if(LMAP&&LMAP.hasLayer(cartoNightLayer))cartoNightLayer.redraw(); }
+}
 const drop=$("drop"), file=$("file");
 
 drop.addEventListener("click",()=>file.click());
@@ -909,34 +1263,35 @@ function drawCarbon(ctx,W,H){
 // stay static) and return the projection so drawCardTrack() can animate the line.
 async function renderCard(ctx, layout, W, H, pos, opts){
   opts=opts||{};
+  pos=applyPrivacyTrim(pos);
   const animate=opts.track===false;
-  const P=tcfg().card, M=Math.round(W*0.055);
+  const P=cardPalette(), M=Math.round(W*0.055);
   try{await document.fonts.ready;}catch(e){}
   const cond=(w,s)=>`${w} ${Math.round(s)}px 'Saira Condensed','Archivo',sans-serif`;
   const mono=s=>`600 ${Math.round(s)}px 'IBM Plex Mono',monospace`;
   ctx.fillStyle=P.bg;ctx.fillRect(0,0,W,H);
-  if(curTheme()==="dash")drawCarbon(ctx,W,H);
+  if(curTheme()==="dash"&&!CUSTOM.cardBg)drawCarbon(ctx,W,H);
   ctx.textBaseline="top";
   const a=$("d1").value,b=$("d2").value;
   const dfmt=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const horiz=layout==="horizontal";
   const eyeFs=W*0.015, dateFs=W*(horiz?0.034:0.046);
-  ctx.fillStyle=P.accent;ctx.font=mono(eyeFs);ctx.fillText("TIMELINE ROADBOOK",M,M);
+  const eyebrow=(CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase();
+  ctx.fillStyle=P.accent;ctx.font=mono(eyeFs);ctx.fillText(eyebrow,M,M);
   const rider=(($("riderName")&&$("riderName").value)||"").trim();
   if(rider){ctx.textAlign="right";ctx.fillStyle=P.fg;ctx.font=mono(eyeFs);
     ctx.fillText(rider.toUpperCase(),W-M,M);ctx.textAlign="left";}
   ctx.fillStyle=P.fg;ctx.font=cond(800,dateFs);
-  const dateStr=a===b?dfmt(a):dfmt(a)+" — "+dfmt(b);
+  const dateStr=CUSTOM.customTitle&&CUSTOM.customTitle.trim()?CUSTOM.customTitle.trim():(a===b?dfmt(a):dfmt(a)+" — "+dfmt(b));
   ctx.fillText(dateStr,M,M+eyeFs*1.6);
-  if((opts.nDays||0)>1){              // multi-day ride → say how many days, right of the date
+  if(!CUSTOM.customTitle&&(opts.nDays||0)>1){              // multi-day ride → say how many days, right of the date
     const dw=ctx.measureText(dateStr).width, cFs=eyeFs*1.1;
     ctx.fillStyle=P.accent;ctx.font=mono(cFs);
     ctx.fillText(`${opts.nDays} DAYS`,M+dw+W*0.014,M+eyeFs*1.6+(dateFs-cFs)*0.58);
   }
   let extraH=0;                       // weather under the date, if fetched for this range
   const wxY=Math.round(M+eyeFs*1.6+dateFs*1.15+W*0.006);
-  if(opts.dayWx&&Object.keys(opts.dayWx).length>1){
-    // multi-day: compact strip — dim day-of-month + icon + temp per riding day, shrunk to fit
+  if(CUSTOM.showWeather&&opts.dayWx&&Object.keys(opts.dayWx).length>1){
     const toks=Object.keys(opts.dayWx).sort().map(d=>({n:String(+d.slice(8,10)),s:`${opts.dayWx[d].icon} ${opts.dayWx[d].t}°`}));
     let wFs=eyeFs*1.02; const maxW2=W-2*M;
     const meas=f=>{const ws=toks.map(t2=>{ctx.font=mono(f*0.78);const nw=ctx.measureText(t2.n).width;
@@ -951,10 +1306,9 @@ async function renderCard(ctx, layout, W, H, pos, opts){
       xx+=mm.ws[i2]+wFs*1.4;
     }
     extraH=eyeFs*1.5;
-  }else if(WX&&WX.a===a&&WX.b===b){
+  }else if(CUSTOM.showWeather&&WX&&WX.a===a&&WX.b===b){
     ctx.fillStyle=P.sub;
-    if((horiz||layout==="square")&&a===b){
-      // single day on the wider aspects: weather inline with the date → shorter header, taller map
+    if((horiz||layout==="square")&&a===b&&!CUSTOM.customTitle){
       const wFs2=eyeFs*1.05;
       ctx.font=cond(800,dateFs);const dw2=ctx.measureText(dateStr).width;
       ctx.font=mono(wFs2);ctx.fillText(WX.line,M+dw2+W*0.016,M+eyeFs*1.6+(dateFs-wFs2)*0.58);
@@ -963,42 +1317,53 @@ async function renderCard(ctx, layout, W, H, pos, opts){
       extraH=eyeFs*1.5;
     }
   }
+  // Optional activity breakdown line (Riding / On-Foot / Other)
+  if(CUSTOM.showActStrip&&LAST_ACT_SUMMARY&&(LAST_ACT_SUMMARY.onfoot.km>0.05||LAST_ACT_SUMMARY.other.km>0.05)){
+    const parts=[];
+    if(CUSTOM.incRiding&&LAST_ACT_SUMMARY.riding.km>0.1)parts.push(`🏍 ${LAST_ACT_SUMMARY.riding.km.toFixed(1)} km`);
+    if(CUSTOM.incOnFoot&&LAST_ACT_SUMMARY.onfoot.km>0.05)parts.push(`🥾 ${LAST_ACT_SUMMARY.onfoot.km.toFixed(1)} km`);
+    if(CUSTOM.incOther&&LAST_ACT_SUMMARY.other.km>0.05)parts.push(`🚗 ${LAST_ACT_SUMMARY.other.km.toFixed(1)} km`);
+    if(parts.length>1){
+      ctx.fillStyle=P.sub;ctx.font=mono(eyeFs*0.9);
+      ctx.fillText(parts.join("  ·  "),M,wxY+extraH);
+      extraH+=eyeFs*1.35;
+    }
+  }
   const headH=Math.round(M+eyeFs*1.6+dateFs*1.15+extraH+W*0.02);
-  // ---- layout geometry (map fills all space left over by the metric block) ----
+  // ---- layout geometry (respects stat visibility toggles) ----
   const kFs=W*(horiz?0.0105:0.0125);
   const vFs=W*(horiz?0.023:(layout==="vertical"?0.045:0.041));
   const labOff=vFs*1.14;
   const S=[[$("sKm").textContent,$("kKm").textContent],
-           [$("sMove").textContent,"moving time"],
-           [$("sAvg").textContent,$("kAvg").textContent],
-           [$("sMax").textContent,$("kMax").textContent],
-           [$("sClimb").textContent,$("kClimb").textContent],
-           [$("sBends").textContent,"bends (L/R)"]];
-  const twVfs=horiz?W*0.026:vFs;   // square/vertical: twistiness score same size as the other stats
-  const twPad=Math.round(W*(horiz?0.008:0.014));   // same absolute breathing room above the score as horizontal
-  const mapW=horiz?Math.round(W*0.665):0;   // widescreen: give the map more of the frame
-  const sxH=horiz?M+mapW+Math.round(M*0.5):0;          // stats column pulled closer to the map
-  const twW=horiz?(W-sxH-M):(W-2*M);                   // twistiness column width (known up front)
-  // word-wrap the (variable-length) twistiness subtitle to fit twW at the label font
+           [$("sMove").textContent,"moving time"]];
+  if(CUSTOM.showAvg)S.push([$("sAvg").textContent,$("kAvg").textContent]);
+  if(CUSTOM.showMax)S.push([$("sMax").textContent,$("kMax").textContent]);
+  if(CUSTOM.showElev)S.push([$("sClimb").textContent,$("kClimb").textContent]);
+  if(CUSTOM.showBends)S.push([$("sBends").textContent,"bends (L/R)"]);
+  const showTw=!!CUSTOM.showTwist;
+  const twVfs=horiz?W*0.026:vFs;
+  const twPad=Math.round(W*(horiz?0.008:0.014));
+  const mapW=horiz?Math.round(W*0.665):0;
+  const sxH=horiz?M+mapW+Math.round(M*0.5):0;
+  const twW=horiz?(W-sxH-M):(W-2*M);
   ctx.font=mono(kFs);
   const twFull=$("sTwistK").textContent.toUpperCase(), twLines=[];
-  {let line=""; for(const w of twFull.split(" ")){const t=line?line+" "+w:w;
+  if(showTw){let line=""; for(const w of twFull.split(" ")){const t=line?line+" "+w:w;
     if(ctx.measureText(t).width>twW&&line){twLines.push(line);line=w;}else line=t;} if(line)twLines.push(line);}
-  const twH=twPad+twVfs*1.15+twLines.length*kFs*1.5;   // height of the twistiness banner body
+  const twH=showTw?(twPad+twVfs*1.15+twLines.length*kFs*1.5):0;
   let cells,twX,twY,tr,proj=null;
   if(horiz){
-    // widescreen: big map on the left, metric column on the right spread to full height
     tr={x:M,y:headH,w:mapW,h:H-headH-M};
     const sx=sxH;
-    const colH=H-headH-M, preTw=Math.round(W*0.012);
-    const stride=(colH-twH-preTw)/S.length;            // distribute 6 rows down the column
+    const colH=H-headH-M, preTw=showTw?Math.round(W*0.012):0;
+    const stride=(colH-twH-preTw)/Math.max(1,S.length);
     cells=S.map((s2,i)=>({s:s2,x:sx,y:Math.round(headH+i*stride)}));
     twX=sx;twY=Math.round(headH+S.length*stride+preTw);
   }else{
-    const cols=layout==="vertical"?2:3;
+    const cols=layout==="vertical"?2:Math.min(3,Math.max(2,S.length));
     const rowH=Math.round(labOff+kFs+W*0.03);
     const nRows=Math.ceil(S.length/cols);
-    const mapStatsGap=Math.round(W*0.03), statsTwGap=Math.round(W*0.021);   // divider gap matches horizontal's
+    const mapStatsGap=Math.round(W*0.03), statsTwGap=showTw?Math.round(W*0.021):0;
     const bottomH=nRows*rowH+statsTwGap+twH;
     tr={x:M,y:headH,w:W-2*M,h:H-M-headH-mapStatsGap-bottomH};
     const cw=(W-2*M)/cols, gy=tr.y+tr.h+mapStatsGap;
@@ -1014,8 +1379,6 @@ async function renderCard(ctx, layout, W, H, pos, opts){
     minLa-=padLa;maxLa+=padLa;minLo-=padLo;maxLo+=padLo;
     const lat2y=la=>{const s2=Math.sin(la*Math.PI/180);return 0.5-Math.log((1+s2)/(1-s2))/(4*Math.PI);};
     const lon2x=lo=>(lo+180)/360;
-    // integer tile zooms left the route small in the frame — pick one zoom DEEPER than the
-    // integer fit, then scale fractionally so the route fills the map region edge to edge
     let z=3;
     for(;z<17;z++){
       const px=(lon2x(maxLo)-lon2x(minLo))*256*2**(z+1);
@@ -1028,85 +1391,95 @@ async function renderCard(ctx, layout, W, H, pos, opts){
     while(z>4&&tileCount(z)>320)z--;
     const scale=2**z*256;
     const spanX=(lon2x(maxLo)-lon2x(minLo))*scale||1, spanY=(lat2y(minLa)-lat2y(maxLa))*scale||1;
-    const kk=Math.min(tr.w/spanX,tr.h/spanY);            // fills the region (bbox pad is the margin)
+    const kk=Math.min(tr.w/spanX,tr.h/spanY);
     const cx=(lon2x(minLo)+lon2x(maxLo))/2*scale, cy=(lat2y(maxLa)+lat2y(minLa))/2*scale;
     const ox=tr.x+tr.w/2-cx*kk, oy=tr.y+tr.h/2-cy*kk;
     ctx.save();ctx.beginPath();ctx.rect(tr.x,tr.y,tr.w,tr.h);ctx.clip();
-    const tx0=Math.floor(((tr.x-ox)/kk)/256),tx1=Math.floor(((tr.x+tr.w-ox)/kk)/256);
-    const ty0=Math.floor(((tr.y-oy)/kk)/256),ty1=Math.floor(((tr.y+tr.h-oy)/kk)/256);
-    // no-labels basemap — place names drawn as crisp vector labels below (same system as the flythrough)
-    const baseStyle=P.tiles.replace(/_all$/,"_nolabels").replace(/(voyager)$/,"$1_nolabels");
-    const jobs=[];
-    for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
-      if(ty<0||ty>=2**z)continue;
-      const wx=((tx%2**z)+2**z)%2**z;
-      const url=`https://a.basemaps.cartocdn.com/${baseStyle}/${z}/${wx}/${ty}.png`;
-      jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
-        im.onload=()=>{try{ctx.drawImage(im,ox+tx*256*kk,oy+ty*256*kk,256*kk+0.6,256*kk+0.6)}catch(e){}res();};
-        im.onerror=()=>res(); im.src=url;}));
+    if(!P.noMap){
+      const tx0=Math.floor(((tr.x-ox)/kk)/256),tx1=Math.floor(((tr.x+tr.w-ox)/kk)/256);
+      const ty0=Math.floor(((tr.y-oy)/kk)/256),ty1=Math.floor(((tr.y+tr.h-oy)/kk)/256);
+      const baseStyle=P.tiles.replace(/_all$/,"_nolabels").replace(/(voyager)$/,"$1_nolabels");
+      const jobs=[];
+      for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
+        if(ty<0||ty>=2**z)continue;
+        const wx=((tx%2**z)+2**z)%2**z;
+        const url=cartoUrl(`https://a.basemaps.cartocdn.com/${baseStyle}/${z}/${wx}/${ty}.png`);
+        jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
+          im.onload=()=>{try{ctx.drawImage(im,ox+tx*256*kk,oy+ty*256*kk,256*kk+0.6,256*kk+0.6)}catch(e){}res();};
+          im.onerror=()=>res(); im.src=url;}));
+      }
+      await Promise.all(jobs);
+    }else{
+      ctx.fillStyle=P.bg;ctx.fillRect(tr.x,tr.y,tr.w,tr.h);
     }
-    await Promise.all(jobs);
     const X=lo=>ox+lon2x(lo)*scale*kk, Y=la=>oy+lat2y(la)*scale*kk;
-    const bucket=k=>k<30?"c0":k<60?"c1":k<90?"c2":"c3";
     const dot=(p,col,r)=>{ctx.fillStyle=col;ctx.beginPath();
       ctx.arc(X(p[3]),Y(p[2]),Math.round(W*(r||0.005)),0,7);ctx.fill();};
     const kmPerPx=Math.cos((minLa+maxLa)/2*Math.PI/180)*40075/(scale*kk);
-    if(!animate){                    // PNG card: draw the whole speed-coloured track now
-      // decimate to ~2 screen px per drawn segment, averaging speed over the skipped
-      // fixes — thousands of sub-pixel segments overpainting in different colours is
-      // what made the track read as speckled beads instead of a line
+    const daySet=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
+    const dayIdxMap=new Map(daySet.map((d,i)=>[d,i]));
+    if(!animate){
       const minSp=kmPerPx*2, dseg=[];
-      let ax=null,ay=null,acc=0,spd=0,spn=0;
+      let ax=null,ay=null,acc=0,spd=0,spn=0,act="riding",dayI=0;
       for(let i=1;i<pos.length;i++){
         const A=pos[i-1],B2=pos[i],dt=B2[0]-A[0];
-        if(dt<=0||dt>GAP){ax=null;acc=0;spd=0;spn=0;continue;}   // gap → break the line
-        if(ax===null){ax=X(A[3]);ay=Y(A[2]);}
+        if(dt<=0||dt>GAP){ax=null;acc=0;spd=0;spn=0;continue;}
+        const pAct=B2[7]||A[7]||"riding";
+        const pDay=dayIdxMap.get((B2[1]||"").slice(0,10))||0;
+        if(ax===null){ax=X(A[3]);ay=Y(A[2]);act=pAct;dayI=pDay;}
         let kmh=(B2[4]||A[4]||0)*3.6;
         if(!kmh)kmh=hav(A[2],A[3],B2[2],B2[3])/(dt/36e5);
         acc+=hav(A[2],A[3],B2[2],B2[3]); spd+=kmh; spn++;
-        if(acc>=minSp||i===pos.length-1){
-          dseg.push([ax,ay,X(B2[3]),Y(B2[2]),spd/spn]);
-          ax=X(B2[3]);ay=Y(B2[2]);acc=0;spd=0;spn=0;
+        if(acc>=minSp||pAct!==act||pDay!==dayI||i===pos.length-1){
+          dseg.push([ax,ay,X(B2[3]),Y(B2[2]),spd/spn,spd/spn,act,dayI]);
+          ax=X(B2[3]);ay=Y(B2[2]);acc=0;spd=0;spn=0;act=pAct;dayI=pDay;
         }
       }
-      // moving average over neighbouring segments (not across breaks) → coherent colour
-      // runs instead of a candy-stripe of per-segment buckets
-      const cont=(p2,q2)=>dseg[p2][2]===dseg[q2][0]&&dseg[p2][3]===dseg[q2][1];
+      const cont=(p2,q2)=>dseg[p2][2]===dseg[q2][0]&&dseg[p2][3]===dseg[q2][1]&&dseg[p2][6]===dseg[q2][6];
       for(let i=0;i<dseg.length;i++){
         let s2=dseg[i][4],n=1;
         for(let j=i-1;j>=Math.max(0,i-3);j--){if(!cont(j,j+1))break;s2+=dseg[j][4];n++;}
         for(let j=i+1;j<=Math.min(dseg.length-1,i+3);j++){if(!cont(j-1,j))break;s2+=dseg[j][4];n++;}
         dseg[i][5]=s2/n;
       }
-      ctx.lineWidth=Math.max(2.5,Math.round(W*0.0032));ctx.lineJoin="round";ctx.lineCap="round";
+      const lw=Math.max(2,W*0.0032*(Number(CUSTOM.lineWidth)||1));
+      ctx.lineWidth=lw;ctx.lineJoin="round";ctx.lineCap="round";
+      if(CUSTOM.lineGlow){
+        ctx.save();ctx.lineWidth=lw*2.8;ctx.globalAlpha=0.22;
+        for(const s3 of dseg){
+          ctx.strokeStyle=routeColor(s3[5],s3[7],s3[6]);
+          ctx.setLineDash(s3[6]==="onfoot"&&CUSTOM.footDashed?[lw*2.2,lw*2.2]:[]);
+          ctx.beginPath();ctx.moveTo(s3[0],s3[1]);ctx.lineTo(s3[2],s3[3]);ctx.stroke();
+        }
+        ctx.restore();
+      }
       for(const s3 of dseg){
-        ctx.strokeStyle=tcfg().speed[bucket(s3[5])];
+        ctx.strokeStyle=routeColor(s3[5],s3[7],s3[6]);
+        ctx.setLineDash(s3[6]==="onfoot"&&CUSTOM.footDashed?[lw*2.2,lw*2.2]:[]);
         ctx.beginPath();ctx.moveTo(s3[0],s3[1]);ctx.lineTo(s3[2],s3[3]);ctx.stroke();
       }
+      ctx.setLineDash([]);
       dot(pos[pos.length-1],P.accent);
     }
-    dot(pos[0],P.fg);              // start marker (video head is drawn per-frame)
-    // ---- vector place labels (amber = ridden through · light blue = major city · grey = town) ----
-    try{
+    dot(pos[0],P.fg);
+    // ---- vector place labels ----
+    if(CUSTOM.showCities)try{
       await loadCities();
-      const dayOf2=p=>p[7]||((p[1]||"").slice(0,10));
-      // density scales with the visible span; a day-ride scale shows every dataset town
-      // (blue majors + grey context towns), the declutterer keeps it readable
+      const dayOf2=p=>((p[1]||"").slice(0,10));
       const visKm2=tr.w*kmPerPx;
       const minPop=visKm2<250?6:Math.max(6,visKm2*0.16);
       const cpts=(CITIES||[]).filter(c=>c[1]>=minLa&&c[1]<=maxLa&&c[2]>=minLo&&c[2]<=maxLo)
         .map(c=>({name:c[0],pop:c[3],la:c[1],lo:c[2],forced:false,visited:false}));
-      { // force a label at the start/end of the route, every day and every segment break
+      {
         const bnd=new Set([0,pos.length-1]);
         for(let i=1;i<pos.length;i++){const dt=pos[i][0]-pos[i-1][0];
           if((dt<=0)||(dt>GAP&&hav(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3])>2)||dayOf2(pos[i])!==dayOf2(pos[i-1])){bnd.add(i);bnd.add(i-1);}}
-        // weighted: a 10× bigger town wins unless it's much further (León beats its suburb)
         for(const idx of bnd){const la=pos[idx][2],lo=pos[idx][3];let best=null,bs=Infinity;
           for(const c of cpts){const d=hav(la,lo,c.la,c.lo);if(d>40)continue;
             const s4=d-6*Math.log10(Math.max(c.pop,5));if(s4<bs){bs=s4;best=c;}}
           if(best)best.forced=true;}
       }
-      { // towns the route actually rode through (≤4 km) get the amber "visited" colour
+      {
         const step=Math.max(1,Math.floor(pos.length/3000));
         for(const c of cpts){for(let i=0;i<pos.length;i+=step){if(hav(pos[i][2],pos[i][3],c.la,c.lo)<=4){c.visited=true;break;}}}
       }
@@ -1115,16 +1488,15 @@ async function renderCard(ctx, layout, W, H, pos, opts){
       const mD=Math.min(tr.w,tr.h);
       ctx.textAlign="left";ctx.textBaseline="middle";
       const drawn=[];
-      const yCut=Math.round(W*0.015);   // slim edge margin — a route hugging the frame edge still labels
+      const yCut=Math.round(W*0.015);
       for(const c of cand){
-        if(drawn.length>=40)break;                       // keep the card clean
+        if(drawn.length>=40)break;
         const sx=X(c.lo),sy=Y(c.la);
         if(sx<tr.x+8||sx>tr.x+tr.w-10||sy<tr.y+12||sy>tr.y+tr.h-yCut)continue;
         const big=c.pop>=220;
         const fs=Math.round((c.visited?1.25:1)*Math.min(mD*0.030,Math.max(mD*0.016,mD*0.013*(1+Math.log10(Math.max(c.pop,25)/40)))));
         ctx.font=`600 ${fs}px 'IBM Plex Mono',monospace`;
         const tw2=ctx.measureText(c.name).width;
-        // try text right of the dot, then left — a static card can pick whichever side is free
         const mk=(right)=>{const dx2=right?sx-fs*0.55:sx+fs*0.55;
           if(right&&dx2-tw2<tr.x+6)return null;
           if(!right&&dx2+tw2>tr.x+tr.w-8)return null;
@@ -1146,48 +1518,56 @@ async function renderCard(ctx, layout, W, H, pos, opts){
       ctx.textAlign="left";
       ctx.textBaseline="top";
     }catch(e){console.warn("card labels skipped:",e&&e.message);}
-    ctx.font=mono(W*0.0085);ctx.fillStyle=P.sub;ctx.textAlign="right";
-    ctx.fillText("© OPENSTREETMAP © CARTO",tr.x+tr.w-8,tr.y+tr.h-Math.round(W*0.014));
-    ctx.textAlign="left";
+    if(CUSTOM.showCredit&&!P.noMap){
+      ctx.font=mono(W*0.0085);ctx.fillStyle=P.sub;ctx.textAlign="right";
+      ctx.fillText("© OPENSTREETMAP © CARTO",tr.x+tr.w-8,tr.y+tr.h-Math.round(W*0.014));
+      ctx.textAlign="left";
+    }
     ctx.restore();
     ctx.strokeStyle=P.grid;ctx.lineWidth=2;ctx.strokeRect(tr.x,tr.y,tr.w,tr.h);
-    proj={X,Y,bucket,tr,P,W};        // hand projection to the animated track pass
+    proj={X,Y,bucket:speedBucket,tr,P,W,dayIdxMap};
   }
-  // ---- stats grid (geometry computed above; draw the metric cells) ----
+  // ---- stats grid ----
   for(const c of cells){
     ctx.fillStyle=P.fg;ctx.font=cond(800,vFs);ctx.fillText(c.s[0],c.x,c.y);
     ctx.fillStyle=P.sub;ctx.font=mono(kFs);
     ctx.fillText(c.s[1].toUpperCase(),c.x,c.y+labOff);
   }
-  // ---- twistiness banner: value + wrapped description (geometry from twH above) ----
-  ctx.strokeStyle=P.grid;ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(twX,twY);ctx.lineTo(twX+twW,twY);ctx.stroke();
-  ctx.fillStyle=P.accent;ctx.font=cond(800,twVfs);
-  ctx.fillText($("sTwist").textContent,twX,twY+twPad);
-  ctx.fillStyle=P.sub;ctx.font=mono(kFs);
-  let ly=twY+twPad+twVfs*1.15;
-  for(const ln of twLines){ctx.fillText(ln,twX,ly);ly+=kFs*1.5;}
+  // ---- twistiness banner ----
+  if(showTw){
+    ctx.strokeStyle=P.grid;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(twX,twY);ctx.lineTo(twX+twW,twY);ctx.stroke();
+    ctx.fillStyle=P.accent;ctx.font=cond(800,twVfs);
+    ctx.fillText($("sTwist").textContent,twX,twY+twPad);
+    ctx.fillStyle=P.sub;ctx.font=mono(kFs);
+    let ly=twY+twPad+twVfs*1.15;
+    for(const ln of twLines){ctx.fillText(ln,twX,ly);ly+=kFs*1.5;}
+  }
   return proj;
 }
 
-// Animated track pass over a pre-rendered card background — reveals the speed-coloured
-// line at CONSTANT SPATIAL SPEED (by cumulative distance, so stops don't stall it).
+// Animated track pass over a pre-rendered card background
 function drawCardTrack(ctx,proj,pos,cum,total,frac){
-  const {X,Y,bucket,tr,P,W}=proj, reveal=frac*total;
+  const {X,Y,tr,P,W,dayIdxMap}=proj, reveal=frac*total;
   ctx.save();ctx.beginPath();ctx.rect(tr.x,tr.y,tr.w,tr.h);ctx.clip();
-  ctx.lineWidth=Math.max(3,Math.round(W*0.004));ctx.lineJoin="round";ctx.lineCap="round";
+  const lw=Math.max(3,Math.round(W*0.004*(Number(CUSTOM.lineWidth)||1)));
+  ctx.lineWidth=lw;ctx.lineJoin="round";ctx.lineCap="round";
   let hx=X(pos[0][3]),hy=Y(pos[0][2]);
   for(let i=1;i<pos.length;i++){
     const A=pos[i-1],B2=pos[i],dt=B2[0]-A[0];
     if(dt<=0||dt>GAP)continue;
     if(cum[i-1]>=reveal)break;
     let kmh=(B2[4]||A[4]||0)*3.6; if(!kmh)kmh=hav(A[2],A[3],B2[2],B2[3])/(dt/36e5);
-    ctx.strokeStyle=tcfg().speed[bucket(kmh)];
+    const act=B2[7]||A[7]||"riding";
+    const di=dayIdxMap?dayIdxMap.get((B2[1]||"").slice(0,10))||0:0;
+    ctx.strokeStyle=routeColor(kmh,di,act);
+    ctx.setLineDash(act==="onfoot"&&CUSTOM.footDashed?[lw*2,lw*2]:[]);
     const ax=X(A[3]),ay=Y(A[2]); let bx=X(B2[3]),by=Y(B2[2]);
     if(cum[i]>reveal){const f=(reveal-cum[i-1])/((cum[i]-cum[i-1])||1);bx=ax+(bx-ax)*f;by=ay+(by-ay)*f;
       ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();hx=bx;hy=by;break;}
     ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();hx=bx;hy=by;
   }
+  ctx.setLineDash([]);
   ctx.fillStyle=P.accent;ctx.beginPath();ctx.arc(hx,hy,Math.max(5,Math.round(W*0.008)),0,7);ctx.fill();
   ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(hx,hy,Math.max(2,Math.round(W*0.0032)),0,7);ctx.fill();
   ctx.restore();
@@ -1199,20 +1579,17 @@ async function shareCard(layout){
   const busy=$("flyBusy"),busyTxt=$("flyBusyTxt");
   const setBusy=t=>{busy.hidden=false;busyTxt.textContent=t;};
   try{
-    // road-match first so the card draws a dense road-following line, not the blobby
-    // 1/min raw fixes; fallback = raw minus the stationary scatter that knots at stops
-    setBusy("Matching roads…");
     let drawPos=null;
-    try{const Mm=await ensureMatched(); if(Mm&&Mm.pos.length>2)drawPos=Mm.pos;}catch(e){}
-    const {pos}=slice();
-    if(!drawPos){
-      drawPos=pos.filter(p=>p[6]==="timelinePath"||p[4]>1.5);
-      if(drawPos.length<2)drawPos=pos;
+    if(CUSTOM.autoValhalla){
+      setBusy("Matching roads…");
+      try{const Mm=await ensureMatched(); if(Mm&&Mm.pos.length>2)drawPos=Mm.pos;}catch(e){}
     }
+    const {pos}=slice();
+    if(!drawPos) drawPos=pos;
     const days=new Set(); for(const p of pos){const d=(p[1]||"").slice(0,10); if(d)days.add(d);}
     const nDays=days.size||1;
     let dayWx=null;
-    if(a!==b&&nDays>1){ setBusy("Fetching weather…"); try{dayWx=await getDailyWx(pos,a,b);}catch(e){} }
+    if(CUSTOM.showWeather&&a!==b&&nDays>1){ setBusy("Fetching weather…"); try{dayWx=await getDailyWx(pos,a,b);}catch(e){} }
     setBusy("Rendering card…");
     const [W,H]={vertical:[1080,1920],square:[1080,1080],horizontal:[1920,1080]}[layout];
     const cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -1319,15 +1696,17 @@ $("mapToggle").addEventListener("click",async()=>{
         LMAP.setView(...tzView()); // loose viewer locale from the browser TIMEZONE — no
                                    // geolocation prompt, no IP lookup, nothing leaves the tab
         const osmAttr='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+        cartoRoadLayer=L.tileLayer(cartoUrl("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"),
+          {maxZoom:19,attribution:osmAttr+' &copy; <a href="https://carto.com/attributions">CARTO</a>'});
+        cartoNightLayer=L.tileLayer(cartoUrl("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"),
+          {maxZoom:19,attribution:osmAttr+' &copy; <a href="https://carto.com/attributions">CARTO</a>'});
         const bases={
-          "Road":L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-            {maxZoom:19,attribution:osmAttr+' &copy; <a href="https://carto.com/attributions">CARTO</a>'}),
+          "Road":cartoRoadLayer,
           "Terrain":L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
             {maxZoom:17,attribution:osmAttr+' &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'}),
           "Satellite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
             {maxZoom:19,attribution:"Imagery &copy; Esri &amp; contributors"}),
-          "Night":L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-            {maxZoom:19,attribution:osmAttr+' &copy; <a href="https://carto.com/attributions">CARTO</a>'})
+          "Night":cartoNightLayer
         };
         (bases[tcfg().base]||bases.Road).addTo(LMAP);
         L.control.layers(bases,{},{position:"bottomleft"}).addTo(LMAP);
@@ -1366,21 +1745,52 @@ function drawMap(pos){
   if(!LMAP||!mapLayer)return;
   mapLayer.clearLayers();
   if(pos.length<2)return;
-  const bucket=k=>k<30?"c0":k<60?"c1":k<90?"c2":"c3";
+  const daySet=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
+  const dayIdxMap=new Map(daySet.map((d,i)=>[d,i]));
+  const lw=Math.max(2,3*(Number(CUSTOM.lineWidth)||1));
   const bounds=[];
-  let run=[],runCls=null;
-  const flush=()=>{if(run.length>1)L.polyline(run,{color:tcfg().speed[runCls],weight:3,opacity:.9,lineJoin:"round"}).addTo(mapLayer);run=[];};
+  let run=[],runKey=null,runCol=null,runAct="riding";
+  const flush=()=>{
+    if(run.length>1){
+      L.polyline(run,{
+        color:runCol,
+        weight:runAct==="onfoot"?Math.max(2,lw*0.95):lw,
+        opacity:.92,
+        lineJoin:"round",
+        dashArray:runAct==="onfoot"&&CUSTOM.footDashed?"6 8":null
+      }).addTo(mapLayer);
+    }
+    run=[];
+  };
   for(let i=1;i<pos.length;i++){
     const A=pos[i-1],B=pos[i],dt=B[0]-A[0];
     bounds.push([A[2],A[3]]);
-    if(dt>GAP||dt<=0){flush();runCls=null;continue;}
+    if(dt>GAP||dt<=0){flush();runKey=null;continue;}
     let kmh=(B[4]||A[4]||0)*3.6;
     if(!kmh) kmh=hav(A[2],A[3],B[2],B[3])/(dt/36e5);
-    const cls=bucket(kmh);
-    if(cls!==runCls){flush();runCls=cls;run=[[A[2],A[3]]];}
+    const act=B[7]||A[7]||"riding";
+    const di=dayIdxMap.get((B[1]||"").slice(0,10))||0;
+    const col=routeColor(kmh,di,act);
+    const key=col+"|"+act;
+    if(key!==runKey){flush();runKey=key;runCol=col;runAct=act;run=[[A[2],A[3]]];}
     run.push([B[2],B[3]]);
   }
   flush();
+  // Add small markers at start of each on-foot/trekking/running segment
+  if(CUSTOM.incOnFoot){
+    const a=$("d1").value,b=$("d2").value;
+    for(const seg of ACT_SEGS){
+      if(seg.act!=="onfoot")continue;
+      const d1=seg.startIso.slice(0,10);
+      if(d1<a||d1>b)continue;
+      const pt=pos.find(p=>p[0]>=seg.t1&&p[0]<=seg.t2);
+      if(!pt)continue;
+      const tag=FOOT_LABELS[seg.id]||seg.defaultTag;
+      L.circleMarker([pt[2],pt[3]],{radius:5,color:CUSTOM.footColor,fillColor:"#12151b",fillOpacity:.9,weight:2})
+        .bindPopup(`${actLabelText(tag)} · ${seg.startIso.slice(5,16).replace("T"," ")} (${seg.durMin}m · ${seg.km.toFixed(2)} km)`)
+        .addTo(mapLayer);
+    }
+  }
   bounds.push([pos[pos.length-1][2],pos[pos.length-1][3]]);
   L.circleMarker([pos[0][2],pos[0][3]],{radius:6,color:tcfg().start,fillColor:tcfg().start,fillOpacity:1}).bindPopup("Start · "+pos[0][1].slice(11,16)).addTo(mapLayer);
   L.circleMarker([pos[pos.length-1][2],pos[pos.length-1][3]],{radius:6,color:tcfg().end,fillColor:tcfg().end,fillOpacity:1}).bindPopup("End · "+pos[pos.length-1][1].slice(11,16)).addTo(mapLayer);
@@ -1422,9 +1832,15 @@ async function matchRoads(){
   // Stationary WiFi scatter (speed≈0 drift at stops) poisons Valhalla's
   // matching — drop it, but always keep timelinePath gap-fillers.
   const runs=[];let cur=[];
-  for(const p of pos){
+  for(let idx=0;idx<pos.length;idx++){
+    const p=pos[idx];
     if(cur.length&&p[0]-cur[cur.length-1][0]>GAP){if(cur.length>2)runs.push(cur);cur=[];}
-    const keep=p[6]==="timelinePath"||p[4]>1.5||!cur.length;
+    let implied=0;
+    if(cur.length){
+      const prev=cur[cur.length-1], dt=(p[0]-prev[0])/1000;
+      if(dt>0) implied=hav(prev[2],prev[3],p[2],p[3])*1000/dt;
+    }
+    const keep=p[6]==="timelinePath"||p[4]>1.5||implied>1.5||!cur.length;
     if(keep&&(!cur.length||hav(cur[cur.length-1][2],cur[cur.length-1][3],p[2],p[3])>0.025))cur.push(p);
   }
   if(cur.length>2)runs.push(cur);
@@ -1477,31 +1893,28 @@ async function matchRoads(){
     const verts=shapes.reduce((s,g)=>s+g.length,0);
     if(verts<10)throw new Error("no match returned");
     let km=0,turn=0,bends=0,left=0,right=0,best=null,twTT=0,twT=0;
-    for(const g of shapes){const m=analyseDense(g);
+    for(const sg of speedShapes){ if(sg.length<2)continue;
+      const g=sg.map(v=>[v[0],v[1]]);
+      const m=analyseDense(g);
       km+=m.km;turn+=m.turn;bends+=m.bends;left+=m.left;right+=m.right;twTT+=m.twTT;twT+=m.twT;
       const bw=bestWindow(m.samples,m.km);
       if(bw!=null)best=Math.max(best||0,bw);}
     STATS.twistBest=best;
-    STATS.km=km; STATS.twist=turn/km; STATS.twistGood=twT>0?twTT/twT:turn/km;
+    STATS.km=km; STATS.twist=km>0?turn/km:0; STATS.twistGood=twT>0?twTT/twT:(km>0?turn/km:0);
     STATS.bends=bends; STATS.bendL=left; STATS.bendR=right;
     $("sBends").textContent=`${bends} (${left}/${right})`;
     renderStats();
     for(const id of["sKm","sBends","sTwist"])$(id).parentElement.classList.add("matched");
     btn.textContent=`⌖ road-matched · ${verts.toLocaleString()} pts`;btn.style.animation="none";
     $("note").textContent="Distance, bends and twistiness are now road-matched (⌖): computed on the full OSM road geometry between your fixes via Valhalla. Bends = sustained direction changes ≥35°. Change the date range to reset to raw-GPS stats.";
-    // store the matched track (with speed + gap markers) so the ride card / flythrough can use it
+    // store the matched track (with speed + gap markers) so the ride card / flythrough can use it.
+    // Do NOT splice via global nearestRaw across the whole trip — on round trips that replays loops backwards!
     const {a,b}=slice(); const mpos=[]; let t=0,prevV=null;
-    const nearestRaw=(la,lo)=>{let bi=0,bd=Infinity;for(let i=0;i<pos.length;i++){const d=hav(la,lo,pos[i][2],pos[i][3]);if(d<bd){bd=d;bi=i;}}return bi;};
     for(const sg of speedShapes){ if(!sg.length)continue;
       if(prevV){
         const gapKm=hav(prevV[0],prevV[1],sg[0][0],sg[0][1]);
-        if(gapKm>2 && gapKm<60){
-          // Valhalla only partially matched here — fill the hole with the raw fixes that cover it
-          const ia=nearestRaw(prevV[0],prevV[1]),ib=nearestRaw(sg[0][0],sg[0][1]),lo=Math.min(ia,ib),hi=Math.max(ia,ib);
-          for(let k=lo+1;k<hi;k++){mpos.push([t,new Date(t).toISOString(),pos[k][2],pos[k][3],pos[k][4]||0,null,"raw",(pos[k][1]||"").slice(0,10)]);t+=1000;}
-          t+=1000;
-        } else if(gapKm>=60){ t+=GAP+2000; }   // genuine break (ferry / data loss) — keep it a gap
-        else { t+=1000; }                        // adjacent shapes → just connect
+        if(gapKm>=60){ t+=GAP+2000; }   // genuine break (ferry / data loss) — keep it a gap
+        else { t+=1000; }               // adjacent chunks → connect sequentially
       }
       for(const v of sg){ mpos.push([t,new Date(t).toISOString(),v[0],v[1],v[2],null,"matched",v[3]]); t+=1000; }
       prevV=sg[sg.length-1];
@@ -1645,17 +2058,44 @@ const GAP=15*60*1000;
 function parseLL(s){const m=String(s).match(/(-?\d+\.?\d*)[°\s]*,\s*(-?\d+\.?\d*)/);return m?[+m[1],+m[2]]:null;}
 function sigStamp(o){return o.timestamp||o.deliveryTime||o.startTime||"";}
 
+function mapActivityType(googleType){
+  const t=String(googleType||"").toUpperCase();
+  if(t==="WALKING"||t==="RUNNING"||t==="HIKING"||t==="ON_FOOT")return "onfoot";
+  if(t==="IN_PASSENGER_VEHICLE"||t==="IN_BUS"||t==="IN_TRAIN"||t==="IN_SUBWAY"||t==="IN_FERRY"||t==="FLYING")return "other";
+  if(t==="MOTORCYCLING"||t==="ON_BICYCLE"||t==="CYCLING")return "riding";
+  return "riding";
+}
+
 function index(){
-  POS=[];DAYS=new Map();
+  POS=[];DAYS=new Map();VISITS=[];ACT_SEGS=[];
+  for(const s of DATA.semanticSegments){
+    const s1=Date.parse(s.startTime||""), s2=Date.parse(s.endTime||"");
+    if(!isFinite(s1)||!isFinite(s2)||s2<=s1)continue;
+    if(s.visit){
+      VISITS.push({t1:s1,t2:s2,durMin:Math.round((s2-s1)/60000),startIso:s.startTime||"",endIso:s.endTime||""});
+    }
+    if(s.activity){
+      const rawType=(s.activity.topCandidate&&s.activity.topCandidate.type)||"";
+      const act=mapActivityType(rawType);
+      const km=(Number(s.activity.distanceMeters)||0)/1000;
+      const durMin=Math.max(1,Math.round((s2-s1)/60000));
+      const avgKmh=km/(durMin/60);
+      let defaultTag="walking";
+      if(rawType==="RUNNING"||avgKmh>=6.0)defaultTag="running";
+      else if(rawType==="HIKING")defaultTag="trekking";
+      else if(durMin>=25)defaultTag="explore";
+      ACT_SEGS.push({id:(s.startTime||"")+"_"+rawType,t1:s1,t2:s2,rawType,act,km,durMin,avgKmh,startIso:s.startTime||"",endIso:s.endTime||"",defaultTag});
+    }
+  }
+  const inLongVisit=t=>{for(const v of VISITS){if(v.durMin>=30&&t>=v.t1&&t<=v.t2)return true;}return false;};
+  const actAt=t=>{for(const a of ACT_SEGS){if(t>=a.t1&&t<=a.t2)return a.act;}return "unknown";};
   for(const r of DATA.rawSignals){
     const p=r.position; if(!p||!p.LatLng)continue;
     const ll=parseLL(p.LatLng); const iso=p.timestamp||""; if(!ll||!iso)continue;
-    POS.push([Date.parse(iso),iso,ll[0],ll[1],p.speedMetersPerSecond||0,p.altitudeMeters,p.source||""]);
+    const t=Date.parse(iso);
+    POS.push([t,iso,ll[0],ll[1],p.speedMetersPerSecond||0,p.altitudeMeters,p.source||"",actAt(t),inLongVisit(t)]);
   }
   POS.sort((a,b)=>a[0]-b[0]);
-  // Fill gaps using timelinePath points from semantic segments — Google's own
-  // smoothed path, often present exactly where raw position signals drop out.
-  // Only add a path point if no raw fix exists within 2 minutes of it.
   const rawTs=POS.map(p=>p[0]);
   const nearestRaw=t=>{
     if(!rawTs.length)return Infinity;
@@ -1670,10 +2110,11 @@ function index(){
     for(const tp of s.timelinePath){
       const ll=parseLL(tp.point); const iso=tp.time||""; if(!ll||!iso)continue;
       const t=Date.parse(iso);
-      if(nearestRaw(t)>120000) fill.push([t,iso,ll[0],ll[1],0,null,"timelinePath"]);
+      if(nearestRaw(t)>120000) fill.push([t,iso,ll[0],ll[1],0,null,"timelinePath",actAt(t),inLongVisit(t)]);
     }
   }
   if(fill.length){POS=POS.concat(fill);POS.sort((a,b)=>a[0]-b[0]);}
+  for(const p of POS){ if(p[7]==="unknown") p[7]="riding"; }
   const bump=(day,k)=>{if(!day)return;const d=DAYS.get(day)||{seg:0,fix:0};d[k]++;DAYS.set(day,d);};
   for(const s of DATA.semanticSegments) bump((s.startTime||"").slice(0,10),"seg");
   for(const p of POS) bump(p[1].slice(0,10),"fix");
@@ -1682,7 +2123,7 @@ function index(){
     $("d1").min=$("d2").min=days[0]; $("d1").max=$("d2").max=days[days.length-1];
     $("d1").value=$("d2").value=days[days.length-1];
     $("d1").disabled=$("d2").disabled=false;
-    ["exJson","exGpx","exCsv","exGpxDays","exRoad","addRider","bestBtn"].forEach(id=>$(id).disabled=false);
+    ["exJson","exGpx","exCsv","exGpxDays","exRoad","addRider","bestBtn","openOverlayBtn"].forEach(id=>{if($(id))$(id).disabled=false;});
     document.querySelectorAll(".cardbtn").forEach(b=>b.disabled=false);
   }
   renderDayList(days);
@@ -1702,7 +2143,7 @@ function renderDayList(days){
   }
 }
 
-document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+document.querySelectorAll(".chip[data-r]").forEach(c=>c.addEventListener("click",()=>{
   if(!DAYS.size)return;
   const days=[...DAYS.keys()].sort(), last=days[days.length-1], r=c.dataset.r;
   const iso=d=>d.toISOString().slice(0,10);
@@ -1718,6 +2159,30 @@ $("d2").addEventListener("change",refresh);
 
 function inRange(day,a,b){return day>=a&&day<=b;}
 
+function filterGlitches(arr){
+  LAST_GLITCH_DROPPED=0;
+  if(!CUSTOM.glitchFilter||arr.length<3)return arr;
+  const maxKmh=Math.max(50,Number(CUSTOM.glitchMaxKmh)||120);
+  const hardMax=Math.max(200,maxKmh*1.65);
+  const out=[];
+  for(const p of arr){
+    if(out.length){
+      const prev=out[out.length-1], dtH=(p[0]-prev[0])/36e5;
+      if(dtH>0){
+        const dk=hav(prev[2],prev[3],p[2],p[3]);
+        const spd=dk/dtH;
+        const isWifiOnly=String(p[6]||"").toUpperCase().includes("WIFI_ONLY");
+        if((isWifiOnly&&dk>0.35&&spd>maxKmh)||(dk>0.8&&spd>hardMax)){
+          LAST_GLITCH_DROPPED++;
+          continue;
+        }
+      }
+    }
+    out.push(p);
+  }
+  return out;
+}
+
 function slice(){
   const a=$("d1").value,b=$("d2").value;
   const segs=DATA.semanticSegments.filter(s=>{
@@ -1727,8 +2192,69 @@ function slice(){
   const raws=DATA.rawSignals.filter(r=>{
     const o=Object.values(r)[0]||{}; return inRange(sigStamp(o).slice(0,10),a,b);
   });
-  const pos=POS.filter(p=>inRange(p[1].slice(0,10),a,b));
+  let pos=POS.filter(p=>inRange(p[1].slice(0,10),a,b));
+  pos=filterGlitches(pos);
+  const sum={riding:{km:0,ms:0,segs:0},onfoot:{km:0,ms:0,segs:0,runKm:0,walkKm:0},other:{km:0,ms:0,segs:0}};
+  for(const s of ACT_SEGS){
+    const d1=s.startIso.slice(0,10), d2=s.endIso.slice(0,10);
+    if(!inRange(d1,a,b)&&!inRange(d2,a,b))continue;
+    sum[s.act].segs++;
+    sum[s.act].km+=s.km;
+    sum[s.act].ms+=s.durMin*60000;
+    if(s.act==="onfoot"){
+      const tag=FOOT_LABELS[s.id]||s.defaultTag;
+      if(tag==="running")sum.onfoot.runKm+=s.km; else sum.onfoot.walkKm+=s.km;
+    }
+  }
+  LAST_ACT_SUMMARY=sum;
+  pos=pos.filter(p=>{
+    const act=p[7]||"riding";
+    if(act==="riding"&&!CUSTOM.incRiding)return false;
+    if(act==="onfoot"&&!CUSTOM.incOnFoot)return false;
+    if(act==="other"&&!CUSTOM.incOther)return false;
+    if(CUSTOM.excludeVisits&&p[8]&&act!=="onfoot")return false;
+    return true;
+  });
   return {a,b,segs,raws,pos};
+}
+
+function renderActivityPanels(a,b){
+  const strip=$("actBreakdown"), footWrap=$("footWrap"), footList=$("footList"), footN=$("footN");
+  const badge=$("actFilterBadge");
+  if(badge){
+    const parts=[];
+    if(CUSTOM.excludeVisits)parts.push("no visits");
+    if(LAST_GLITCH_DROPPED)parts.push(`-${LAST_GLITCH_DROPPED} glitch`);
+    badge.textContent=parts.length?parts.join(" · "):"raw";
+  }
+  if(strip){
+    const s=LAST_ACT_SUMMARY;
+    const pills=[];
+    if(s.riding.segs||s.riding.km>0.1) pills.push(`<span class="act-pill" style="opacity:${CUSTOM.incRiding?1:.45}"><span class="act-dot" style="background:${CUSTOM.routeMode==='solid'?CUSTOM.solidColor:'#3DDC5C'}"></span>🏍 Riding <b>${s.riding.km.toFixed(1)} km</b> · ${fmtDur(s.riding.ms)}</span>`);
+    if(s.onfoot.segs||s.onfoot.km>0.02) pills.push(`<span class="act-pill" style="opacity:${CUSTOM.incOnFoot?1:.45}"><span class="act-dot" style="background:${CUSTOM.footColor}"></span>🥾 On Foot <b>${s.onfoot.km.toFixed(2)} km</b> · ${fmtDur(s.onfoot.ms)}</span>`);
+    if(s.other.segs||s.other.km>0.05) pills.push(`<span class="act-pill" style="opacity:${CUSTOM.incOther?1:.45}"><span class="act-dot" style="background:#9AA6B4"></span>🚗 Other <b>${s.other.km.toFixed(1)} km</b> · ${fmtDur(s.other.ms)}</span>`);
+    if(LAST_GLITCH_DROPPED) pills.push(`<span class="act-pill" style="border-color:rgba(255,179,0,.45)">🛡 Filtered <b>${LAST_GLITCH_DROPPED}</b> glitch pts</span>`);
+    strip.innerHTML=pills.join("");
+    strip.hidden=!pills.length;
+  }
+  if(footWrap&&footList&&footN){
+    const items=ACT_SEGS.filter(s=>s.act==="onfoot"&&(inRange(s.startIso.slice(0,10),a,b)||inRange(s.endIso.slice(0,10),a,b)));
+    footWrap.hidden=!items.length;
+    footN.textContent=`${items.length} segments`;
+    footList.innerHTML="";
+    for(const seg of items){
+      const row=document.createElement("div"); row.className="foot-item";
+      const curTag=FOOT_LABELS[seg.id]||seg.defaultTag;
+      row.innerHTML=`<span>${seg.startIso.slice(5,16).replace("T"," ")} · <b>${seg.km.toFixed(2)} km</b> (${seg.durMin}m · ${seg.avgKmh.toFixed(1)} km/h)</span>`;
+      const sel=document.createElement("select");
+      [["walking","🚶 Walk"],["trekking","🥾 Trekking"],["running","🏃 Running"],["explore","🧭 Explore"]].forEach(([v,lab])=>{
+        const o=document.createElement("option");o.value=v;o.textContent=lab;if(v===curTag)o.selected=true;sel.appendChild(o);
+      });
+      sel.addEventListener("change",()=>{FOOT_LABELS[seg.id]=sel.value;saveFootLabels();refresh();});
+      row.appendChild(sel);
+      footList.appendChild(row);
+    }
+  }
 }
 
 const R=6371;
@@ -1740,10 +2266,10 @@ function hav(la1,lo1,la2,lo2){
 
 function refresh(){
   if(!DATA)return;
-  const {segs,pos}=slice();
+  const {a,b,segs,pos}=slice();
   let km=0,vmax=0,visits=0;
   for(let i=1;i<pos.length;i++){
-    if(pos[i][0]-pos[i-1][0]<15*60*1000) km+=hav(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3]);
+    if(pos[i][0]-pos[i-1][0]<GAP) km+=hav(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3]);
   }
   for(const p of pos) vmax=Math.max(vmax,p[4]||0);
   for(const s of segs) if(s.visit)visits++;
@@ -1752,15 +2278,17 @@ function refresh(){
   $("sVis").textContent=visits;
   STATS.km=km||0; STATS.max=vmax?vmax*3.6:null;
   rideStats(pos,km);
-  $("note").textContent=pos.length?"Distance is straight-line between fixes (gaps >15 min skipped). Bends and curviness are estimates from ~1-min GPS fixes — the real road has more corners than the data can see.":"";
+  renderActivityPanels(a,b);
+  $("note").textContent=pos.length?`Distance between fixes (gaps >15 min skipped${CUSTOM.excludeVisits?", overnight/long visits ≥30m excluded":""}${CUSTOM.glitchFilter?", WIFI_ONLY glitches filtered":""}).`:"";
   for(const id of["sKm","sBends","sTwist"])$(id).parentElement.classList.remove("matched");
   $("matchBtn").textContent="⌖ match to roads";$("matchBtn").disabled=false;$("matchBtn").style.animation="";
   if(matchedLine&&mapLayer){mapLayer.removeLayer(matchedLine);matchedLine=null;}
-  MATCHED=null;   // matched result is per-range; drop it when the selection changes
+  MATCHED=null;
   drawTrack(pos);
   drawProfile(pos);
   if(mapOn) drawMap(pos);
   if(typeof updateExtras==="function") updateExtras(pos);
+  if(typeof renderOverlayPreview==="function"&&$("ovModal")&&!$("ovModal").hidden) renderOverlayPreview();
 }
 
 function bearing(la1,lo1,la2,lo2){
@@ -1769,13 +2297,21 @@ function bearing(la1,lo1,la2,lo2){
   return (Math.atan2(y,x)*180/Math.PI+360)%360;
 }
 
-// Pure ride-metric computation (no DOM) — reused by the day view, tour summary,
-// best-bit finder and multi-rider duel. Mirrors the original rideStats maths exactly.
 function computeRide(pos){
   let km=0,moveMs=0,climb=0,turnSum=0,bendL=0,bendR=0,vmax=0;
   for(let i=1;i<pos.length;i++){
     const dt=pos[i][0]-pos[i-1][0], dk=hav(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3]);
-    if(dt<15*60*1000){ km+=dk; if(dk>0.02||pos[i][4]>2) moveMs+=dt; }
+    if(dt>0&&dt<GAP){
+      km+=dk;
+      const impliedKmh=dk/(dt/36e5);
+      const isFoot=pos[i][7]==="onfoot";
+      if(CUSTOM.excludeVisits){
+        if(isFoot){ if(impliedKmh>=1.5||dk>0.015) moveMs+=dt; }
+        else { if(impliedKmh>=5||pos[i][4]>=1.4) moveMs+=dt; }
+      }else{
+        if(dk>0.02||pos[i][4]>2) moveMs+=dt;
+      }
+    }
     if(pos[i][4]) vmax=Math.max(vmax,pos[i][4]);
   }
   if(pos[0]&&pos[0][4]) vmax=Math.max(vmax,pos[0][4]);
@@ -1786,17 +2322,15 @@ function computeRide(pos){
     else lastA=a;
   }
   let prevB=null,acc=0;
-  // per-~1km bins → "good bits" twistiness: self-weighted mean °/km (Σturn²/km ÷ Σturn),
-  // which reflects the character of the twisty roads and ignores straight transit.
   let binKm=0,binTurn=0,sumTT=0,sumT=0;
   const closeBin=()=>{ if(binKm>0.15&&binTurn>0){sumTT+=binTurn*binTurn/binKm;sumT+=binTurn;} binKm=0;binTurn=0; };
   for(let i=1;i<pos.length;i++){
     const dt=pos[i][0]-pos[i-1][0], dk=hav(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3]);
-    if(dt>=15*60*1000||dk<0.015){closeBin();prevB=null;acc=0;continue;}
+    if(dt>=GAP||dk<0.015){closeBin();prevB=null;acc=0;continue;}
     binKm+=dk;
     const b=bearing(pos[i-1][2],pos[i-1][3],pos[i][2],pos[i][3]);
     if(prevB!=null){
-      let d=((b-prevB+540)%360)-180;   // -180..180, +ve = right
+      let d=((b-prevB+540)%360)-180;
       if(Math.abs(d)<100){
         turnSum+=Math.abs(d); binTurn+=Math.abs(d);
         if(acc!==0 && Math.sign(d)!==Math.sign(acc)) acc=0;
@@ -2310,7 +2844,8 @@ async function ensureMatched(){
 }
 async function flythrough(layout){
   layout=layout||"horizontal"; const horiz=layout==="horizontal", vert=layout==="vertical";
-  const {pos:rawpos,a,b}=slice();
+  let {pos:rawpos,a,b}=slice();
+  rawpos=applyPrivacyTrim(rawpos);
   if(rawpos.length<3)return;
   const nDaysF=(()=>{const s=new Set();for(const p of rawpos){const d=(p[1]||"").slice(0,10);if(d)s.add(d);}return s.size||1;})();
   const mime=pickVideoMime();
@@ -2319,20 +2854,24 @@ async function flythrough(layout){
   const endBusy=()=>{busy.hidden=true;flybtns.forEach(x=>x.disabled=false);};
   if(!mime){setBusy("No recorder support");setTimeout(()=>busy.hidden=true,2000);return;}
   flybtns.forEach(x=>x.disabled=true);
-  // match to roads first (accurate bends/twistiness + smoother dense line) for sane-sized ranges
-  setBusy("Matching roads…");
-  let src=rawpos; try{const M=await ensureMatched(); if(M&&M.pos.length>2)src=M.pos;}catch(e){}
+  let src=rawpos;
+  if(CUSTOM.autoValhalla){
+    setBusy("Matching roads…");
+    try{const M=await ensureMatched(); if(M&&M.pos.length>2)src=M.pos;}catch(e){}
+  }
   const pos=thinFly(src);
-  const dayOf=p=>p[7]||(p[1]&&String(p[1]).slice(0,10))||a;
-  let dayWx=null;   // per-day weather for multi-day rides → cross-faded as the head crosses days
-  if(a!==b){ setBusy("Fetching weather…"); try{ dayWx=await getDailyWx(rawpos,a,b);}catch(e){} }
-  const [W,H]={vertical:[1080,1920],square:[1080,1080],horizontal:[1920,1080]}[layout], P=tcfg().card;
+  const dayOf=p=>(p[1]&&String(p[1]).slice(0,10))||p[7]||a;
+  const flyDaySet=[...new Set(pos.map(dayOf).filter(Boolean))].sort();
+  const flyDayIdx=new Map(flyDaySet.map((d,i)=>[d,i]));
+  let dayWx=null;
+  if(CUSTOM.showWeather&&CUSTOM.flyBg==="map"&&a!==b){ setBusy("Fetching weather…"); try{ dayWx=await getDailyWx(rawpos,a,b);}catch(e){} }
+  const [W,H]={vertical:[1080,1920],square:[1080,1080],horizontal:[1920,1080]}[layout], P=cardPalette();
+  const flyBgMode=CUSTOM.flyBg||"map";
+  const skipTiles=flyBgMode!=="map"||P.noMap;
   setBusy("Rendering video…");
   try{await document.fonts.ready;}catch(e){}
   const cond=(w,s)=>`${w} ${Math.round(s)}px 'Saira Condensed','Archivo',sans-serif`, mono=s=>`600 ${Math.round(s)}px 'IBM Plex Mono',monospace`;
   const dfmt=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-  const bucket=k=>k<30?"c0":k<60?"c1":k<90?"c2":"c3";
-  // ---- projection: fit route into the FULL frame, tiles one zoom deeper for sharp zoom ----
   let minLa=90,maxLa=-90,minLo=180,maxLo=-180;
   for(const p of pos){minLa=Math.min(minLa,p[2]);maxLa=Math.max(maxLa,p[2]);minLo=Math.min(minLo,p[3]);maxLo=Math.max(maxLo,p[3]);}
   const padLa=(maxLa-minLa)*0.10||0.003,padLo=(maxLo-minLo)*0.10||0.003;
@@ -2341,39 +2880,35 @@ async function flythrough(layout){
   const lon2x=lo=>(lo+180)/360;
   let zf=3; for(;zf<17;zf++){const px=(lon2x(maxLo)-lon2x(minLo))*256*2**(zf+1),py=(lat2y(minLa)-lat2y(maxLa))*256*2**(zf+1); if(px>W||py>H)break;}
   zf=Math.max(3,Math.min(zf,15));
-  // detail base zoom: go 2 deeper than fit for a sharp close-up, unless that's too many tiles
   const tileCount=zz=>{const s=2**zz*256;return (Math.floor(lon2x(maxLo)*s/256)-Math.floor(lon2x(minLo)*s/256)+3)*(Math.floor(lat2y(minLa)*s/256)-Math.floor(lat2y(maxLa)*s/256)+3);};
   let z=Math.min(16,zf+2); if(tileCount(z)>600)z=Math.min(16,zf+1); if(tileCount(z)>600)z=zf;
   const scale=2**z*256;
   const wx0=lon2x(minLo)*scale, wx1=lon2x(maxLo)*scale, wy0=lat2y(maxLa)*scale, wy1=lat2y(minLa)*scale;
   const worldW=wx1-wx0||1, worldH=wy1-wy0||1, bcx=(wx0+wx1)/2, bcy=(wy0+wy1)/2;
-  // camera scales & final overview crop (computed up-front so the overview-fill layer can be sized)
-  const kOver=Math.min(W/worldW,H/worldH)*0.92, kDetail=Math.min(kOver*(horiz?4.5:7.2),horiz?1.35:2.0);   // tighter follow on tall/square
+  const kOver=Math.min(W/worldW,H/worldH)*0.92, kDetail=Math.min(kOver*(horiz?4.5:7.2),horiz?1.35:2.0);
   const clr = horiz ? {w:0.66,h:0.86,sx:0.34,sy:0.52} : vert ? {w:1.02,h:0.62,sx:0.5,sy:0.35} : {w:1.0,h:0.72,sx:0.5,sy:0.42};
   const kEnd=Math.min((W*clr.w)/worldW,(H*clr.h)/worldH);
-  // fetch a NO-LABELS base map (place names are drawn as vector city labels instead — crisp + filterable)
-  const tiles=[],jobs=[]; const T=2**z;
-  const baseStyle=P.tiles.replace(/_all$/,"_nolabels").replace(/(voyager)$/,"$1_nolabels");
-  for(let tx=Math.floor(wx0/256)-1;tx<=Math.floor(wx1/256)+1;tx++)
-    for(let ty=Math.floor(wy0/256)-1;ty<=Math.floor(wy1/256)+1;ty++){
-      if(ty<0||ty>=T)continue; const wtx=((tx%T)+T)%T, X=tx*256, Y=ty*256;
-      jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
-        im.onload=()=>{tiles.push({im,x:X,y:Y});res();};im.onerror=()=>res();im.src=`https://a.basemaps.cartocdn.com/${baseStyle}/${z}/${wtx}/${ty}.png`;}));
-    }
-  // a wide route in a tall frame leaves the bbox short of the frame edges at the final zoom-out,
-  // exposing a hard map edge top/bottom. Fetch a coarse base layer covering the WHOLE overview
-  // viewport (at a lower zoom → few tiles) and paint it under the sharp detail tiles.
-  const otiles=[],oscx=W*clr.sx,oscy=H*clr.sy;
+  const tiles=[],otiles=[],jobs=[]; const T=2**z;
+  const oscx=W*clr.sx,oscy=H*clr.sy;
   const fx0=Math.min(wx0,bcx-oscx/kEnd)-128, fx1=Math.max(wx1,bcx+(W-oscx)/kEnd)+128;
   const fy0=Math.min(wy0,bcy-oscy/kEnd)-128, fy1=Math.max(wy1,bcy+(H-oscy)/kEnd)+128;
   const oz=Math.max(3,Math.min(z-1,zf-1)), of=2**(z-oz), OT=2**oz, ostep=256*of;
-  for(let otx=Math.floor(fx0/ostep);otx<=Math.floor(fx1/ostep);otx++)
-    for(let oty=Math.floor(fy0/ostep);oty<=Math.floor(fy1/ostep);oty++){
-      if(oty<0||oty>=OT)continue; const wtx=((otx%OT)+OT)%OT, X=otx*ostep, Y=oty*ostep;
-      jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
-        im.onload=()=>{otiles.push({im,x:X,y:Y,s:ostep+of});res();};im.onerror=()=>res();im.src=`https://a.basemaps.cartocdn.com/${baseStyle}/${oz}/${wtx}/${oty}.png`;}));
-    }
-  await Promise.all(jobs);
+  if(!skipTiles){
+    const baseStyle=P.tiles.replace(/_all$/,"_nolabels").replace(/(voyager)$/,"$1_nolabels");
+    for(let tx=Math.floor(wx0/256)-1;tx<=Math.floor(wx1/256)+1;tx++)
+      for(let ty=Math.floor(wy0/256)-1;ty<=Math.floor(wy1/256)+1;ty++){
+        if(ty<0||ty>=T)continue; const wtx=((tx%T)+T)%T, X=tx*256, Y=ty*256;
+        jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
+          im.onload=()=>{tiles.push({im,x:X,y:Y});res();};im.onerror=()=>res();im.src=cartoUrl(`https://a.basemaps.cartocdn.com/${baseStyle}/${z}/${wtx}/${ty}.png`);}));
+      }
+    for(let otx=Math.floor(fx0/ostep);otx<=Math.floor(fx1/ostep);otx++)
+      for(let oty=Math.floor(fy0/ostep);oty<=Math.floor(fy1/ostep);oty++){
+        if(oty<0||oty>=OT)continue; const wtx=((otx%OT)+OT)%OT, X=otx*ostep, Y=oty*ostep;
+        jobs.push(new Promise(res=>{const im=new Image();im.crossOrigin="anonymous";
+          im.onload=()=>{otiles.push({im,x:X,y:Y,s:ostep+of});res();};im.onerror=()=>res();im.src=cartoUrl(`https://a.basemaps.cartocdn.com/${baseStyle}/${oz}/${wtx}/${oty}.png`);}));
+      }
+    await Promise.all(jobs);
+  }
   await loadCities();
   // major cities within the view, in world px — drawn as crisp vector labels, filtered/faded by zoom
   const kmPerPx=Math.cos((minLa+maxLa)/2*Math.PI/180)*40075/scale;
@@ -2596,68 +3131,69 @@ async function flythrough(layout){
   }catch(e){setBusy("Recorder failed");setTimeout(endBusy,2000);return;}
   rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};
   const done=new Promise(res=>rec.onstop=res);   // (recorder started after the warm-up below)
-  // animation length scales with ride distance so the reveal speed stays sane (a 400 km day ≈ 11 s,
-  // clamped so short rides aren't too quick and whole-tour ranges aren't endless)
-  const DRAW=Math.round(Math.min(34000,Math.max(12000,total*70)));   // ~2.5× slower reveal than before
-  const SETTLE=500, ZOUT=3000, HOLD=(horiz||vert)?3700:1700;   // longer read time on the overview
-  // FIXED-STEP simulation time: each painted frame advances exactly 1/30 s regardless of
-  // wall clock, so motion strides are perfectly uniform (wall-clock sampling made captured
-  // frames advance by varying amounts → judder even with every frame unique)
+  const userDraw=Number(CUSTOM.flyDrawSec)||0;
+  const DRAW=userDraw>0?Math.round(userDraw*1000):Math.round(Math.min(34000,Math.max(12000,total*70)));
+  const userHold=Number(CUSTOM.flyHoldSec);
+  const SETTLE=500, ZOUT=userDraw>0&&userDraw<=12?1800:3000, HOLD=Math.round((isFinite(userHold)&&userHold>0?userHold:((horiz||vert)?3.7:1.7))*1000);
   let simT=0, warm=true;
   setBusy("Rendering video…");
   const easeIO=e=>e<.5?2*e*e:1-((-2*e+2)**2)/2;
-  // reveal velocity: constant for the first C of the draw, then ramps to 0 → the line
-  // glides to a stop before the zoom-out (no speed jump; area under the curve = 1)
   const RC=0.72, RV=2/(1+RC);
   const revealFrac=p=>{if(p<=RC)return RV*p;const u=p-RC;return RV*RC+RV*(u-u*u/(2*(1-RC)));};
-  let camX=null,camY=null,snap=null; const SMOOTH=total>700?0.05:0.10;   // gentler follow-cam pan on longer routes (less edge wobble)
-  let shownDay=null,fadeStart=-1; const WXFADE=700;   // per-day weather cross-fade state
+  let camX=null,camY=null,snap=null; const SMOOTH=total>700?0.05:0.10;
+  let shownDay=null,fadeStart=-1; const WXFADE=700;
+  const bgFill=flyBgMode==="chroma"?"#00FF00":flyBgMode==="black"?"#000000":P.bg;
+  const flyLwScale=Number(CUSTOM.lineWidth)||1;
   function frame(){
     const el=simT; let frac,k,cwx,cwy,scx=W/2,scy=H/2;
-    if(el<DRAW+SETTLE){                       // draw + a brief settle held on the finished detail view
-      frac=revealFrac(Math.min(1,el/DRAW));   // constant, then eases to a stop near the end
+    if(el<DRAW+SETTLE){
+      frac=revealFrac(Math.min(1,el/DRAW));
       const h=headWorld(frac*total);
       if(camX==null){camX=h[0];camY=h[1];}
-      camX+=(h[0]-camX)*SMOOTH; camY+=(h[1]-camY)*SMOOTH;   // smooth the movement
+      camX+=(h[0]-camX)*SMOOTH; camY+=(h[1]-camY)*SMOOTH;
       k=kDetail; cwx=camX; cwy=camY;
-      const hw=W/(2*k),hh=H/(2*k);            // keep the detail window on fetched tiles
+      const hw=W/(2*k),hh=H/(2*k);
       cwx = worldW/2>hw ? Math.min(Math.max(cwx,wx0+hw),wx1-hw) : bcx;
       cwy = worldH/2>hh ? Math.min(Math.max(cwy,wy0+hh),wy1-hh) : bcy;
       camX=cwx; camY=cwy;
-      snap={x:cwx,y:cwy,k:k,scx:W/2,scy:H/2};  // remember the exact camera state at the transition
-    } else { frac=1; const e=Math.min(1,(el-DRAW-SETTLE)/ZOUT), t=easeIO(e);  // ease-in-out zoom-out FROM snap (no jump)
+      snap={x:cwx,y:cwy,k:k,scx:W/2,scy:H/2};
+    } else { frac=1; const e=Math.min(1,(el-DRAW-SETTLE)/ZOUT), t=easeIO(e);
       k=snap.k+(kEnd-snap.k)*t; cwx=snap.x+(bcx-snap.x)*t; cwy=snap.y+(bcy-snap.y)*t;
       scx=snap.scx+(W*clr.sx-snap.scx)*t; scy=snap.scy+(H*clr.sy-snap.scy)*t; }
     ctx.setTransform(1,0,0,1,0,0);
-    ctx.fillStyle=P.bg;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=bgFill;ctx.fillRect(0,0,W,H);
     ctx.save();
     ctx.setTransform(k,0,0,k, scx-cwx*k, scy-cwy*k);
-    const vx0=cwx-scx/k,vx1=cwx+(W-scx)/k,vy0=cwy-scy/k,vy1=cwy+(H-scy)/k;   // cull tiles outside the camera
-    for(const t of otiles){ if(t.x+t.s<vx0||t.x>vx1||t.y+t.s<vy0||t.y>vy1)continue; ctx.drawImage(t.im,t.x,t.y,t.s,t.s); }   // coarse fill under…
-    for(const t of tiles){ if(t.x+257<vx0||t.x>vx1||t.y+257<vy0||t.y>vy1)continue; ctx.drawImage(t.im,t.x,t.y,257,257); }   // …sharp detail tiles
-    ctx.lineWidth=(W*0.0034)/k; ctx.lineJoin="round"; ctx.lineCap="round";
+    const vx0=cwx-scx/k,vx1=cwx+(W-scx)/k,vy0=cwy-scy/k,vy1=cwy+(H-scy)/k;
+    if(!skipTiles){
+      for(const t of otiles){ if(t.x+t.s<vx0||t.x>vx1||t.y+t.s<vy0||t.y>vy1)continue; ctx.drawImage(t.im,t.x,t.y,t.s,t.s); }
+      for(const t of tiles){ if(t.x+257<vx0||t.x>vx1||t.y+257<vy0||t.y>vy1)continue; ctx.drawImage(t.im,t.x,t.y,257,257); }
+    }
+    const baseLw=(W*0.0034*flyLwScale)/k;
+    ctx.lineWidth=baseLw; ctx.lineJoin="round"; ctx.lineCap="round";
     const reveal=frac*total;
-    const cm=64/k;   // cull margin in world px
+    const cm=64/k;
     for(let i=1;i<pos.length;i++){ if(brk[i])continue; if(cum[i-1]>=reveal)break;
       const A=WPT[i-1]; let bx=WPT[i][0],by=WPT[i][1];
-      // skip segments wholly outside the camera — at detail zoom that's most of the
-      // revealed line, and per-segment strokes were what dragged headless below 30 fps
       const part=cum[i]>reveal;
       if(!part&&((A[0]<vx0-cm&&bx<vx0-cm)||(A[0]>vx1+cm&&bx>vx1+cm)||(A[1]<vy0-cm&&by<vy0-cm)||(A[1]>vy1+cm&&by>vy1+cm)))continue;
       let kmh=(pos[i][4]||pos[i-1][4]||0)*3.6; if(!kmh)kmh=segd[i]/((pos[i][0]-pos[i-1][0])/36e5);
-      ctx.strokeStyle=tcfg().speed[bucket(kmh)];
+      const act=pos[i][7]||pos[i-1][7]||"riding";
+      const di=flyDayIdx.get(dayOf(pos[i]))||0;
+      ctx.strokeStyle=routeColor(kmh,di,act);
+      ctx.setLineDash(act==="onfoot"&&CUSTOM.footDashed?[baseLw*2.2,baseLw*2.2]:[]);
       if(part){const f=(reveal-cum[i-1])/((cum[i]-cum[i-1])||1);bx=A[0]+(bx-A[0])*f;by=A[1]+(by-A[1])*f;
         ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(bx,by);ctx.stroke();break;}
       ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(bx,by);ctx.stroke();
     }
+    ctx.setLineDash([]);
     const h=headWorld(reveal);
     ctx.fillStyle=P.accent;ctx.beginPath();ctx.arc(h[0],h[1],(W*0.009)/k,0,7);ctx.fill();
     ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(h[0],h[1],(W*0.0035)/k,0,7);ctx.fill();
     ctx.restore();
     const phz=el<DRAW+SETTLE?"draw":(el<DRAW+SETTLE+ZOUT?"zout":"hold");
-    drawCities(k,scx,scy,cwx,cwy,phz);   // crisp vector city labels in screen space, over the map
-    let ri=pos.length-1; for(let i=1;i<pos.length;i++){if(cum[i]>=reveal){ri=i;break;}}   // reveal index for count-up
-    // weather line: single WX, or the current day's weather cross-faded as the head crosses days
+    if(CUSTOM.showCities&&flyBgMode!=="chroma") drawCities(k,scx,scy,cwx,cwy,phz);
+    let ri=pos.length-1; for(let i=1;i<pos.length;i++){if(cum[i]>=reveal){ri=i;break;}}
     let wxLine=(WX&&WX.a===a&&WX.b===b)?WX.line:null, wxAlpha=1;
     if(dayWx){
       const headDay=dayOf(pos[Math.min(ri,pos.length-1)]);
@@ -2666,39 +3202,34 @@ async function flythrough(layout){
       wxLine=(dayWx[shownDay]||{}).line||null;
       if(fadeStart>=0){ const pp=(el-fadeStart)/WXFADE;
         if(pp>=1){shownDay=headDay;fadeStart=-1;wxLine=(dayWx[shownDay]||{}).line||null;}
-        else if(pp<0.5)wxAlpha=1-pp*2;                       // fade the old day out
-        else {wxAlpha=(pp-0.5)*2; wxLine=(dayWx[headDay]||{}).line||null;} }   // fade the new day in
+        else if(pp<0.5)wxAlpha=1-pp*2;
+        else {wxAlpha=(pp-0.5)*2; wxLine=(dayWx[headDay]||{}).line||null;} }
     }
     overlay(frac,ri,wxLine,wxAlpha);
     busyTxt.textContent="Rendering video… "+Math.min(99,Math.round(el/(DRAW+SETTLE+ZOUT+HOLD)*100))+"%";
-    if(warm)return;   // warm-up paint: recorder not yet running (pacer below schedules)
+    if(warm)return;
   }
-  // ---- warm-up: force-decode every tile and JIT-warm the full frame path BEFORE the
-  // recorder starts — image decode used to land on the first recorded frames (start stutter)
   {const wc=document.createElement("canvas");wc.width=8;wc.height=8;const wctx=wc.getContext("2d");
    for(const t of otiles)try{wctx.drawImage(t.im,0,0,8,8)}catch(e){}
    for(const t of tiles)try{wctx.drawImage(t.im,0,0,8,8)}catch(e){}}
-  frame(); frame();          // two dry paints of the opening view
+  frame(); frame();
   warm=false;
-  // pacer: paint fixed 1/30 s sim steps at ~real time, capturing exactly one frame per step.
-  // Started only once the recorder reports it is live — frames pushed during encoder
-  // spin-up were silently dropped (missing captures = double-stride hitches).
   const STEP=1000/30, TOTAL=DRAW+SETTLE+ZOUT+HOLD;
   function pace(){
     const nw=performance.now();
     if(nw>=nextP-1){
       simT+=STEP; frame();
       try{VTRACK&&VTRACK.requestFrame()}catch(e){}
-      nextP+=STEP; if(nw>nextP+300)nextP=nw+STEP;   // fell behind → resync rather than burst
+      nextP+=STEP; if(nw>nextP+300)nextP=nw+STEP;
     }
     if(simT<TOTAL)requestAnimationFrame(pace); else setTimeout(()=>{try{rec.stop()}catch(e){}},250);
   }
   let nextP=0;
-  rec.onstart=()=>{nextP=performance.now()+100;requestAnimationFrame(pace);};   // small settle after start
-  rec.start(1000);   // timeslice so the tail isn't dropped
+  rec.onstart=()=>{nextP=performance.now()+100;requestAnimationFrame(pace);};
+  rec.start(1000);   // timeslice ensures reliable flush on Chrome/headless and mobile browsers
   await done;
   const ext=mime.indexOf("mp4")>=0?"mp4":"webm";
-  saveBlob(`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}.${ext}`,new Blob(parts,{type:mime}));
+  saveBlob(`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}${flyBgMode==="chroma"?"-green":""}.${ext}`,new Blob(parts,{type:mime}));
   endBusy();
 }
 document.querySelectorAll(".flybtn").forEach(b=>b.addEventListener("click",()=>flythrough(b.dataset.layout)));
@@ -2732,6 +3263,365 @@ function cacheCurrent(name){try{CACHE.put({name,savedAt:Date.now(),data:DATA});}
   const clr=document.createElement("button"); clr.className="export"; clr.style.marginTop="6px"; clr.textContent="✕ clear cached import";
   clr.addEventListener("click",async()=>{await CACHE.clear();btn.hidden=true;clr.hidden=true;});
   btn.after(clr);
+})();
+
+(function initCartoKey(){
+  const inp=$("cartoKey"), applyBtn=$("cartoApply"), clearBtn=$("cartoClear");
+  if(!inp) return;
+  let initial="";
+  try{
+    const qs=new URLSearchParams(location.search).get("carto_key");
+    if(qs && qs.trim()){ initial=qs.trim(); localStorage.setItem("tx_carto_key",initial); }
+    else initial=localStorage.getItem("tx_carto_key")||CARTO_API_KEY;
+  }catch(e){ initial=CARTO_API_KEY; }
+  inp.value=initial;
+  updateCartoBadge();
+  const apply=()=>{
+    const v=inp.value.trim();
+    try{ if(v) localStorage.setItem("tx_carto_key",v); else localStorage.removeItem("tx_carto_key"); }catch(e){}
+    updateCartoBadge();
+    if(v && $("cartoCfg")) $("cartoCfg").open=false;
+    refreshCartoLayers();
+  };
+  inp.addEventListener("input",()=>{
+    const v=inp.value.trim();
+    try{ if(v) localStorage.setItem("tx_carto_key",v); else localStorage.removeItem("tx_carto_key"); }catch(e){}
+    updateCartoBadge();
+  });
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); apply(); } });
+  if(applyBtn) applyBtn.addEventListener("click",apply);
+  if(clearBtn) clearBtn.addEventListener("click",()=>{ inp.value=""; apply(); if($("cartoCfg"))$("cartoCfg").open=true; });
+})();
+
+// ---- Customize Studio & Activity Filters Binding ----
+(function initStudioControls(){
+  const syncUI=()=>{
+    const setVal=(id,v)=>{const el=$(id); if(el) el.value=v;};
+    const setChk=(id,v)=>{const el=$(id); if(el) el.checked=!!v;};
+    setChk("fExclVisits",CUSTOM.excludeVisits);
+    setChk("fGlitch",CUSTOM.glitchFilter);
+    setChk("fAutoValhalla",CUSTOM.autoValhalla);
+    setVal("fGlitchKmh",CUSTOM.glitchMaxKmh);
+    setChk("fIncRiding",CUSTOM.incRiding);
+    setChk("fIncOnFoot",CUSTOM.incOnFoot);
+    setChk("fIncOther",CUSTOM.incOther);
+    setVal("fPrivacy",CUSTOM.privacyRadiusM);
+    setVal("cRouteMode",CUSTOM.routeMode);
+    if($("cSolidWrap")) $("cSolidWrap").style.display=CUSTOM.routeMode==="solid"?"flex":"none";
+    if($("cSpeedWrap")) $("cSpeedWrap").style.display=CUSTOM.routeMode==="speed"?"block":"none";
+    setVal("cSolidColor",CUSTOM.solidColor);
+    setVal("cSp1",CUSTOM.speedStops[0]); setVal("cSp2",CUSTOM.speedStops[1]); setVal("cSp3",CUSTOM.speedStops[2]);
+    setVal("cFootColor",CUSTOM.footColor);
+    const tc=tcfg().card;
+    setVal("cCardAccent",CUSTOM.cardAccent||tc.accent);
+    setVal("cCardBg",CUSTOM.cardBg||tc.bg);
+    setVal("cCardFg",CUSTOM.cardFg||tc.fg);
+    setChk("cFootDash",CUSTOM.footDashed);
+    setChk("cLineGlow",CUSTOM.lineGlow);
+    setVal("cLineW",CUSTOM.lineWidth);
+    if($("cLineWVal")) $("cLineWVal").textContent=Number(CUSTOM.lineWidth).toFixed(1);
+    setVal("cBasemap",CUSTOM.basemap);
+    setVal("cEyebrow",CUSTOM.eyebrow);
+    setVal("cTitle",CUSTOM.customTitle);
+    setChk("cShowWeather",CUSTOM.showWeather);
+    setChk("cShowCities",CUSTOM.showCities);
+    setChk("cShowActStrip",CUSTOM.showActStrip);
+    setChk("cShowCredit",CUSTOM.showCredit);
+    setChk("cShowAvg",CUSTOM.showAvg);
+    setChk("cShowMax",CUSTOM.showMax);
+    setChk("cShowElev",CUSTOM.showElev);
+    setChk("cShowBends",CUSTOM.showBends);
+    setChk("cShowTwist",CUSTOM.showTwist);
+    setVal("cFlyDraw",CUSTOM.flyDrawSec);
+    if($("cDrawVal")) $("cDrawVal").textContent=CUSTOM.flyDrawSec>0?CUSTOM.flyDrawSec+"s":"Auto";
+    setVal("cFlyHold",CUSTOM.flyHoldSec);
+    if($("cHoldVal")) $("cHoldVal").textContent=Number(CUSTOM.flyHoldSec).toFixed(1)+"s";
+    setVal("cFlyBg",CUSTOM.flyBg);
+  };
+  const bind=(id,ev,fn)=>{const el=$(id); if(el) el.addEventListener(ev,()=>{fn(el);saveCustom();syncUI();if(DATA)refresh();});};
+  bind("fExclVisits","change",el=>CUSTOM.excludeVisits=el.checked);
+  bind("fGlitch","change",el=>CUSTOM.glitchFilter=el.checked);
+  bind("fAutoValhalla","change",el=>CUSTOM.autoValhalla=el.checked);
+  bind("fGlitchKmh","change",el=>CUSTOM.glitchMaxKmh=Math.max(50,Number(el.value)||120));
+  bind("fIncRiding","change",el=>CUSTOM.incRiding=el.checked);
+  bind("fIncOnFoot","change",el=>CUSTOM.incOnFoot=el.checked);
+  bind("fIncOther","change",el=>CUSTOM.incOther=el.checked);
+  bind("fPrivacy","change",el=>CUSTOM.privacyRadiusM=Number(el.value)||0);
+  bind("cRouteMode","change",el=>CUSTOM.routeMode=el.value);
+  bind("cSolidColor","input",el=>CUSTOM.solidColor=el.value);
+  ["cSp1","cSp2","cSp3"].forEach((id,i)=>bind(id,"change",el=>{
+    const v=Math.max(1,Number(el.value)||20); CUSTOM.speedStops[i]=v;
+    CUSTOM.speedStops.sort((a,b)=>a-b);
+  }));
+  bind("cFootColor","input",el=>CUSTOM.footColor=el.value);
+  bind("cCardAccent","input",el=>CUSTOM.cardAccent=el.value);
+  bind("cCardBg","input",el=>CUSTOM.cardBg=el.value);
+  bind("cCardFg","input",el=>CUSTOM.cardFg=el.value);
+  bind("cFootDash","change",el=>CUSTOM.footDashed=el.checked);
+  bind("cLineGlow","change",el=>CUSTOM.lineGlow=el.checked);
+  bind("cLineW","input",el=>CUSTOM.lineWidth=Number(el.value)||1);
+  bind("cBasemap","change",el=>CUSTOM.basemap=el.value);
+  bind("cEyebrow","input",el=>CUSTOM.eyebrow=el.value);
+  bind("cTitle","input",el=>CUSTOM.customTitle=el.value);
+  bind("cShowWeather","change",el=>CUSTOM.showWeather=el.checked);
+  bind("cShowCities","change",el=>CUSTOM.showCities=el.checked);
+  bind("cShowActStrip","change",el=>CUSTOM.showActStrip=el.checked);
+  bind("cShowCredit","change",el=>CUSTOM.showCredit=el.checked);
+  bind("cShowAvg","change",el=>CUSTOM.showAvg=el.checked);
+  bind("cShowMax","change",el=>CUSTOM.showMax=el.checked);
+  bind("cShowElev","change",el=>CUSTOM.showElev=el.checked);
+  bind("cShowBends","change",el=>CUSTOM.showBends=el.checked);
+  bind("cShowTwist","change",el=>CUSTOM.showTwist=el.checked);
+  bind("cFlyDraw","input",el=>CUSTOM.flyDrawSec=Number(el.value)||0);
+  bind("cFlyHold","input",el=>CUSTOM.flyHoldSec=Number(el.value)||3.5);
+  bind("cFlyBg","change",el=>CUSTOM.flyBg=el.value);
+
+  document.querySelectorAll(".chip[data-dur]").forEach(btn=>btn.addEventListener("click",()=>{
+    CUSTOM.flyDrawSec=Number(btn.dataset.dur)||0; saveCustom(); syncUI();
+  }));
+  const PRESETS={
+    touring:{routeMode:"speed",speedStops:[20,40,60],footColor:"#38BDF8",cardAccent:"#FF3B30",cardBg:"",cardFg:"",lineWidth:1.2,lineGlow:true,basemap:"dark_all"},
+    strava:{routeMode:"solid",solidColor:"#FC4C02",footColor:"#FFFFFF",cardAccent:"#FC4C02",cardBg:"#0D0F12",cardFg:"#FFFFFF",lineWidth:1.4,lineGlow:true,basemap:"dark_all"},
+    days:{routeMode:"day",footColor:"#FFFFFF",cardAccent:"#38BDF8",cardBg:"",cardFg:"",lineWidth:1.3,lineGlow:true,basemap:"dark_all"},
+    dash:Object.assign({},DEFAULT_CUSTOM,{speedStops:[...DEFAULT_CUSTOM.speedStops],dayColors:[...DEFAULT_CUSTOM.dayColors]})
+  };
+  document.querySelectorAll(".chip[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+    const p=PRESETS[btn.dataset.preset]; if(!p)return;
+    Object.assign(CUSTOM,p); saveCustom(); syncUI(); if(DATA)refresh();
+  }));
+  if($("cReset")) $("cReset").addEventListener("click",()=>{
+    Object.assign(CUSTOM,DEFAULT_CUSTOM,{speedStops:[...DEFAULT_CUSTOM.speedStops],dayColors:[...DEFAULT_CUSTOM.dayColors]});
+    saveCustom(); syncUI(); if(DATA)refresh();
+  });
+  syncUI();
+})();
+
+// ---- Strava-Style Transparent Overlay & Photo Compositor Studio ----
+let ovPhoto=null, ovOffX=0, ovOffY=0, ovDragging=false, ovDragStart=[0,0];
+function drawRouteVector(ctx,pos,box,opts){
+  if(pos.length<2)return;
+  let[minLa,maxLa,minLo,maxLo]=[90,-90,180,-180];
+  for(const p of pos){minLa=Math.min(minLa,p[2]);maxLa=Math.max(maxLa,p[2]);minLo=Math.min(minLo,p[3]);maxLo=Math.max(maxLo,p[3]);}
+  const padLa=(maxLa-minLa)*0.08||0.001, padLo=(maxLo-minLo)*0.08||0.001;
+  minLa-=padLa;maxLa+=padLa;minLo-=padLo;maxLo+=padLo;
+  const kx=Math.cos((minLa+maxLa)/2*Math.PI/180);
+  const spanX=(maxLo-minLo)*kx||1e-6, spanY=(maxLa-minLa)||1e-6;
+  const sc=Math.min(box.w/spanX,box.h/spanY);
+  const X=lo=>box.x+(box.w-spanX*sc)/2+(lo-minLo)*kx*sc;
+  const Y=la=>box.y+(box.h-spanY*sc)/2+(maxLa-la)*sc;
+  const daySet=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
+  const dayIdxMap=new Map(daySet.map((d,i)=>[d,i]));
+  const lw=opts.lineWidth||6;
+  // Render onto an offscreen canvas first so drop-shadow applies cleanly ONCE to the whole route (no blotchy overlaps!)
+  const off=document.createElement("canvas");
+  off.width=ctx.canvas.width; off.height=ctx.canvas.height;
+  const oc=off.getContext("2d");
+  oc.lineJoin="round"; oc.lineCap="round";
+  const step=Math.max(1,Math.floor(pos.length/1600));
+  let runCol=null, runAct=null, runLw=lw;
+  const flush=()=>{if(runCol!==null){oc.strokeStyle=runCol;oc.lineWidth=runLw;oc.setLineDash(runAct==="onfoot"&&CUSTOM.footDashed?[lw*2,lw*2]:[]);oc.stroke();}};
+  for(let i=step;i<pos.length;i+=step){
+    const A=pos[i-step], B=pos[i];
+    if(B[0]-A[0]>GAP||B[0]<=A[0]){flush();runCol=null;continue;}
+    let kmh=(B[4]||A[4]||0)*3.6;
+    if(!kmh) kmh=hav(A[2],A[3],B[2],B[3])/((B[0]-A[0])/36e5);
+    const act=B[7]||A[7]||"riding";
+    const di=dayIdxMap.get((B[1]||"").slice(0,10))||0;
+    const col=opts.useCustom?routeColor(kmh,di,act):(act==="onfoot"?opts.footColor:opts.stroke);
+    const curLw=act==="onfoot"?Math.max(2,lw*0.85):lw;
+    if(col!==runCol||act!==runAct){
+      flush();
+      runCol=col; runAct=act; runLw=curLw;
+      oc.beginPath(); oc.moveTo(X(A[3]),Y(A[2]));
+    }
+    oc.lineTo(X(B[3]),Y(B[2]));
+  }
+  flush();
+  oc.setLineDash([]);
+  ctx.save();
+  if(opts.shadow){ctx.shadowColor=opts.shadowCol||"rgba(0,0,0,0.55)";ctx.shadowBlur=Math.max(8,lw*1.8);ctx.shadowOffsetY=2;}
+  ctx.drawImage(off,0,0);
+  if(opts.dots){
+    ctx.shadowBlur=Math.max(4,lw);
+    ctx.fillStyle=opts.fg||"#fff";ctx.beginPath();ctx.arc(X(pos[0][3]),Y(pos[0][2]),lw*1.15,0,7);ctx.fill();
+    ctx.fillStyle=opts.accent||"#FC4C02";ctx.beginPath();ctx.arc(X(pos[pos.length-1][3]),Y(pos[pos.length-1][2]),lw*1.15,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function renderOverlayPreview(){
+  const cv=$("ovCanvas"); if(!cv||!DATA)return;
+  const tpl=$("ovTemplate").value;
+  const asp=$("ovAspect").value;
+  const thm=$("ovTheme").value;
+  const shadow=$("ovShadow").checked;
+  const dots=$("ovDots").checked;
+  const showAct=$("ovShowAct").checked;
+  const useCustom=$("ovUseCustomRoute").checked;
+  const scale=(Number($("ovScale").value)||100)/100;
+  const opac=(Number($("ovOpac").value)||100)/100;
+  const scrim=(Number($("ovScrim").value)||0)/100;
+  const titleOverride=($("ovTitle").value||"").trim();
+
+  if($("ovScaleVal"))$("ovScaleVal").textContent=Math.round(scale*100);
+  if($("ovOpacVal"))$("ovOpacVal").textContent=Math.round(opac*100);
+  if($("ovScrimVal"))$("ovScrimVal").textContent=Math.round(scrim*100);
+  if($("ovDownload"))$("ovDownload").textContent=ovPhoto?"↓ Download Photo + Overlay (JPG)":"↓ Download Transparent PNG";
+
+  let W=1080,H=1920;
+  if(ovPhoto){
+    const maxDim=1920, r=ovPhoto.naturalWidth/ovPhoto.naturalHeight;
+    if(r>=1){W=Math.min(maxDim,ovPhoto.naturalWidth);H=Math.round(W/r);}
+    else{H=Math.min(maxDim,ovPhoto.naturalHeight);W=Math.round(H*r);}
+  }else{
+    [W,H]={story:[1080,1920],feed:[1080,1350],square:[1080,1080],wide:[1920,1080]}[asp]||[1080,1920];
+  }
+  cv.width=W; cv.height=H;
+  const ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,W,H);
+
+  // Background photo + subtle gradient scrim for readability
+  if(ovPhoto){
+    ctx.drawImage(ovPhoto,0,0,W,H);
+    if(scrim>0){
+      const g=ctx.createLinearGradient(0,H*0.42,0,H);
+      g.addColorStop(0,"rgba(0,0,0,0)");
+      g.addColorStop(1,`rgba(0,0,0,${scrim})`);
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    }
+  }
+
+  let fg="#FFFFFF", sub="rgba(255,255,255,0.78)", accent="#FFFFFF", stroke="#FFFFFF", footCol="#38BDF8", shCol="rgba(0,0,0,0.72)";
+  if(thm==="black"){fg="#111317";sub="rgba(17,19,23,0.72)";accent="#111317";stroke="#111317";footCol="#0284C7";shCol="rgba(255,255,255,0.6)";}
+  else if(thm==="strava"){accent="#FC4C02";stroke="#FC4C02";footCol="#FFFFFF";}
+  else if(thm==="custom"){const cp=cardPalette();fg=cp.fg;accent=cp.accent;stroke=CUSTOM.routeMode==="solid"?CUSTOM.solidColor:cp.accent;footCol=CUSTOM.footColor;}
+
+  const {pos:rawPos,a,b}=slice();
+  const pos=applyPrivacyTrim(rawPos);
+  const kmTxt=$("sKm").textContent+(IMP()?" mi":" km");
+  const moveTxt=$("sMove").textContent;
+  const elevTxt=$("sClimb").textContent+(IMP()?" ft":" m");
+  const avgTxt=$("sAvg").textContent+(IMP()?" mph":" km/h");
+  const cond=(w,s)=>`${w} ${Math.round(s)}px 'Saira Condensed','Archivo',sans-serif`;
+  const mono=s=>`600 ${Math.round(s)}px 'IBM Plex Mono',monospace`;
+  const dfmt=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const title=titleOverride||(CUSTOM.customTitle&&CUSTOM.customTitle.trim())||(a===b?dfmt(a):dfmt(a)+" — "+dfmt(b));
+
+  const actLine=(showAct&&LAST_ACT_SUMMARY&&(LAST_ACT_SUMMARY.onfoot.km>0.05||LAST_ACT_SUMMARY.other.km>0.05))
+    ? [`🏍 ${LAST_ACT_SUMMARY.riding.km.toFixed(1)} km`, LAST_ACT_SUMMARY.onfoot.km>0.05?`🥾 ${LAST_ACT_SUMMARY.onfoot.km.toFixed(2)} km`:null, LAST_ACT_SUMMARY.other.km>0.05?`🚗 ${LAST_ACT_SUMMARY.other.km.toFixed(1)} km`:null].filter(Boolean).join("  ·  ")
+    : "";
+
+  // Draw overlay layer transformed by user drag & scale
+  const u=Math.min(W,H);
+  ctx.save();
+  ctx.globalAlpha=opac;
+  ctx.translate(W/2+ovOffX, H/2+ovOffY);
+  ctx.scale(scale, scale);
+  ctx.translate(-W/2, -H/2);
+  if(shadow){ctx.shadowColor=shCol;ctx.shadowBlur=18;ctx.shadowOffsetY=2;}
+  const M=Math.round(u*0.065);
+  ctx.textBaseline="top";
+
+  if(tpl==="route-only"){
+    const box={x:M,y:H*0.14,w:W-2*M,h:H*0.72};
+    drawRouteVector(ctx,pos,box,{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0085*(Number(CUSTOM.lineWidth)||1)),dots,shadow,shadowCol:shCol,useCustom});
+    if(titleOverride){
+      ctx.textAlign="center";ctx.fillStyle=fg;ctx.font=cond(800,u*0.055);ctx.fillText(title,W/2,H*0.88);
+      ctx.textAlign="left";
+    }
+  }else if(tpl==="bottom-strip"){
+    const routeW=Math.round(u*0.24), routeH=Math.round(u*0.24);
+    const gap=Math.round(u*0.032);
+    const textW=W-2*M-routeW-gap;
+    const baseY=H-M-u*0.22;
+    drawRouteVector(ctx,pos,{x:W-M-routeW,y:baseY-u*0.04,w:routeW,h:routeH},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0055),dots,shadow,shadowCol:shCol,useCustom});
+    ctx.fillStyle=accent;ctx.font=mono(u*0.02);ctx.fillText((CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase(),M,baseY-u*0.035);
+    ctx.fillStyle=fg;ctx.font=cond(800,u*0.048);ctx.fillText(title,M,baseY-u*0.002);
+    const items=[["DISTANCE",kmTxt],["TIME",moveTxt],["ELEV",elevTxt]];
+    const colW=textW/3;
+    const sy=baseY+u*0.072;
+    const vFont=cond(800,Math.min(u*0.047,colW*0.25));
+    items.forEach(([k,v],i)=>{
+      const x=M+i*colW;
+      ctx.fillStyle=sub;ctx.font=mono(u*0.0155);ctx.fillText(k,x,sy);
+      ctx.fillStyle=fg;ctx.font=vFont;ctx.fillText(v,x,sy+u*0.024);
+    });
+    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.0175);ctx.fillText(actLine,M,sy+u*0.095);}
+  }else if(tpl==="corner-stack"){
+    const sx=M, sy=H-M-u*0.56;
+    drawRouteVector(ctx,pos,{x:sx,y:sy-u*0.24,w:u*0.32,h:u*0.22},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0055),dots,shadow,shadowCol:shCol,useCustom});
+    const rows=[["DISTANCE",kmTxt],["MOVING TIME",moveTxt],["AVG SPEED",avgTxt],["ELEVATION",elevTxt]];
+    rows.forEach(([k,v],i)=>{
+      const y=sy+i*u*0.12;
+      ctx.fillStyle=sub;ctx.font=mono(u*0.019);ctx.fillText(k,sx,y);
+      ctx.fillStyle=fg;ctx.font=cond(800,u*0.072);ctx.fillText(v,sx,y+u*0.025);
+    });
+    ctx.fillStyle=accent;ctx.font=mono(u*0.02);ctx.fillText(title.toUpperCase(),sx,sy+4*u*0.12+u*0.01);
+    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.018);ctx.fillText(actLine,sx,sy+4*u*0.12+u*0.042);}
+  }else{
+    // full-clear: header + big route silhouette + stats grid, zero solid box
+    ctx.textAlign="center";
+    ctx.fillStyle=accent;ctx.font=mono(u*0.024);ctx.fillText((CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase(),W/2,M);
+    ctx.fillStyle=fg;ctx.font=cond(800,u*0.072);ctx.fillText(title,W/2,M+u*0.036);
+    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.021);ctx.fillText(actLine,W/2,M+u*0.122);}
+    const rTop=M+(actLine?u*0.17:u*0.14), rH=H-rTop-M-u*0.26;
+    drawRouteVector(ctx,pos,{x:M,y:rTop,w:W-2*M,h:Math.max(120,rH)},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0075*(Number(CUSTOM.lineWidth)||1)),dots,shadow,shadowCol:shCol,useCustom});
+    const gridY=H-M-u*0.21;
+    const items=[["DISTANCE",kmTxt],["TIME",moveTxt],["ELEV",elevTxt]];
+    const cw=(W-2*M)/3;
+    items.forEach(([k,v],i)=>{
+      const cx=M+cw*i+cw/2;
+      ctx.fillStyle=sub;ctx.font=mono(u*0.021);ctx.fillText(k,cx,gridY);
+      ctx.fillStyle=fg;ctx.font=cond(800,u*0.08);ctx.fillText(v,cx,gridY+u*0.03);
+    });
+    const tw=$("sTwist").textContent;
+    if(tw&&tw!=="—"){
+      ctx.fillStyle=accent;ctx.font=mono(u*0.021);ctx.fillText(`TWISTINESS ${tw}  ·  ${$("sBends").textContent} BENDS`,W/2,gridY+u*0.135);
+    }
+    ctx.textAlign="left";
+  }
+  ctx.restore();
+}
+
+(function initOverlayStudio(){
+  const modal=$("ovModal"), openBtn=$("openOverlayBtn"), closeBtn=$("ovClose");
+  if(!modal||!openBtn)return;
+  const open=()=>{modal.hidden=false;renderOverlayPreview();};
+  const close=()=>{modal.hidden=true;};
+  openBtn.addEventListener("click",open);
+  closeBtn.addEventListener("click",close);
+  modal.addEventListener("click",e=>{if(e.target===modal)close();});
+  ["ovTemplate","ovAspect","ovTheme","ovTitle","ovShadow","ovDots","ovShowAct","ovUseCustomRoute","ovScale","ovOpac","ovScrim"].forEach(id=>{
+    const el=$(id); if(el) el.addEventListener("input",renderOverlayPreview);
+    if(el&&el.tagName==="SELECT") el.addEventListener("change",renderOverlayPreview);
+  });
+  $("ovPhotoInp").addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f)return;
+    const url=URL.createObjectURL(f);
+    const im=new Image();
+    im.onload=()=>{ovPhoto=im;ovOffX=0;ovOffY=0;$("ovClearPhoto").hidden=false;renderOverlayPreview();URL.revokeObjectURL(url);};
+    im.src=url;
+  });
+  $("ovClearPhoto").addEventListener("click",()=>{ovPhoto=null;$("ovPhotoInp").value="";$("ovClearPhoto").hidden=true;renderOverlayPreview();});
+  $("ovResetPos").addEventListener("click",()=>{ovOffX=0;ovOffY=0;renderOverlayPreview();});
+  $("ovDownload").addEventListener("click",()=>{
+    renderOverlayPreview();
+    const cv=$("ovCanvas"), a=$("d1").value, b=$("d2").value, tpl=$("ovTemplate").value;
+    const mime=ovPhoto?"image/jpeg":"image/png", ext=ovPhoto?"jpg":"png";
+    cv.toBlob(blob=>{if(blob)saveBlob(`ride-${a}${a!==b?"_"+b:""}-${ovPhoto?"photo":"overlay"}-${tpl}.${ext}`,blob);},mime,0.94);
+  });
+  // Pointer drag to reposition overlay
+  const cv=$("ovCanvas");
+  cv.addEventListener("pointerdown",e=>{ovDragging=true;ovDragStart=[e.clientX,e.clientY,ovOffX,ovOffY];cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",e=>{
+    if(!ovDragging)return;
+    const rect=cv.getBoundingClientRect(), sx=cv.width/(rect.width||1), sy=cv.height/(rect.height||1);
+    ovOffX=ovDragStart[2]+(e.clientX-ovDragStart[0])*sx;
+    ovOffY=ovDragStart[3]+(e.clientY-ovDragStart[1])*sy;
+    renderOverlayPreview();
+  });
+  const endDrag=()=>{ovDragging=false;};
+  cv.addEventListener("pointerup",endDrag); cv.addEventListener("pointercancel",endDrag);
 })();
 
 applyTheme(curTheme());
