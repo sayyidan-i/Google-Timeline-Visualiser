@@ -984,7 +984,7 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
 let DATA=null, POS=[], DAYS=new Map(), VISITS=[], ACT_SEGS=[], FOOT_LABELS={};
 
 const $=id=>document.getElementById(id);
-const APP_VERSION="v2.1-studio";   // bump on each deploy so you can confirm the live site is the latest
+const APP_VERSION="v2.2-studio";   // bump on each deploy so you can confirm the live site is the latest
 if($("verTag"))$("verTag").textContent=APP_VERSION;
 
 // ---- Persistent Customize Studio & Activity Filter State ----
@@ -3240,8 +3240,98 @@ async function flythrough(layout){
   rec.onstart=()=>{nextP=performance.now()+100;requestAnimationFrame(pace);};
   rec.start(1000);   // timeslice ensures reliable flush on Chrome/headless and mobile browsers
   await done;
+// Pure-JS in-place fMP4 duration & 30fps patcher:
+// Chromium MediaRecorder outputs fragmented MP4 with mvhd.duration=0 and mdhd.duration≈0.2s,
+// causing Android Gallery / Instagram / WhatsApp Story to truncate clips to 3–6 seconds.
+// Also normalizes per-frame durations to constant 30fps so slow software renders never play in slow-motion.
+async function patchMp4DurationAndFps(blob, fps){
+  fps=fps||30;
+  try{
+    const buf=await blob.arrayBuffer();
+    if(buf.byteLength<64)return blob;
+    const dv=new DataView(buf), u8=new Uint8Array(buf), n=buf.byteLength;
+    const tag=o=>String.fromCharCode(u8[o],u8[o+1],u8[o+2],u8[o+3]);
+    const walk=(start,end,fn)=>{
+      let p=start;
+      while(p+8<=end){
+        let sz=dv.getUint32(p,false), tp=tag(p+4), hdr=8;
+        if(sz===1){ if(p+16>end)break; sz=Number(dv.getBigUint64(p+8,false)); hdr=16; }
+        else if(sz===0){ sz=end-p; }
+        if(sz<hdr||p+sz>end)break;
+        fn(tp,p,hdr,sz);
+        p+=sz;
+      }
+    };
+    let mvhd=null, tkhd=null, mdhd=null, hasMoof=false;
+    const scanMoov=(tp,p,hdr,sz)=>{
+      const c=p+hdr;
+      if(tp==="mvhd"){ const v=u8[c]; mvhd={c,v,ts:dv.getUint32(c+(v===0?12:20),false)}; }
+      else if(tp==="tkhd"){ tkhd={c,v:u8[c]}; }
+      else if(tp==="mdhd"){ const v=u8[c]; mdhd={c,v,ts:dv.getUint32(c+(v===0?12:20),false)}; }
+      else if(tp==="trak"||tp==="mdia"){ walk(c,p+sz,scanMoov); }
+    };
+    walk(0,n,(tp,p,hdr,sz)=>{
+      if(tp==="moov") walk(p+hdr,p+sz,scanMoov);
+      else if(tp==="moof") hasMoof=true;
+    });
+    if(!hasMoof||!mvhd||!mdhd||!mvhd.ts||!mdhd.ts)return blob;
+    const frameDur=Math.max(1,Math.round(mdhd.ts/fps));
+    let curDts=0, totalSamples=0;
+    const patchTraf=(p,hdr,sz)=>{
+      let tfdtPos=null, tfdtVer=0, defDurPos=null;
+      walk(p+hdr,p+sz,(t2,p2,h2,s2)=>{
+        const c2=p2+h2;
+        if(t2==="tfhd"){
+          const fl=(u8[c2+1]<<16)|(u8[c2+2]<<8)|u8[c2+3];
+          let off=c2+8;
+          if(fl&0x01)off+=8; if(fl&0x02)off+=4;
+          if(fl&0x08){ defDurPos=off; dv.setUint32(off,frameDur,false); }
+        }else if(t2==="tfdt"){
+          tfdtVer=u8[c2]; tfdtPos=c2+4;
+        }else if(t2==="trun"){
+          const fl=(u8[c2+1]<<16)|(u8[c2+2]<<8)|u8[c2+3];
+          const cnt=dv.getUint32(c2+4,false);
+          let off=c2+8;
+          if(fl&0x01)off+=4; if(fl&0x04)off+=4;
+          if(tfdtPos!==null){
+            if(tfdtVer===0) dv.setUint32(tfdtPos,curDts,false);
+            else dv.setBigUint64(tfdtPos,BigInt(curDts),false);
+            tfdtPos=null;
+          }
+          for(let i=0;i<cnt;i++){
+            if(fl&0x100){ dv.setUint32(off,frameDur,false); off+=4; }
+            if(fl&0x200)off+=4; if(fl&0x400)off+=4; if(fl&0x800)off+=4;
+          }
+          curDts+=cnt*frameDur;
+          totalSamples+=cnt;
+        }
+      });
+    };
+    walk(0,n,(tp,p,hdr,sz)=>{
+      if(tp==="moof") walk(p+hdr,p+sz,(t2,p2,h2,s2)=>{ if(t2==="traf") patchTraf(p2,h2,s2); });
+    });
+    if(totalSamples<2)return blob;
+    const totalMdhdDur=curDts;
+    const totalMvhdDur=Math.round(totalSamples*mvhd.ts/fps);
+    if(mvhd.v===0) dv.setUint32(mvhd.c+16,totalMvhdDur,false);
+    else dv.setBigUint64(mvhd.c+24,BigInt(totalMvhdDur),false);
+    if(tkhd){
+      if(tkhd.v===0) dv.setUint32(tkhd.c+20,totalMvhdDur,false);
+      else dv.setBigUint64(tkhd.c+28,BigInt(totalMvhdDur),false);
+    }
+    if(mdhd.v===0) dv.setUint32(mdhd.c+16,totalMdhdDur,false);
+    else dv.setBigUint64(mdhd.c+24,BigInt(totalMdhdDur),false);
+    return new Blob([buf],{type:blob.type||"video/mp4"});
+  }catch(e){
+    console.warn("MP4 duration patch skipped:",e);
+    return blob;
+  }
+}
+
+  let outBlob=new Blob(parts,{type:mime});
   const ext=mime.indexOf("mp4")>=0?"mp4":"webm";
-  saveBlob(`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}${flyBgMode==="chroma"?"-green":""}.${ext}`,new Blob(parts,{type:mime}));
+  if(ext==="mp4"){ setBusy("Fixing MP4 metadata…"); outBlob=await patchMp4DurationAndFps(outBlob,30); }
+  saveBlob(`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}${flyBgMode==="chroma"?"-green":""}.${ext}`,outBlob);
   endBusy();
 }
 document.querySelectorAll(".flybtn").forEach(b=>b.addEventListener("click",()=>flythrough(b.dataset.layout)));
