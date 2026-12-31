@@ -586,40 +586,227 @@
   #duel{margin-top:6px}
   .duelrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 9px;border-radius:6px;border:1px solid rgba(140,150,165,.25);margin-top:6px}
   .duelrow b{font-weight:700}
-  /* ---- Custom Studio, Activity Toggles & Strava Overlay Modal ---- */
+  /* ---- Custom Studio, Activity Toggles & v3.0 Mobile-First UX ---- */
+  html,body{max-width:100%;overflow-x:clip}
+  body.modal-open{overflow:hidden!important}
+  .grid>div,.card{min-width:0;max-width:100%}
+  .panel>div{overflow-x:auto}
+  .refinebar{flex-wrap:wrap;gap:8px}
+  .refnote{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  .topbar-sw{position:absolute;top:30px;right:22px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .topbar-sw .themesw,.topbar-sw .unitsw{position:static!important;top:auto!important;right:auto!important}
+  .map-controls{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 56px)}
+  #mapToggle,#fsToggle,#mapLockBtn{position:static!important;right:auto!important;top:auto!important;min-height:34px;
+    background:rgba(20,23,27,.92);border:1px solid rgba(140,150,165,.42);color:#e8eaed;border-radius:6px;padding:6px 10px;
+    font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:600;cursor:pointer;backdrop-filter:blur(4px)}
+  html[data-theme="roadbook"] #mapToggle,html[data-theme="roadbook"] #fsToggle,html[data-theme="roadbook"] #mapLockBtn{
+    background:rgba(245,241,230,.95);border:2px solid #191613;color:#191613;border-radius:2px;box-shadow:2px 2px 0 rgba(25,22,19,.18)}
+  #mapLockBtn.unlocked{border-color:#FC4C02!important;color:#FC4C02!important}
+  #mapToggle:hover,#fsToggle:hover,#mapLockBtn:hover{border-color:var(--amber,#FC4C02)}
   .cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .cust-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}
   .cust-row label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:0}
-  .cust-checks{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:8px;font-size:11.5px}
-  .cust-checks label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0}
-  .cust-inp{width:100%;font-size:12px;padding:5px 7px;border-radius:6px;border:1px solid rgba(140,150,165,.3);background:rgba(0,0,0,.18);color:inherit}
+  .cust-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px;font-size:12px}
+  .cust-checks label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;min-height:28px}
+  .cust-inp{width:100%;font-size:12px;padding:6px 8px;border-radius:6px;border:1px solid rgba(140,150,165,.3);background:rgba(0,0,0,.18);color:inherit}
   .cust-col{display:flex;align-items:center;gap:6px;font-size:11.5px}
-  .cust-col input[type=color]{width:30px;height:24px;padding:0;border:1px solid rgba(140,150,165,.35);border-radius:4px;background:none;cursor:pointer}
-  .cust-sub{font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.65;margin-top:11px;display:block}
-  .cust-range{width:100%;accent-color:var(--accent,#FF3B30)}
+  .cust-col input[type=color]{width:34px;height:28px;padding:0;border:1px solid rgba(140,150,165,.35);border-radius:5px;background:none;cursor:pointer}
+  .cust-sub{font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.68;margin-top:12px;display:block}
+  .cust-range{width:100%;accent-color:var(--accent,#FC4C02);min-height:28px;cursor:pointer}
   .act-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .act-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid rgba(140,150,165,.3);background:rgba(140,150,165,.08);font-family:var(--mono,monospace)}
   .act-pill b{font-weight:700}
   .act-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .foot-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(140,150,165,.16);font-size:11.5px}
+  .foot-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid rgba(140,150,165,.16);font-size:11.5px;flex-wrap:wrap}
   .foot-item:first-child{border-top:0}
-  .foot-item select{font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid rgba(140,150,165,.35);background:rgba(20,24,30,.85);color:#e8eaed}
-  #ovModal{position:fixed;inset:0;z-index:9990;background:rgba(6,8,12,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}
-  #ovModal[hidden]{display:none}
-  .ov-box{width:min(1120px,100%);max-height:94vh;overflow:auto;background:#12151b;color:#e8eaed;border:1px solid rgba(140,150,165,.3);border-radius:12px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-  .ov-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(140,150,165,.2)}
-  .ov-head h3{margin:0;font-size:16px;letter-spacing:.02em}
-  .ov-body{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;margin-top:14px;align-items:start}
-  @media(max-width:780px){.ov-body{grid-template-columns:1fr}}
-  .ov-ctrl label.lbl{display:block;font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin:10px 0 4px}
-  .ov-ctrl select,.ov-ctrl input[type=text]{width:100%;padding:6px 8px;border-radius:6px;border:1px solid rgba(140,150,165,.35);background:#1b2029;color:#e8eaed;font-size:12.5px}
-  .ov-preview{background-image:linear-gradient(45deg,#252a33 25%,transparent 25%),linear-gradient(-45deg,#252a33 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252a33 75%),linear-gradient(-45deg,transparent 75%,#252a33 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;background-color:#1a1e25;border-radius:10px;border:1px solid rgba(140,150,165,.28);padding:10px;display:flex;align-items:center;justify-content:center;min-height:360px;overflow:hidden}
-  #ovCanvas{max-width:100%;max-height:68vh;border-radius:6px;cursor:grab;touch-action:none;display:block}
+  .foot-item select{font-size:12px;padding:4px 8px;border-radius:5px;border:1px solid rgba(140,150,165,.35);background:rgba(20,24,30,.9);color:#e8eaed}
+  html[data-theme="roadbook"] .foot-item select{background:#fff;color:#191613;border-color:#191613}
+  /* Export hero + labeled format buttons */
+  .ov-hero-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;
+    background:linear-gradient(135deg,rgba(252,76,2,.18),rgba(252,76,2,.06));
+    border:1.5px solid #FC4C02;color:inherit;border-radius:10px;padding:13px 14px;cursor:pointer;text-align:left;transition:filter .12s,transform .08s}
+  .ov-hero-btn:hover:not(:disabled){filter:brightness(1.1)}
+  .ov-hero-btn:active:not(:disabled){transform:scale(.99)}
+  .ov-hero-btn:disabled{opacity:.4;cursor:not-allowed}
+  .ov-hero-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;font-weight:800;font-size:14.5px;color:#FC4C02}
+  .ov-hero-badge{font-family:var(--mono,monospace);font-size:9.5px;letter-spacing:.08em;padding:3px 7px;border-radius:4px;background:#FC4C02;color:#fff;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .ov-hero-sub{font-size:11.5px;opacity:.8;line-height:1.35}
+  .fmt-block{margin-top:14px;padding:12px;border-radius:9px;border:1px solid rgba(140,150,165,.24);background:rgba(140,150,165,.05)}
+  .fmt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .fmt-title{font-family:var(--mono,monospace);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .fmt-meta{font-family:var(--mono,monospace);font-size:10px;opacity:.62}
+  .fmt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .fmt-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+  .fmt-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;width:auto!important;height:auto!important;
+    padding:7px 4px;border-radius:7px;border:1.5px solid var(--sw-bd,rgba(140,150,165,.35));
+    background:var(--sw-bg,rgba(20,24,30,.6));color:var(--sw-fg,inherit);font-family:var(--mono,monospace);font-size:11px;font-weight:700;cursor:pointer;transition:border-color .12s}
+  .fmt-btn:hover:not(:disabled){border-color:#FC4C02;color:#FC4C02}
+  .fmt-btn:disabled{opacity:.38;cursor:not-allowed}
+  .fmt-btn .ico{font-size:14px;line-height:1}
+  .fmt-btn.prev-btn{border-color:rgba(110,193,255,.55);color:#6EC1FF}
+  html[data-theme="roadbook"] .fmt-btn.prev-btn{border-color:#2456A6;color:#2456A6}
+  .export-help-list{font-size:11.5px;line-height:1.55;opacity:.85}
+  .export-help-list div{margin-top:5px}
+  .m-sec{display:block}
+  #mobileNav,#mobileMapBar,#styleMiniPreview{display:none}
+  #drop .big{line-height:1.3}
+  #drop{padding:18px 14px}
+  #wxOut{flex-wrap:wrap;gap:8px;padding:10px 12px;font-size:13px}
+  #wxOut .wxsrc{margin-left:0}
+  #profilebox{touch-action:pan-y}
+  /* Toast */
+  #uxToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);z-index:10020;
+    padding:10px 16px;border-radius:999px;background:#111419;color:#f2f4f6;border:1px solid rgba(252,76,2,.7);
+    font-family:var(--sans,sans-serif);font-size:12.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:90vw;text-align:center}
+  #uxToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  body.modal-open #uxToast{top:62px;bottom:auto;transform:translateX(-50%) translateY(-10px)}
+  body.modal-open #uxToast.show{transform:translateX(-50%) translateY(0)}
+  /* ---- Mobile Layout (<=880px) ---- */
+  @media(max-width:880px){
+    .wrap{padding:12px 12px 92px!important}
+    .topbar-sw{position:static;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    .topbar-sw .themesw button{padding:7px 11px;min-height:38px;font-size:11.5px}
+    header{margin-bottom:4px}
+    h1{font-size:30px!important}
+    .sub{font-size:12.5px!important;margin:6px 0 14px!important}
+    .card{padding:14px!important}
+    html[data-theme="roadbook"] .card.rail{padding-left:14px!important}
+    html[data-theme="roadbook"] .card.rail::before{display:none!important}
+    html[data-theme="roadbook"] .stats{grid-template-columns:1fr 1fr!important}
+    html[data-theme="roadbook"] .stat{border-right:1px solid var(--ink)!important;border-bottom:1px solid var(--ink)!important;padding:10px 12px}
+    .stats{grid-template-columns:1fr 1fr!important;gap:8px}
+    .stat{padding:10px 12px!important}
+    .stat .v{font-size:21px!important}
+    #trackbox{height:390px!important;max-height:52vh}
+    .map-controls{gap:5px}
+    #mapToggle,#fsToggle,#mapLockBtn{min-height:34px;padding:5px 8px;font-size:10.5px}
+    input[type=text],input[type=date],input[type=number],select,.cust-inp{font-size:16px!important;min-height:44px}
+    input[type=number]{min-height:40px;padding:6px 8px}
+    .chip,.mini{min-height:38px;padding:7px 12px;font-size:12px}
+    button.export{min-height:44px}
+    summary{min-height:40px;display:flex;align-items:center}
+    #uxToast{bottom:76px}
+    /* Mobile Tabs */
+    body[data-active-tab="map"] .grid>div:first-child{display:none!important}
+    body[data-active-tab="map"] .grid>div:last-child{display:block!important}
+    body:not([data-active-tab="map"]) .grid>div:first-child{display:block!important}
+    body:not([data-active-tab="map"]) .grid>div:last-child{display:none!important}
+    body[data-active-tab="data"] .m-sec[data-mtab]:not([data-mtab="data"]),
+    body[data-active-tab="style"] .m-sec[data-mtab]:not([data-mtab="style"]),
+    body[data-active-tab="export"] .m-sec[data-mtab]:not([data-mtab="export"]){display:none!important}
+    #mobileNav{position:fixed;left:0;right:0;bottom:0;z-index:2000;display:grid;grid-template-columns:repeat(4,1fr);
+      background:rgba(15,18,23,.96);border-top:1px solid rgba(140,150,165,.28);backdrop-filter:blur(10px);
+      padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+    html[data-theme="roadbook"] #mobileNav{background:rgba(245,241,230,.97);border-top:2px solid #191613}
+    #mobileNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;
+      border:0;background:transparent;color:#8D949E;font-family:var(--mono,monospace);font-size:10.5px;font-weight:600;border-radius:8px;cursor:pointer}
+    html[data-theme="roadbook"] #mobileNav button{color:#6E6754}
+    #mobileNav button .ni{font-size:16px;line-height:1.1}
+    #mobileNav button[aria-pressed="true"]{color:#FC4C02;background:rgba(252,76,2,.12)}
+    #mobileMapBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:8px 10px;
+      border-radius:8px;border:1px solid rgba(140,150,165,.28);background:rgba(140,150,165,.08)}
+    #mobileMapBar .mm-info{font-family:var(--mono,monospace);font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mobileMapBar .mm-acts{display:flex;gap:6px;flex:0 0 auto}
+    #mobileMapBar button{min-height:36px;padding:5px 10px;border-radius:6px;border:1px solid rgba(140,150,165,.35);
+      background:transparent;color:inherit;font-family:var(--mono,monospace);font-size:11px;font-weight:700;cursor:pointer}
+    #mobileMapBar button.ov-q{border-color:#FC4C02;color:#FC4C02}
+    #styleMiniPreview{display:flex;align-items:center;gap:10px;position:sticky;top:6px;z-index:25;margin-bottom:10px;padding:8px 10px;
+      border-radius:10px;border:1px solid rgba(140,150,165,.35);background:rgba(16,19,24,.95);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+    html[data-theme="roadbook"] #styleMiniPreview{background:rgba(245,241,230,.97);border:2px solid #191613}
+    #miniRouteSvg{width:76px;height:62px;flex:0 0 76px;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(140,150,165,.2)}
+    html[data-theme="roadbook"] #miniRouteSvg{background:#fff;border-color:#191613}
+    .smp-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .smp-title{font-family:var(--mono,monospace);font-size:10px;opacity:.68;text-transform:uppercase}
+    .smp-val{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .smp-btn{min-height:36px;padding:6px 10px;border-radius:7px;border:1px solid #FC4C02;background:rgba(252,76,2,.12);color:#FC4C02;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  }
+  /* ---- Strava Overlay & Photo Studio Modal (v3.0 Editor) ---- */
+  #ovModal,#cardPrevModal{position:fixed;inset:0;z-index:9990;background:rgba(6,8,12,.86);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:12px}
+  #ovModal[hidden],#cardPrevModal[hidden]{display:none!important}
+  .ov-box{width:min(1160px,95vw);height:min(88vh,840px);max-height:94vh;background:#12151b;color:#e8eaed;
+    border:1px solid rgba(140,150,165,.32);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 24px 64px rgba(0,0,0,.65)}
+  .ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;min-height:54px;flex:0 0 auto;
+    border-bottom:1px solid rgba(140,150,165,.22);background:#151921}
+  .ov-head-l,.ov-head-r{display:flex;align-items:center;gap:8px;min-width:0}
+  .ov-head h3{margin:0;font-size:14.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ov-icon-btn{min-width:40px;min-height:40px;border-radius:8px;border:1px solid rgba(140,150,165,.32);background:rgba(255,255,255,.06);
+    color:#e8eaed;font-size:16px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+  .ov-btn-pri{background:#FC4C02;color:#fff;border:0;border-radius:8px;padding:9px 14px;min-height:40px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
+  .ov-btn-sec{background:rgba(140,150,165,.15);color:#e8eaed;border:1px solid rgba(140,150,165,.35);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;cursor:pointer;font-size:12.5px;white-space:nowrap}
+  .ov-btn-photo{width:100%;min-height:48px;border-radius:10px;border:1.5px dashed #FC4C02;background:rgba(252,76,2,.12);
+    color:#FF8552;font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .ov-btn-pri:hover,.ov-btn-photo:hover{filter:brightness(1.1)}
+  .ov-btn-sec:hover,.ov-icon-btn:hover{background:rgba(140,150,165,.26)}
+  .ov-workspace{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:390px 1fr;overflow:hidden}
+  .ov-sheet{order:1;min-height:0;display:flex;flex-direction:column;background:#12151b;border-right:1px solid rgba(140,150,165,.22)}
+  .ov-stage{order:2;position:relative;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0d12;overflow:hidden}
+  .ov-canvas-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:fit-content;height:fit-content;max-width:100%;max-height:100%;
+    border:1.5px solid rgba(255,255,255,.35);border-radius:6px;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden;
+    background-image:linear-gradient(45deg,#252a33 25%,transparent 25%),linear-gradient(-45deg,#252a33 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252a33 75%),linear-gradient(-45deg,transparent 75%,#252a33 75%);
+    background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;background-color:#191d24}
+  #ovCanvas{max-width:calc(min(1160px,95vw) - 432px);max-height:calc(min(88vh,840px) - 98px);width:auto;height:auto;display:block;cursor:grab;touch-action:none}
   #ovCanvas:active{cursor:grabbing}
-  .ov-btns{display:flex;flex-direction:column;gap:7px;margin-top:14px}
-  .ov-btn-pri{background:#FC4C02;color:#fff;border:0;border-radius:7px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13px}
-  .ov-btn-sec{background:rgba(140,150,165,.15);color:#e8eaed;border:1px solid rgba(140,150,165,.35);border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:12.5px}
-  .ov-btn-pri:hover{filter:brightness(1.08)} .ov-btn-sec:hover{background:rgba(140,150,165,.25)}
+  .ov-dim-badge{position:absolute;top:10px;left:10px;z-index:5;padding:3px 7px;border-radius:5px;background:rgba(10,12,16,.84);
+    border:1px solid rgba(255,255,255,.18);color:#d7dce3;font-family:var(--mono,monospace);font-size:10px;pointer-events:none;backdrop-filter:blur(4px)}
+  .ov-stage-cta{position:absolute;bottom:10px;right:10px;z-index:5;padding:7px 11px;min-height:36px;border-radius:999px;
+    border:1px solid #FC4C02;background:rgba(18,21,27,.92);color:#FF8552;font-size:11.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+  .ov-tabs{display:grid;grid-template-columns:repeat(5,1fr);flex:0 0 auto;border-bottom:1px solid rgba(140,150,165,.2);background:#151921}
+  .ov-tabs button{min-height:46px;border:0;border-bottom:2.5px solid transparent;background:transparent;color:#9aa2ae;
+    font-family:var(--mono,monospace);font-size:10.5px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+  .ov-tabs button .ti{font-size:14px;line-height:1}
+  .ov-tabs button[aria-selected="true"]{color:#FC4C02;border-bottom-color:#FC4C02;background:rgba(252,76,2,.08)}
+  .ov-tab-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 20px}
+  .ov-pane{display:none}
+  .ov-pane.active{display:block}
+  .ov-lbl{display:block;font-family:var(--mono,monospace);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#9aa2ae;margin:12px 0 6px}
+  .ov-lbl:first-child{margin-top:0}
+  .ov-tab-body input[type=text]{width:100%;padding:8px 10px;border-radius:7px;border:1px solid rgba(140,150,165,.35);background:#1b2029;color:#e8eaed;font-size:14px}
+  .ov-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .ov-pill{min-height:38px;padding:6px 11px;border-radius:8px;border:1px solid rgba(140,150,165,.32);background:#1b2029;color:#d6dce4;
+    font-size:12px;font-weight:600;cursor:pointer;flex:1 1 auto;text-align:center;white-space:nowrap}
+  .ov-pill[aria-pressed="true"]{border-color:#FC4C02;background:rgba(252,76,2,.18);color:#fff}
+  .ov-pill:disabled{opacity:.38;cursor:not-allowed}
+  .ov-tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ov-tpl-card{min-height:60px;padding:9px 10px;border-radius:9px;border:1.5px solid rgba(140,150,165,.28);background:#191e27;color:#e8eaed;
+    cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+  .ov-tpl-card b{font-size:12.5px}
+  .ov-tpl-card span{font-size:10.5px;opacity:.68;line-height:1.25}
+  .ov-tpl-card[aria-pressed="true"]{border-color:#FC4C02;background:rgba(252,76,2,.14)}
+  .ov-swatches{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .ov-sw{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.28);cursor:pointer;padding:0;background:#fff}
+  .ov-sw.active{border-color:#FC4C02;box-shadow:0 0 0 2px rgba(252,76,2,.45)}
+  .ov-pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ov-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;font-size:12.5px}
+  .ov-stat-grid label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:32px;margin:0}
+  .ov-act-row{display:flex;gap:8px;margin-top:8px}
+  .ov-act-row button{flex:1}
+  /* Mobile Overlay Studio: full screen, top live preview, bottom tabbed sheet */
+  @media(max-width:880px){
+    #ovModal,#cardPrevModal{padding:0}
+    .ov-box{width:100vw;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+    .ov-head{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top,0px))}
+    .ov-head h3{font-size:13.5px}
+    .ov-workspace{display:flex;flex-direction:column}
+    .ov-stage{order:1;flex:0 0 46dvh;min-height:220px;height:auto;padding:10px 14px;border-right:0;border-bottom:1px solid rgba(140,150,165,.22)}
+    #ovCanvas{max-height:calc(46dvh - 24px);max-width:calc(100vw - 32px);width:auto;height:auto}
+    .ov-sheet{order:2;flex:1 1 auto;border-right:0}
+    .ov-tab-body{padding:12px 12px calc(18px + env(safe-area-inset-bottom,0px))}
+    .ov-tab-body input[type=text]{font-size:16px;min-height:44px}
+    .ov-btn-pri,.ov-btn-sec{min-height:40px;padding:7px 11px;font-size:12.5px}
+  }
+  /* Ride Card Preview Modal */
+  .cp-box{width:min(760px,95vw);height:min(90vh,860px);background:#12151b;color:#e8eaed;border:1px solid rgba(140,150,165,.32);
+    border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.65)}
+  .cp-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;background:#0b0d12;gap:10px;overflow:hidden}
+  #cpCanvas{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15)}
+  .cp-bar{display:flex;gap:8px;justify-content:center;padding:10px 12px;border-bottom:1px solid rgba(140,150,165,.2);background:#151921;flex:0 0 auto}
+  .cp-status{font-family:var(--mono,monospace);font-size:12px;opacity:.75}
+  @media(max-width:880px){
+    .cp-box{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}
+  }
 </style>
 <script>(function(){let t="dash";try{t=localStorage.getItem("tx_theme")||"dash"}catch(e){}
 if(!["dash","roadbook","dark"].includes(t))t="dash";
@@ -627,239 +814,287 @@ document.documentElement.dataset.theme=t;
 for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).disabled=(th!==t);})();</script>
 </head>
 <body>
-<div id="flyBusy" hidden><div class="flycard"><div class="spin"></div><div id="flyBusyTxt">Working…</div></div></div>
+<div id="flyBusy" hidden><div class="flycard"><div class="spin"></div><div id="flyBusyTxt">Working…</div><button type="button" id="flyCancelBtn" class="ov-btn-sec" hidden style="margin-top:4px;min-height:40px;padding:8px 18px">✕ Cancel</button></div></div>
+<div id="uxToast" role="status" aria-live="polite"></div>
 <div class="wrap">
-  <div class="themesw" role="group" aria-label="Theme">
-    <button type="button" data-theme="dash" aria-pressed="true">Dash</button>
-    <button type="button" data-theme="roadbook" aria-pressed="false">Roadbook</button>
-    <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
-  </div>
-  <div class="themesw unitsw" role="group" aria-label="Units">
-    <button type="button" data-unit="metric" aria-pressed="true">km</button>
-    <button type="button" data-unit="imp" aria-pressed="false">mi</button>
+  <div class="topbar-sw">
+    <div class="themesw" role="group" aria-label="Theme">
+      <button type="button" data-theme="dash" aria-pressed="true">Dash</button>
+      <button type="button" data-theme="roadbook" aria-pressed="false">Roadbook</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="themesw unitsw" role="group" aria-label="Units">
+      <button type="button" data-unit="metric" aria-pressed="true">km</button>
+      <button type="button" data-unit="imp" aria-pressed="false">mi</button>
+    </div>
   </div>
   <header>
     <div class="eyebrow"><span id="eyebrowTxt">GOOGLE TIMELINE</span></div>
     <h1>Timeline <span class="tick" id="tickWord">Roadbook</span> <span class="ver" id="verTag"></span></h1>
   </header>
-  <p class="sub">Google now exports your entire Timeline as one giant on-device file. This slices out just the dates you want — <b>everything runs locally in your browser</b>, nothing is uploaded anywhere.</p>
+  <p class="sub">Slice your Google Timeline by date — <b>everything runs locally in your browser</b>, nothing is uploaded anywhere.</p>
 
   <div class="grid">
     <div>
       <div class="card rail">
-        <h2>1 · Load Timeline.json</h2>
-        <div id="drop" role="button" tabindex="0" aria-label="Load Timeline.json, GPX or CSV">
-          <div class="big">Drop Timeline.json, GPX or CSV here</div>
-          <div class="small">or click to browse
-            <span class="fmtline"><b>Android</b> — Settings → Location → Location Services → Timeline → Export Timeline data</span>
-            <span class="fmtline"><b>iPhone</b> — Google Maps → Your Timeline → ⚙ → Export Timeline data</span>
-            <span class="fmtline"><b>.gpx</b> — from an action cam / GPS logger (denser = truer bends)</span>
-            <span class="fmtline"><b>Apple Watch</b> — Health app → profile → Export All Health Data → drop the <b>workout-routes</b> .gpx files</span>
-            <span class="fmtline"><b>.csv</b> — re-imports this tool's own export</span>
+        <div class="m-sec" data-mtab="data">
+          <h2>1 · Load Timeline.json</h2>
+          <div id="drop" role="button" tabindex="0" aria-label="Load Timeline.json, GPX or CSV">
+            <div class="big">Tap or drop Timeline.json, GPX, or CSV</div>
+            <div class="small">100% private — runs locally in your browser</div>
           </div>
-        </div>
-        <input type="file" id="file" accept=".json,.gpx,.csv,application/json,application/gpx+xml,text/csv">
-        <button class="export" id="restoreBtn" hidden style="margin-top:8px"></button>
-
-        <div id="driveBlock">
-        <div class="or"><span>or</span></div>
-        <button class="export" id="gdrive"><span id="gdriveLabel">Load from Google Drive</span> <span class="fmt">OAUTH</span></button>
-        <details id="gcfg">
-          <summary>Drive setup (one-time) · <a class="ext" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" onclick="event.stopPropagation()">open Google Cloud Console ↗</a></summary>
-          <p class="hint" style="margin-top:8px">Both keys come from <a class="ext" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">APIs &amp; Services → Credentials</a>: <b>Create credentials → OAuth client ID</b> (Web application, add your serving origin) and <b>Create credentials → API key</b>. If the wizard asks what data you'll access, choose <b>User data</b> — never "Application data" (that creates a service account, which won't work here). First enable the <a class="ext" href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Drive API</a> and <a class="ext" href="https://console.cloud.google.com/apis/library/picker.googleapis.com" target="_blank" rel="noopener">Picker API</a>, and add test users on the <a class="ext" href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener">consent screen</a>.</p>
-          <div class="field"><label for="cid">OAuth Client ID</label><input type="text" id="cid" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"></div>
-          <div class="field"><label for="akey">API key (for the file picker)</label><input type="text" id="akey" placeholder="AIza…" autocomplete="off" spellcheck="false"></div>
-          <p class="hint">Create both in Google Cloud Console (see README in this file's source, top of the script). Must be served from an authorized origin — file:// won't work. Keys are remembered in this browser (localStorage) — they're identifiers, not secrets, but clear site data removes them.</p>
-        </details>
-        </div><!--/driveBlock-->
-        <p class="hint" id="localHint" hidden>Loading straight from Google Drive is available when you host this tool yourself — grab the <a class="ext" href="https://github.com/jameslashmar/Google-Timeline-Visualiser" target="_blank" rel="noopener">source</a> and run it locally. On the public site, just drop your <code>Timeline.json</code> above.</p>
-
-        <details id="cartoCfg" class="panel" style="margin-top:14px">
-          <summary>CARTO map API key <span class="cnt" id="cartoBadge">not set</span></summary>
-          <div>
-            <p class="hint" style="margin-top:4px">CARTO basemap tiles now require a free API key from <a class="ext" href="https://carto.com/basemaps/apikey/" target="_blank" rel="noopener">carto.com/basemaps/apikey ↗</a> to remove the "API KEY REQUIRED" watermark on the map, ride cards, and flythroughs.</p>
-            <div class="field" style="margin-top:8px"><label for="cartoKey">CARTO Basemaps API key</label><input type="text" id="cartoKey" placeholder="cb1_…" autocomplete="off" spellcheck="false"></div>
-            <div style="display:flex;gap:6px;margin-top:8px">
-              <button type="button" class="export" id="cartoApply" style="flex:1">Apply &amp; reload map</button>
-              <button type="button" class="export" id="cartoClear" style="width:auto;padding-inline:12px">Clear</button>
+          <details id="exportHelp" class="panel" style="margin-top:10px">
+            <summary>📖 How to export Timeline.json / GPX <span class="cnt">guide</span></summary>
+            <div class="export-help-list">
+              <div><b>Android</b> — Settings → Location → Location Services → Timeline → Export Timeline data</div>
+              <div><b>iPhone</b> — Google Maps → Your Timeline → ⚙ → Export Timeline data</div>
+              <div><b>.gpx</b> — from an action cam / GPS logger (denser = truer bends)</div>
+              <div><b>Apple Watch</b> — Health app → profile → Export All Health Data → drop the <b>workout-routes</b> .gpx files</div>
+              <div><b>.csv</b> — re-imports this tool's own export</div>
             </div>
-            <p class="hint" style="margin-top:6px">Stored locally in your browser (<code>localStorage</code>) and sent only as <code>?key=…</code> to <code>basemaps.cartocdn.com</code>.</p>
+          </details>
+          <input type="file" id="file" accept=".json,.gpx,.csv,application/json,application/gpx+xml,text/csv">
+          <button class="export" id="restoreBtn" hidden style="margin-top:8px"></button>
+
+          <div id="driveBlock">
+          <div class="or"><span>or</span></div>
+          <button class="export" id="gdrive"><span id="gdriveLabel">Load from Google Drive</span> <span class="fmt">OAUTH</span></button>
+          <details id="gcfg">
+            <summary>Drive setup (one-time) · <a class="ext" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" onclick="event.stopPropagation()">open Google Cloud Console ↗</a></summary>
+            <p class="hint" style="margin-top:8px">Both keys come from <a class="ext" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">APIs &amp; Services → Credentials</a>: <b>Create credentials → OAuth client ID</b> (Web application, add your serving origin) and <b>Create credentials → API key</b>. If the wizard asks what data you'll access, choose <b>User data</b> — never "Application data" (that creates a service account, which won't work here). First enable the <a class="ext" href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Drive API</a> and <a class="ext" href="https://console.cloud.google.com/apis/library/picker.googleapis.com" target="_blank" rel="noopener">Picker API</a>, and add test users on the <a class="ext" href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener">consent screen</a>.</p>
+            <div class="field"><label for="cid">OAuth Client ID</label><input type="text" id="cid" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"></div>
+            <div class="field"><label for="akey">API key (for the file picker)</label><input type="text" id="akey" placeholder="AIza…" autocomplete="off" spellcheck="false"></div>
+            <p class="hint">Create both in Google Cloud Console (see README in this file's source, top of the script). Must be served from an authorized origin — file:// won't work. Keys are remembered in this browser (localStorage) — they're identifiers, not secrets, but clear site data removes them.</p>
+          </details>
+          </div><!--/driveBlock-->
+          <p class="hint" id="localHint" hidden>Loading straight from Google Drive is available when you host this tool yourself — grab the <a class="ext" href="https://github.com/jameslashmar/Google-Timeline-Visualiser" target="_blank" rel="noopener">source</a> and run it locally. On the public site, just drop your <code>Timeline.json</code> above.</p>
+
+          <details id="cartoCfg" class="panel" style="margin-top:14px">
+            <summary>CARTO map API key <span class="cnt" id="cartoBadge">not set</span></summary>
+            <div>
+              <p class="hint" style="margin-top:4px">CARTO basemap tiles now require a free API key from <a class="ext" href="https://carto.com/basemaps/apikey/" target="_blank" rel="noopener">carto.com/basemaps/apikey ↗</a> to remove the "API KEY REQUIRED" watermark on the map, ride cards, and flythroughs.</p>
+              <div class="field" style="margin-top:8px"><label for="cartoKey">CARTO Basemaps API key</label><input type="text" id="cartoKey" placeholder="cb1_…" autocomplete="off" spellcheck="false"></div>
+              <div style="display:flex;gap:6px;margin-top:8px">
+                <button type="button" class="export" id="cartoApply" style="flex:1">Apply &amp; reload map</button>
+                <button type="button" class="export" id="cartoClear" style="width:auto;padding-inline:12px">Clear</button>
+              </div>
+              <p class="hint" style="margin-top:6px">Stored locally in your browser (<code>localStorage</code>) and sent only as <code>?key=…</code> to <code>basemaps.cartocdn.com</code>.</p>
+            </div>
+          </details>
+
+          <h2 style="margin-top:22px">2 · Pick dates</h2>
+          <div class="field"><label for="d1">From</label><input type="date" id="d1" disabled></div>
+          <div class="field"><label for="d2">To (inclusive)</label><input type="date" id="d2" disabled></div>
+          <div class="chips">
+            <button class="chip" data-r="today">Today</button>
+            <button class="chip" data-r="yesterday">Yesterday</button>
+            <button class="chip" data-r="7">Last 7 days</button>
+            <button class="chip" data-r="30">Last 30 days</button>
+            <button class="chip" data-r="all">Everything</button>
           </div>
-        </details>
 
-        <h2 style="margin-top:22px">2 · Pick dates</h2>
-        <div class="field"><label for="d1">From</label><input type="date" id="d1" disabled></div>
-        <div class="field"><label for="d2">To (inclusive)</label><input type="date" id="d2" disabled></div>
-        <div class="chips">
-          <button class="chip" data-r="today">Today</button>
-          <button class="chip" data-r="yesterday">Yesterday</button>
-          <button class="chip" data-r="7">Last 7 days</button>
-          <button class="chip" data-r="30">Last 30 days</button>
-          <button class="chip" data-r="all">Everything</button>
-        </div>
-
-        <details id="actFilterCfg" class="panel" style="margin-top:14px" open>
-          <summary>Activity &amp; Data filters <span class="cnt" id="actFilterBadge">clean</span></summary>
-          <div>
-            <div class="cust-checks" style="grid-template-columns:1fr">
-              <label><input type="checkbox" id="fExclVisits" checked> Exclude overnight / long visits (&ge;30m) &amp; drift</label>
-              <label><input type="checkbox" id="fGlitch" checked> Filter WIFI_ONLY / GPS teleport glitches</label>
-              <label><input type="checkbox" id="fAutoValhalla"> Auto Valhalla road-match (off = crisp GPS)</label>
-            </div>
-            <div class="cust-row">
-              <span style="opacity:.75">Glitch max km/h</span>
-              <input type="number" id="fGlitchKmh" class="cust-inp" style="width:74px" min="60" max="300" step="10" value="120">
-            </div>
-            <span class="cust-sub">Include activities on map &amp; stats</span>
-            <div class="cust-checks" style="grid-template-columns:1fr">
-              <label><input type="checkbox" id="fIncRiding" checked> 🏍 Riding / Motorcycle</label>
-              <label><input type="checkbox" id="fIncOnFoot" checked> 🥾 On Foot (Walk / Trek / Run)</label>
-              <label><input type="checkbox" id="fIncOther" checked> 🚗 Other Vehicle (Car / Bus)</label>
-            </div>
-            <div class="cust-row" style="margin-top:10px">
-              <span style="opacity:.75">Privacy blur (start/end)</span>
-              <select id="fPrivacy" class="cust-inp" style="width:92px">
-                <option value="0">Off</option>
-                <option value="250">250 m</option>
-                <option value="500">500 m</option>
-                <option value="1000">1 km</option>
-                <option value="2000">2 km</option>
-              </select>
-            </div>
-          </div>
-        </details>
-
-        <details id="customCfg" class="panel" style="margin-top:10px">
-          <summary>Customize Studio <span class="cnt">colors · duration</span></summary>
-          <div>
-            <span class="cust-sub" style="margin-top:4px">Quick presets</span>
-            <div class="chips" style="margin-top:6px">
-              <button type="button" class="chip" data-preset="touring">Touring ID</button>
-              <button type="button" class="chip" data-preset="strava">Strava</button>
-              <button type="button" class="chip" data-preset="days">Day colors</button>
-              <button type="button" class="chip" data-preset="dash">Default</button>
-            </div>
-            <span class="cust-sub">Route color mode</span>
-            <select id="cRouteMode" class="cust-inp" style="margin-top:4px">
-              <option value="speed">Speed-colored (4 stops)</option>
-              <option value="solid">Single solid color</option>
-              <option value="day">Day-by-day colors</option>
-            </select>
-            <div id="cSolidWrap" class="cust-row" style="display:none">
-              <span>Solid route color</span>
-              <div class="cust-col"><input type="color" id="cSolidColor" value="#FC4C02"></div>
-            </div>
-            <div id="cSpeedWrap">
-              <span class="cust-sub">Speed stops (km/h)</span>
-              <div style="display:flex;gap:4px;margin-top:4px">
-                <input type="number" id="cSp1" class="cust-inp" value="20" min="5" max="120" title="Slow/Medium threshold">
-                <input type="number" id="cSp2" class="cust-inp" value="40" min="10" max="160" title="Medium/Fast threshold">
-                <input type="number" id="cSp3" class="cust-inp" value="60" min="20" max="220" title="Fast/Very Fast threshold">
+          <details id="actFilterCfg" class="panel" style="margin-top:14px" open>
+            <summary>Activity &amp; Data filters <span class="cnt" id="actFilterBadge">clean</span></summary>
+            <div>
+              <div class="cust-checks" style="grid-template-columns:1fr">
+                <label><input type="checkbox" id="fExclVisits" checked> Exclude overnight / long visits (&ge;30m) &amp; drift</label>
+                <label><input type="checkbox" id="fGlitch" checked> Filter WIFI_ONLY / GPS teleport glitches</label>
+                <label><input type="checkbox" id="fAutoValhalla"> Auto Valhalla road-match (off = crisp GPS)</label>
+              </div>
+              <div class="cust-row">
+                <span style="opacity:.75">Glitch max km/h</span>
+                <input type="number" id="fGlitchKmh" class="cust-inp" style="width:82px" min="60" max="300" step="10" value="120">
+              </div>
+              <span class="cust-sub">Include activities on map &amp; stats</span>
+              <div class="cust-checks" style="grid-template-columns:1fr">
+                <label><input type="checkbox" id="fIncRiding" checked> 🏍 Riding / Motorcycle</label>
+                <label><input type="checkbox" id="fIncOnFoot" checked> 🥾 On Foot (Walk / Trek / Run)</label>
+                <label><input type="checkbox" id="fIncOther" checked> 🚗 Other Vehicle (Car / Bus)</label>
+              </div>
+              <div class="cust-row" style="margin-top:10px">
+                <span style="opacity:.75">Privacy blur (start/end)</span>
+                <select id="fPrivacy" class="cust-inp" style="width:104px">
+                  <option value="0">Off</option>
+                  <option value="250">250 m</option>
+                  <option value="500">500 m</option>
+                  <option value="1000">1 km</option>
+                  <option value="2000">2 km</option>
+                </select>
               </div>
             </div>
-            <div class="cust-grid">
-              <div class="cust-col"><input type="color" id="cFootColor" value="#38BDF8"><span>On-foot</span></div>
-              <div class="cust-col"><input type="color" id="cCardAccent" value="#FF3B30"><span>Accent</span></div>
-              <div class="cust-col"><input type="color" id="cCardBg" value="#0A0A0B"><span>Card BG</span></div>
-              <div class="cust-col"><input type="color" id="cCardFg" value="#E8EAED"><span>Card text</span></div>
+          </details>
+        </div>
+
+        <div class="m-sec" data-mtab="style">
+          <div id="styleMiniPreview">
+            <svg id="miniRouteSvg" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet" aria-label="Live route preview"></svg>
+            <div class="smp-meta">
+              <span class="smp-title">Live style preview</span>
+              <span class="smp-val" id="miniStatsTxt">Load a file to preview</span>
             </div>
-            <div class="cust-checks" style="margin-top:6px">
-              <label><input type="checkbox" id="cFootDash" checked> Dashed on-foot</label>
-              <label><input type="checkbox" id="cLineGlow"> Route glow</label>
+            <button type="button" class="smp-btn" id="miniGoMap">🗺 Lihat Peta</button>
+          </div>
+          <details id="customCfg" class="panel" style="margin-top:10px">
+            <summary>Customize Studio <span class="cnt">colors · duration</span></summary>
+            <div>
+              <span class="cust-sub" style="margin-top:4px">Quick presets</span>
+              <div class="chips" style="margin-top:6px">
+                <button type="button" class="chip" data-preset="touring">Touring ID</button>
+                <button type="button" class="chip" data-preset="strava">Strava</button>
+                <button type="button" class="chip" data-preset="days">Day colors</button>
+                <button type="button" class="chip" data-preset="dash">Default</button>
+              </div>
+              <span class="cust-sub">Route color mode</span>
+              <select id="cRouteMode" class="cust-inp" style="margin-top:4px">
+                <option value="speed">Speed-colored (4 stops)</option>
+                <option value="solid">Single solid color</option>
+                <option value="day">Day-by-day colors</option>
+              </select>
+              <div id="cSolidWrap" class="cust-row" style="display:none">
+                <span>Solid route color</span>
+                <div class="cust-col"><input type="color" id="cSolidColor" value="#FC4C02"></div>
+              </div>
+              <div id="cSpeedWrap">
+                <span class="cust-sub">Speed stops (km/h)</span>
+                <div style="display:flex;gap:6px;margin-top:4px">
+                  <input type="number" id="cSp1" class="cust-inp" value="20" min="5" max="120" title="Slow/Medium threshold">
+                  <input type="number" id="cSp2" class="cust-inp" value="40" min="10" max="160" title="Medium/Fast threshold">
+                  <input type="number" id="cSp3" class="cust-inp" value="60" min="20" max="220" title="Fast/Very Fast threshold">
+                </div>
+              </div>
+              <div class="cust-grid">
+                <div class="cust-col"><input type="color" id="cFootColor" value="#38BDF8"><span>On-foot</span></div>
+                <div class="cust-col"><input type="color" id="cCardAccent" value="#FF3B30"><span>Accent</span></div>
+                <div class="cust-col"><input type="color" id="cCardBg" value="#0A0A0B"><span>Card BG</span></div>
+                <div class="cust-col"><input type="color" id="cCardFg" value="#E8EAED"><span>Card text</span></div>
+              </div>
+              <div class="cust-checks" style="margin-top:6px">
+                <label><input type="checkbox" id="cFootDash" checked> Dashed on-foot</label>
+                <label><input type="checkbox" id="cLineGlow"> Route glow</label>
+              </div>
+              <span class="cust-sub">Line thickness (<span id="cLineWVal">1.0</span>&times;)</span>
+              <input type="range" id="cLineW" class="cust-range" min="0.5" max="3.0" step="0.1" value="1.0">
+              <span class="cust-sub">Card basemap</span>
+              <select id="cBasemap" class="cust-inp" style="margin-top:4px">
+                <option value="theme">Follow theme</option>
+                <option value="dark_all">Dark (Night)</option>
+                <option value="rastertiles/voyager">Light (Road / Voyager)</option>
+                <option value="none">No map (solid BG)</option>
+              </select>
+              <span class="cust-sub">Card title &amp; eyebrow</span>
+              <input type="text" id="cEyebrow" class="cust-inp" placeholder="TIMELINE ROADBOOK" maxlength="36" style="margin-top:4px">
+              <input type="text" id="cTitle" class="cust-inp" placeholder="Auto date range" maxlength="44" style="margin-top:4px">
+              <span class="cust-sub">Show on cards / video</span>
+              <div class="cust-checks">
+                <label><input type="checkbox" id="cShowWeather" checked> Weather</label>
+                <label><input type="checkbox" id="cShowCities" checked> City labels</label>
+                <label><input type="checkbox" id="cShowActStrip" checked> Activity strip</label>
+                <label><input type="checkbox" id="cShowCredit" checked> Map credit</label>
+                <label><input type="checkbox" id="cShowAvg" checked> Avg speed</label>
+                <label><input type="checkbox" id="cShowMax" checked> Max speed</label>
+                <label><input type="checkbox" id="cShowElev" checked> Elevation</label>
+                <label><input type="checkbox" id="cShowBends" checked> Bends</label>
+                <label><input type="checkbox" id="cShowTwist" checked> Twistiness</label>
+              </div>
+              <span class="cust-sub">Flythrough video duration</span>
+              <div class="chips" style="margin-top:4px">
+                <button type="button" class="chip" data-dur="0">Auto</button>
+                <button type="button" class="chip" data-dur="10">10s</button>
+                <button type="button" class="chip" data-dur="15">15s</button>
+                <button type="button" class="chip" data-dur="30">30s</button>
+                <button type="button" class="chip" data-dur="45">45s</button>
+                <button type="button" class="chip" data-dur="60">60s</button>
+              </div>
+              <div class="cust-grid">
+                <div><span style="font-size:10.5px;opacity:.7">Draw (s): <b id="cDrawVal">Auto</b></span><input type="range" id="cFlyDraw" class="cust-range" min="0" max="90" step="1" value="0"></div>
+                <div><span style="font-size:10.5px;opacity:.7">Hold (s): <b id="cHoldVal">3.5</b></span><input type="range" id="cFlyHold" class="cust-range" min="1" max="10" step="0.5" value="3.5"></div>
+              </div>
+              <span class="cust-sub">Flythrough background / format</span>
+              <select id="cFlyBg" class="cust-inp" style="margin-top:4px">
+                <option value="map">Real map (MP4 single-file)</option>
+                <option value="chroma">Green Screen #00FF00 (CapCut)</option>
+                <option value="black">Solid Black (Screen blend)</option>
+              </select>
+              <button type="button" class="export" id="cReset" style="margin-top:10px">↺ Reset Customize Studio</button>
             </div>
-            <span class="cust-sub">Line thickness (<span id="cLineWVal">1.0</span>&times;)</span>
-            <input type="range" id="cLineW" class="cust-range" min="0.5" max="3.0" step="0.1" value="1.0">
-            <span class="cust-sub">Card basemap</span>
-            <select id="cBasemap" class="cust-inp" style="margin-top:4px">
-              <option value="theme">Follow theme</option>
-              <option value="dark_all">Dark (Night)</option>
-              <option value="rastertiles/voyager">Light (Road / Voyager)</option>
-              <option value="none">No map (solid BG)</option>
-            </select>
-            <span class="cust-sub">Card title &amp; eyebrow</span>
-            <input type="text" id="cEyebrow" class="cust-inp" placeholder="TIMELINE ROADBOOK" maxlength="36" style="margin-top:4px">
-            <input type="text" id="cTitle" class="cust-inp" placeholder="Auto date range" maxlength="44" style="margin-top:4px">
-            <span class="cust-sub">Show on cards / video</span>
-            <div class="cust-checks">
-              <label><input type="checkbox" id="cShowWeather" checked> Weather</label>
-              <label><input type="checkbox" id="cShowCities" checked> City labels</label>
-              <label><input type="checkbox" id="cShowActStrip" checked> Activity strip</label>
-              <label><input type="checkbox" id="cShowCredit" checked> Map credit</label>
-              <label><input type="checkbox" id="cShowAvg" checked> Avg speed</label>
-              <label><input type="checkbox" id="cShowMax" checked> Max speed</label>
-              <label><input type="checkbox" id="cShowElev" checked> Elevation</label>
-              <label><input type="checkbox" id="cShowBends" checked> Bends</label>
-              <label><input type="checkbox" id="cShowTwist" checked> Twistiness</label>
+          </details>
+        </div>
+
+        <div class="m-sec" data-mtab="export">
+          <h2 style="margin-top:22px">3 · Export &amp; Studio</h2>
+          <button type="button" class="ov-hero-btn" id="openOverlayBtn" disabled>
+            <div class="ov-hero-top"><span>✦ Strava Overlay &amp; Photo Studio</span><span class="ov-hero-badge">PNG / PHOTO</span></div>
+            <div class="ov-hero-sub">Overlay stats &amp; route onto your photo (IG / WA Story)</div>
+          </button>
+
+          <div class="fmt-block">
+            <div class="fmt-head">
+              <span class="fmt-title">Ride Card</span>
+              <span class="fmt-meta">PNG · direct download</span>
             </div>
-            <span class="cust-sub">Flythrough video duration</span>
-            <div class="chips" style="margin-top:4px">
+            <div class="field" style="margin-top:0;margin-bottom:10px">
+              <label for="riderName">Rider name <span style="opacity:.6">(optional — printed on cards)</span></label>
+              <input type="text" id="riderName" placeholder="e.g. Jay" autocomplete="off" spellcheck="false" maxlength="24">
+            </div>
+            <div class="fmt-grid cols-4">
+              <button type="button" class="cardbtn fmt-btn" data-layout="vertical" disabled title="Download vertical ride card PNG" aria-label="Download vertical ride card"><span class="ico">▯</span><span>9:16</span></button>
+              <button type="button" class="cardbtn fmt-btn" data-layout="square" disabled title="Download square ride card PNG" aria-label="Download square ride card"><span class="ico">▢</span><span>1:1</span></button>
+              <button type="button" class="cardbtn fmt-btn" data-layout="horizontal" disabled title="Download widescreen ride card PNG" aria-label="Download horizontal ride card"><span class="ico">▭</span><span>16:9</span></button>
+              <button type="button" class="fmt-btn prev-btn" id="previewCardBtn" disabled title="Preview ride card before downloading" aria-label="Preview ride card"><span class="ico">👁</span><span>Preview</span></button>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;opacity:.78;margin-top:8px;cursor:pointer"><input type="checkbox" id="cardShareMode"> Open Share Sheet instead of direct download</label>
+          </div>
+
+          <div class="fmt-block">
+            <div class="fmt-head">
+              <span class="fmt-title">Flythrough Video</span>
+              <span class="fmt-meta">MP4 · map flyby</span>
+            </div>
+            <div class="fmt-grid">
+              <button type="button" class="cardbtn flybtn fmt-btn" data-layout="vertical" disabled title="Vertical — story format" aria-label="Vertical flythrough"><span class="ico">▯</span><span>9:16</span></button>
+              <button type="button" class="cardbtn flybtn fmt-btn" data-layout="square" disabled title="Square" aria-label="Square flythrough"><span class="ico">▢</span><span>1:1</span></button>
+              <button type="button" class="cardbtn flybtn fmt-btn" data-layout="horizontal" disabled title="Horizontal — widescreen" aria-label="Widescreen flythrough"><span class="ico">▭</span><span>16:9</span></button>
+            </div>
+            <div class="chips" style="margin-top:8px">
               <button type="button" class="chip" data-dur="0">Auto</button>
               <button type="button" class="chip" data-dur="10">10s</button>
               <button type="button" class="chip" data-dur="15">15s</button>
               <button type="button" class="chip" data-dur="30">30s</button>
-              <button type="button" class="chip" data-dur="45">45s</button>
               <button type="button" class="chip" data-dur="60">60s</button>
             </div>
-            <div class="cust-grid">
-              <div><span style="font-size:10.5px;opacity:.7">Draw (s): <b id="cDrawVal">Auto</b></span><input type="range" id="cFlyDraw" class="cust-range" min="0" max="90" step="1" value="0"></div>
-              <div><span style="font-size:10.5px;opacity:.7">Hold (s): <b id="cHoldVal">3.5</b></span><input type="range" id="cFlyHold" class="cust-range" min="1" max="10" step="0.5" value="3.5"></div>
-            </div>
-            <span class="cust-sub">Flythrough background / format</span>
-            <select id="cFlyBg" class="cust-inp" style="margin-top:4px">
-              <option value="map">Real map (MP4 single-file)</option>
-              <option value="chroma">Green Screen #00FF00 (CapCut)</option>
-              <option value="black">Solid Black (Screen blend)</option>
-            </select>
-            <button type="button" class="export" id="cReset" style="margin-top:10px">↺ Reset Customize Studio</button>
           </div>
-        </details>
 
-        <h2 style="margin-top:22px">3 · Export</h2>
-        <div class="btns">
-          <button class="export" id="exJson" disabled>Timeline slice <span class="fmt">JSON</span></button>
-          <button class="export" id="exGpx" disabled>GPS track <span class="fmt">GPX</span></button>
-          <button class="export" id="exCsv" disabled>Position fixes <span class="fmt">CSV</span></button>
-          <button class="export" id="exGpxDays" disabled>Per-day GPX <span class="fmt">ZIP</span></button>
-          <button class="export" id="exRoad" disabled>Roadbook pace-notes <span class="fmt">TXT</span></button>
+          <details id="rawExportCfg" class="panel" style="margin-top:12px">
+            <summary>Raw GPS &amp; data exports <span class="cnt">JSON · GPX · CSV · ZIP · TXT</span></summary>
+            <div>
+              <div class="btns" style="margin-top:8px">
+                <button class="export" id="exJson" disabled>Timeline slice <span class="fmt">JSON</span></button>
+                <button class="export" id="exGpx" disabled>GPS track <span class="fmt">GPX</span></button>
+                <button class="export" id="exCsv" disabled>Position fixes <span class="fmt">CSV</span></button>
+                <button class="export" id="exGpxDays" disabled>Per-day GPX <span class="fmt">ZIP</span></button>
+                <button class="export" id="exRoad" disabled>Roadbook pace-notes <span class="fmt">TXT</span></button>
+              </div>
+              <div class="field" style="margin-top:14px"><label>Compare another rider <span style="opacity:.6">(GPX / CSV)</span></label>
+                <button class="export" id="addRider" disabled>＋ Add rider track</button>
+                <input type="file" id="riderFile" accept=".gpx,.csv" hidden>
+                <div id="duel"></div>
+              </div>
+            </div>
+          </details>
+          <p class="privacy"><b>Private by design:</b> no server, no analytics. Parsing and exports happen entirely in this tab. The only network calls are optional: <span id="privDrive">Google Drive sign-in/download (direct from Google to your browser) and </span>map tiles from OpenStreetMap/CARTO (loaded by default for Map view — switch to Abstract view for a fully offline session) — your data still touches nothing else. View source to verify.</p>
         </div>
-        <div class="field" style="margin-top:14px"><label for="riderName">Rider name <span style="opacity:.6">(optional — printed on cards)</span></label><input type="text" id="riderName" placeholder="e.g. Jay" autocomplete="off" spellcheck="false" maxlength="24"></div>
-        <div class="sharebar">
-          <span class="sharelab">Ride card <span class="fmt2">PNG · download</span></span>
-          <button class="cardbtn" data-layout="vertical" disabled title="Download vertical ride card PNG" aria-label="Download vertical ride card">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="7" y="3" width="10" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-          <button class="cardbtn" data-layout="square" disabled title="Download square ride card PNG" aria-label="Download square ride card">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-          <button class="cardbtn" data-layout="horizontal" disabled title="Download widescreen ride card PNG" aria-label="Download horizontal ride card">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-        </div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:11px;opacity:.75;margin:2px 0 8px;cursor:pointer"><input type="checkbox" id="cardShareMode"> Open Share Sheet instead of direct download</label>
-        <div class="sharebar">
-          <span class="sharelab">Flythrough <span class="fmt2">MP4 · map flyby</span></span>
-          <button class="cardbtn flybtn" data-layout="vertical" disabled title="Vertical — story format" aria-label="Vertical flythrough">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="7" y="3" width="10" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-          <button class="cardbtn flybtn" data-layout="square" disabled title="Square" aria-label="Square flythrough">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-          <button class="cardbtn flybtn" data-layout="horizontal" disabled title="Horizontal — widescreen" aria-label="Widescreen flythrough">
-            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-        </div>
-        <button class="export" id="openOverlayBtn" disabled style="margin-top:8px;border-color:#FC4C02;color:#FC4C02;font-weight:700">✦ Strava Overlay &amp; Photo Studio <span class="fmt">PNG / PHOTO</span></button>
-        <div class="field" style="margin-top:16px"><label>Compare another rider <span style="opacity:.6">(GPX / CSV)</span></label>
-          <button class="export" id="addRider" disabled>＋ Add rider track</button>
-          <input type="file" id="riderFile" accept=".gpx,.csv" hidden>
-          <div id="duel"></div>
-        </div>
-        <p class="privacy"><b>Private by design:</b> no server, no analytics. Parsing and exports happen entirely in this tab. The only network calls are optional: <span id="privDrive">Google Drive sign-in/download (direct from Google to your browser) and </span>map tiles from OpenStreetMap/CARTO (loaded by default for Map view — switch to Abstract view for a fully offline session) — your data still touches nothing else. View source to verify.</p>
       </div>
     </div>
 
     <div>
-      <div class="card">
+      <div class="card m-sec" data-mtab="map">
+        <div id="mobileMapBar">
+          <div class="mm-info" id="mmInfo">No dates selected</div>
+          <div class="mm-acts">
+            <button type="button" id="mmAllBtn">All</button>
+            <button type="button" id="mmOvBtn" class="ov-q">✦ Overlay</button>
+          </div>
+        </div>
         <h2>Selection preview</h2>
         <div class="stats">
           <div class="stat a-sky"><div class="v" id="sSeg">—</div><div class="k">segments</div></div>
@@ -886,8 +1121,11 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
         <div id="wxOut" hidden></div>
         <div id="bestOut" class="note" hidden></div>
         <div id="trackbox">
-          <button id="mapToggle" type="button" title="Toggle real map tiles">Map view</button>
-          <button id="fsToggle" type="button" title="Fullscreen">⛶ Fullscreen</button>
+          <div class="map-controls">
+            <button id="mapLockBtn" type="button" hidden title="Unlock/lock map touch pan">🔒 Geser peta</button>
+            <button id="fsToggle" type="button" title="Fullscreen">⛶ Fullscreen</button>
+            <button id="mapToggle" type="button" title="Toggle real map tiles">Map view</button>
+          </div>
           <div id="map" role="application" aria-label="Map view of track"></div>
           <svg id="track" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-label="Track preview"></svg>
           <div id="empty">Load a Timeline.json to see your track drawn here.</div>
@@ -908,72 +1146,187 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
   </div>
 </div>
 
-<!-- Strava-style Transparent Overlay & Photo Compositor Modal -->
+<nav id="mobileNav" aria-label="Mobile sections">
+  <button type="button" data-tab="data" aria-pressed="true"><span class="ni">📂</span><span>Data</span></button>
+  <button type="button" data-tab="map" aria-pressed="false"><span class="ni">🗺</span><span>Peta</span></button>
+  <button type="button" data-tab="style" aria-pressed="false"><span class="ni">🎨</span><span>Style</span></button>
+  <button type="button" data-tab="export" aria-pressed="false"><span class="ni">🚀</span><span>Export</span></button>
+</nav>
+
+<!-- Strava-style Transparent Overlay & Photo Compositor Studio (v3.0 Editor) -->
 <div id="ovModal" hidden role="dialog" aria-modal="true" aria-label="Strava Overlay and Photo Studio">
   <div class="ov-box">
     <div class="ov-head">
-      <h3>✦ Strava Overlay &amp; Photo Studio</h3>
-      <button type="button" class="ov-btn-sec" id="ovClose">✕ Close</button>
+      <div class="ov-head-l">
+        <button type="button" class="ov-icon-btn" id="ovClose" aria-label="Close">✕</button>
+        <h3>✦ Overlay Studio</h3>
+      </div>
+      <div class="ov-head-r">
+        <button type="button" class="ov-btn-sec" id="ovShareBtn">↗ Share</button>
+        <button type="button" class="ov-btn-pri" id="ovDownload">↓ Save</button>
+      </div>
     </div>
-    <div class="ov-body">
-      <div class="ov-ctrl">
-        <label class="lbl" style="margin-top:0">Overlay template</label>
-        <select id="ovTemplate">
-          <option value="bottom-strip">Bottom Strip (Strava stats + mini route)</option>
-          <option value="corner-stack">Corner Stack (vertical stats + route)</option>
-          <option value="route-only">Route Silhouette Only (no stats)</option>
-          <option value="full-clear">Full Transparent Card (header + route + stats)</option>
-        </select>
-
-        <label class="lbl">Export aspect ratio (without photo)</label>
-        <select id="ovAspect">
-          <option value="story">9:16 Story (1080 &times; 1920)</option>
-          <option value="feed">4:5 Feed (1080 &times; 1350)</option>
-          <option value="square">1:1 Square (1080 &times; 1080)</option>
-          <option value="wide">16:9 Wide (1920 &times; 1080)</option>
-        </select>
-
-        <label class="lbl">Text &amp; route theme</label>
-        <select id="ovTheme">
-          <option value="white">White text (for dark photos)</option>
-          <option value="black">Black text (for bright photos)</option>
-          <option value="strava">White text + Strava Orange #FC4C02</option>
-          <option value="custom">Follow Customize Studio colors</option>
-        </select>
-
-        <label class="lbl">Custom overlay title (optional)</label>
-        <input type="text" id="ovTitle" placeholder="Auto date / title" maxlength="40">
-
-        <div class="cust-checks" style="margin-top:10px">
-          <label><input type="checkbox" id="ovShadow" checked> Drop shadow</label>
-          <label><input type="checkbox" id="ovDots" checked> Start/end dots</label>
-          <label><input type="checkbox" id="ovShowAct" checked> Activity split</label>
-          <label><input type="checkbox" id="ovUseCustomRoute"> Use route colors</label>
+    <div class="ov-workspace">
+      <div class="ov-stage">
+        <div class="ov-dim-badge" id="ovDimBadge">9:16 · 1080×1920 · PNG</div>
+        <div class="ov-canvas-wrap">
+          <canvas id="ovCanvas" width="1080" height="1920"></canvas>
         </div>
+        <button type="button" class="ov-stage-cta" id="ovStagePhotoCta">+ Tambah Foto</button>
+      </div>
+      <div class="ov-sheet">
+        <div class="ov-tabs" role="tablist" aria-label="Overlay editor tabs">
+          <button type="button" role="tab" data-ovtab="photo" aria-selected="true"><span class="ti">📷</span><span>Foto</span></button>
+          <button type="button" role="tab" data-ovtab="layout" aria-selected="false"><span class="ti">⊞</span><span>Layout</span></button>
+          <button type="button" role="tab" data-ovtab="style" aria-selected="false"><span class="ti">🎨</span><span>Gaya</span></button>
+          <button type="button" role="tab" data-ovtab="pos" aria-selected="false"><span class="ti">✥</span><span>Posisi</span></button>
+          <button type="button" role="tab" data-ovtab="data" aria-selected="false"><span class="ti">📊</span><span>Data</span></button>
+        </div>
+        <div class="ov-tab-body">
+          <!-- Tab 1: Foto & Ratio -->
+          <div class="ov-pane active" data-pane="photo">
+            <input type="file" id="ovPhotoInp" accept="image/*">
+            <button type="button" class="ov-btn-photo" id="ovPickPhoto">📷 Pilih Foto dari Galeri</button>
+            <div class="ov-act-row">
+              <button type="button" class="ov-btn-sec" id="ovClearPhoto" hidden>✕ Hapus Foto</button>
+              <button type="button" class="ov-btn-sec" id="ovCopyPng">📋 Copy PNG</button>
+            </div>
+            <span class="ov-lbl">Canvas Ratio</span>
+            <div class="ov-pills" id="ovAspectPills">
+              <button type="button" class="ov-pill" data-aspect="orig" aria-pressed="false" hidden>Asli</button>
+              <button type="button" class="ov-pill" data-aspect="story" aria-pressed="true">9:16 Story</button>
+              <button type="button" class="ov-pill" data-aspect="feed" aria-pressed="false">4:5 Feed</button>
+              <button type="button" class="ov-pill" data-aspect="square" aria-pressed="false">1:1</button>
+              <button type="button" class="ov-pill" data-aspect="wide" aria-pressed="false">16:9</button>
+            </div>
+            <div id="ovPhotoFrameWrap" hidden>
+              <span class="ov-lbl">Zoom Foto (<span id="ovPhotoZoomVal">100</span>%)</span>
+              <input type="range" id="ovPhotoZoom" class="cust-range" min="100" max="220" step="5" value="100">
+              <div class="cust-grid" style="margin-top:6px">
+                <div><span style="font-size:10.5px;opacity:.75">Geser X: <b id="ovPhotoPanXVal">0</b>%</span><input type="range" id="ovPhotoPanX" class="cust-range" min="-100" max="100" step="2" value="0"></div>
+                <div><span style="font-size:10.5px;opacity:.75">Geser Y: <b id="ovPhotoPanYVal">0</b>%</span><input type="range" id="ovPhotoPanY" class="cust-range" min="-100" max="100" step="2" value="0"></div>
+              </div>
+              <button type="button" class="ov-btn-sec" id="ovResetPhotoFrame" style="width:100%;margin-top:6px">↺ Reset Framing Foto</button>
+            </div>
+            <div id="ovScrimWrap" hidden>
+              <span class="ov-lbl">Photo Scrim Gradient</span>
+              <div class="ov-pills" id="ovScrimDirPills">
+                <button type="button" class="ov-pill" data-scrimdir="auto" aria-pressed="true">Auto</button>
+                <button type="button" class="ov-pill" data-scrimdir="bottom" aria-pressed="false">Bawah</button>
+                <button type="button" class="ov-pill" data-scrimdir="top" aria-pressed="false">Atas</button>
+                <button type="button" class="ov-pill" data-scrimdir="full" aria-pressed="false">Full</button>
+                <button type="button" class="ov-pill" data-scrimdir="off" aria-pressed="false">Off</button>
+              </div>
+              <span class="ov-lbl">Intensitas Scrim (<span id="ovScrimVal">35</span>%)</span>
+              <input type="range" id="ovScrim" class="cust-range" min="0" max="85" step="5" value="35">
+            </div>
+          </div>
 
-        <label class="lbl">Background photo (100% local — never uploaded)</label>
-        <input type="file" id="ovPhotoInp" accept="image/*" class="cust-inp" style="background:#1b2029;color:#e8eaed">
-        <button type="button" class="ov-btn-sec" id="ovClearPhoto" style="width:100%;margin-top:6px" hidden>Remove photo (transparent PNG)</button>
+          <!-- Tab 2: Layout -->
+          <div class="ov-pane" data-pane="layout">
+            <span class="ov-lbl">Pilih Template Overlay</span>
+            <div class="ov-tpl-grid" id="ovTplGrid">
+              <button type="button" class="ov-tpl-card" data-tpl="bottom-strip" aria-pressed="true"><b>Bottom Strip</b><span>Strava stats + mini route di kanan</span></button>
+              <button type="button" class="ov-tpl-card" data-tpl="glass-bar" aria-pressed="false"><b>Glass Card</b><span>Pill translucent + kontras tinggi</span></button>
+              <button type="button" class="ov-tpl-card" data-tpl="corner-stack" aria-pressed="false"><b>Corner Stack</b><span>Stats vertikal rapi di pojok</span></button>
+              <button type="button" class="ov-tpl-card" data-tpl="full-clear" aria-pressed="false"><b>Full Clear</b><span>Header + rute besar + grid stats</span></button>
+              <button type="button" class="ov-tpl-card" data-tpl="route-only" aria-pressed="false"><b>Route Only</b><span>Siluet rute bersih tanpa angka</span></button>
+            </div>
+          </div>
 
-        <label class="lbl">Overlay scale (<span id="ovScaleVal">100</span>%)</label>
-        <input type="range" id="ovScale" class="cust-range" min="35" max="135" step="5" value="100">
+          <!-- Tab 3: Gaya -->
+          <div class="ov-pane" data-pane="style">
+            <span class="ov-lbl">Tema Teks &amp; Garis</span>
+            <div class="ov-pills" id="ovThemePills">
+              <button type="button" class="ov-pill" data-ovtheme="white" aria-pressed="true">Putih</button>
+              <button type="button" class="ov-pill" data-ovtheme="black" aria-pressed="false">Hitam</button>
+              <button type="button" class="ov-pill" data-ovtheme="strava" aria-pressed="false">Strava</button>
+              <button type="button" class="ov-pill" data-ovtheme="custom" aria-pressed="false">Studio</button>
+            </div>
+            <span class="ov-lbl">Warna Rute / Aksen Cepat</span>
+            <div class="ov-swatches" id="ovColorSwatches">
+              <button type="button" class="ov-sw" data-col="#FFFFFF" style="background:#FFFFFF" title="White"></button>
+              <button type="button" class="ov-sw" data-col="#FC4C02" style="background:#FC4C02" title="Strava Orange"></button>
+              <button type="button" class="ov-sw" data-col="#FF3B30" style="background:#FF3B30" title="Red"></button>
+              <button type="button" class="ov-sw" data-col="#3DDC5C" style="background:#3DDC5C" title="Green"></button>
+              <button type="button" class="ov-sw" data-col="#38BDF8" style="background:#38BDF8" title="Sky"></button>
+              <button type="button" class="ov-sw" data-col="#FFB300" style="background:#FFB300" title="Amber"></button>
+              <button type="button" class="ov-sw" data-col="#111317" style="background:#111317" title="Black"></button>
+              <input type="color" id="ovRouteCol" value="#FC4C02" style="width:34px;height:32px;border:1px solid rgba(140,150,165,.4);border-radius:6px;background:none;cursor:pointer" title="Custom color">
+              <button type="button" class="ov-pill" id="ovRouteColAuto" style="flex:0 0 auto;min-height:32px;padding:4px 9px;font-size:11px">Auto</button>
+            </div>
+            <div class="cust-checks" style="margin-top:12px">
+              <label><input type="checkbox" id="ovShadow" checked> Drop shadow</label>
+              <label><input type="checkbox" id="ovDots" checked> Start/end dots</label>
+              <label><input type="checkbox" id="ovUseCustomRoute"> Speed/Day colors</label>
+            </div>
+            <span class="ov-lbl">Tebal Garis Rute (<span id="ovLineWVal">1.0</span>&times;)</span>
+            <input type="range" id="ovLineW" class="cust-range" min="0.6" max="2.2" step="0.1" value="1.0">
+            <span class="ov-lbl">Overlay Opacity (<span id="ovOpacVal">100</span>%)</span>
+            <input type="range" id="ovOpac" class="cust-range" min="25" max="100" step="5" value="100">
+          </div>
 
-        <label class="lbl">Overlay opacity (<span id="ovOpacVal">100</span>%)</label>
-        <input type="range" id="ovOpac" class="cust-range" min="25" max="100" step="5" value="100">
+          <!-- Tab 4: Posisi & Scale -->
+          <div class="ov-pane" data-pane="pos">
+            <span class="ov-lbl">Preset Posisi 1-Tap</span>
+            <div class="ov-pos-grid">
+              <button type="button" class="ov-pill" data-pos="top-left">↖ Atas Kiri</button>
+              <button type="button" class="ov-pill" data-pos="top">↑ Atas</button>
+              <button type="button" class="ov-pill" data-pos="center">◎ Tengah</button>
+              <button type="button" class="ov-pill" data-pos="bottom-left">↙ Bawah Kiri</button>
+              <button type="button" class="ov-pill" data-pos="bottom">↓ Bawah</button>
+              <button type="button" class="ov-pill" id="ovResetPos">↺ Reset</button>
+            </div>
+            <span class="ov-lbl">Overlay Scale (<span id="ovScaleVal">100</span>%)</span>
+            <input type="range" id="ovScale" class="cust-range" min="40" max="140" step="5" value="100">
+            <p style="font-size:11.5px;opacity:.7;margin-top:10px;line-height:1.45">Tip: Drag 1 jari di preview untuk geser · Cubit 2 jari untuk zoom · Garis putus oranye muncul otomatis saat pas di tengah.</p>
+          </div>
 
-        <label class="lbl">Photo scrim gradient (<span id="ovScrimVal">35</span>%)</label>
-        <input type="range" id="ovScrim" class="cust-range" min="0" max="85" step="5" value="35">
-
-        <p style="font-size:11px;opacity:.65;margin:8px 0 0">Tip: Drag langsung di area preview untuk menggeser posisi overlay di atas foto.</p>
-
-        <div class="ov-btns">
-          <button type="button" class="ov-btn-pri" id="ovDownload">↓ Download Transparent PNG</button>
-          <button type="button" class="ov-btn-sec" id="ovResetPos">↺ Center overlay position</button>
+          <!-- Tab 5: Data & Judul -->
+          <div class="ov-pane" data-pane="data">
+            <span class="ov-lbl">Judul Overlay (opsional)</span>
+            <input type="text" id="ovTitle" placeholder="Auto date / title" maxlength="40">
+            <span class="ov-lbl">Eyebrow Text</span>
+            <input type="text" id="ovEyebrow" placeholder="TIMELINE ROADBOOK" maxlength="32">
+            <span class="ov-lbl">Statistik yang Ditampilkan (pilih 1–4)</span>
+            <div class="ov-stat-grid">
+              <label><input type="checkbox" id="ovStDist" checked> Distance</label>
+              <label><input type="checkbox" id="ovStTime" checked> Moving Time</label>
+              <label><input type="checkbox" id="ovStElev" checked> Elevation</label>
+              <label><input type="checkbox" id="ovStAvg"> Avg Speed</label>
+              <label><input type="checkbox" id="ovStMax"> Max Speed</label>
+              <label><input type="checkbox" id="ovStTwist"> Twistiness</label>
+              <label><input type="checkbox" id="ovStBends"> Bends</label>
+              <label><input type="checkbox" id="ovShowAct" checked> Activity split</label>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="ov-preview">
-        <canvas id="ovCanvas" width="1080" height="1920"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Ride Card Live Preview Modal -->
+<div id="cardPrevModal" hidden role="dialog" aria-modal="true" aria-label="Ride Card Preview">
+  <div class="cp-box">
+    <div class="ov-head">
+      <div class="ov-head-l">
+        <button type="button" class="ov-icon-btn" id="cpClose" aria-label="Close">✕</button>
+        <h3>Ride Card Preview</h3>
       </div>
+      <div class="ov-head-r">
+        <button type="button" class="ov-btn-sec" id="cpShare">↗ Share</button>
+        <button type="button" class="ov-btn-pri" id="cpDownload">↓ Save</button>
+      </div>
+    </div>
+    <div class="cp-bar">
+      <button type="button" class="ov-pill" data-cplayout="vertical" aria-pressed="true">9:16 Story</button>
+      <button type="button" class="ov-pill" data-cplayout="square" aria-pressed="false">1:1 Square</button>
+      <button type="button" class="ov-pill" data-cplayout="horizontal" aria-pressed="false">16:9 Wide</button>
+    </div>
+    <div class="cp-stage">
+      <div class="cp-status" id="cpStatus" hidden>Rendering card…</div>
+      <canvas id="cpCanvas" width="1080" height="1920"></canvas>
     </div>
   </div>
 </div>
@@ -984,7 +1337,7 @@ for(const th of["dash","roadbook","dark"])document.getElementById("theme-"+th).d
 let DATA=null, POS=[], DAYS=new Map(), VISITS=[], ACT_SEGS=[], FOOT_LABELS={};
 
 const $=id=>document.getElementById(id);
-const APP_VERSION="v2.2-studio";   // bump on each deploy so you can confirm the live site is the latest
+const APP_VERSION="v3.0-mobile-ux";   // bump on each deploy so you can confirm the live site is the latest
 if($("verTag"))$("verTag").textContent=APP_VERSION;
 
 // ---- Persistent Customize Studio & Activity Filter State ----
@@ -1717,6 +2070,7 @@ $("mapToggle").addEventListener("click",async()=>{
         L.control.layers(bases,{},{position:"bottomleft"}).addTo(LMAP);
         LMAP.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
         mapLayer=L.layerGroup().addTo(LMAP);
+        if(typeof applyMapTouchLock==="function") applyMapTouchLock(window.innerWidth<=880);
       }
       mapOn=true;
       $("map").style.display="block";
@@ -1743,6 +2097,7 @@ $("fsToggle").addEventListener("click",()=>{
 });
 document.addEventListener("fullscreenchange",()=>{
   $("fsToggle").textContent=document.fullscreenElement?"✕ Exit":"⛶ Fullscreen";
+  if(typeof applyMapTouchLock==="function") applyMapTouchLock(document.fullscreenElement?false:(window.innerWidth<=880?mapLockedMobile:false));
   if(LMAP)setTimeout(()=>LMAP.invalidateSize(),120);
 });
 
@@ -2134,11 +2489,15 @@ function index(){
     $("d1").min=$("d2").min=days[0]; $("d1").max=$("d2").max=days[days.length-1];
     $("d1").value=$("d2").value=days[days.length-1];
     $("d1").disabled=$("d2").disabled=false;
-    ["exJson","exGpx","exCsv","exGpxDays","exRoad","addRider","bestBtn","openOverlayBtn"].forEach(id=>{if($(id))$(id).disabled=false;});
+    ["exJson","exGpx","exCsv","exGpxDays","exRoad","addRider","bestBtn","openOverlayBtn","previewCardBtn"].forEach(id=>{if($(id))$(id).disabled=false;});
     document.querySelectorAll(".cardbtn").forEach(b=>b.disabled=false);
   }
   renderDayList(days);
   refresh();
+  if(days.length&&window.innerWidth<=880&&typeof setMobileTab==="function"){
+    setMobileTab("map");
+    if(typeof showToast==="function") showToast(`${days.length} hari dimuat — ketuk "All" untuk semua`);
+  }
 }
 
 function renderDayList(days){
@@ -2298,6 +2657,7 @@ function refresh(){
   drawTrack(pos);
   drawProfile(pos);
   if(mapOn) drawMap(pos);
+  if(typeof updateMiniPreview==="function") updateMiniPreview(pos);
   if(typeof updateExtras==="function") updateExtras(pos);
   if(typeof renderOverlayPreview==="function"&&$("ovModal")&&!$("ovModal").hidden) renderOverlayPreview();
 }
@@ -2474,7 +2834,7 @@ function drawProfile(pos){
   if(!box.dataset.hover){
     box.dataset.hover="1";
     const hair=$("phair"),tip=$("ptip");
-    box.addEventListener("pointermove",e=>{
+    const showTip=e=>{
       if(!PROF||!PROF.dist)return;
       const r=svg.getBoundingClientRect();
       const fx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
@@ -2491,7 +2851,9 @@ function drawProfile(pos){
       hair.style.left=x+"px";hair.style.opacity=1;
       tip.style.left=Math.min(Math.max(x,70),r.width-70)+"px";tip.style.opacity=1;
       tip.innerHTML=(IMP()?(km*KM2MI).toFixed(1)+" mi":km.toFixed(1)+" km")+" · <b>"+(alt!=null?(IMP()?Math.round(alt*M2FT)+" ft":Math.round(alt)+" m"):"–")+"</b> · <i>"+(spd!=null?(IMP()?(spd*3.6*KM2MI).toFixed(0)+" mph":(spd*3.6).toFixed(0)+" km/h"):"–")+"</i>";
-    });
+    };
+    box.addEventListener("pointermove",showTip);
+    box.addEventListener("pointerdown",showTip);
     box.addEventListener("pointerleave",()=>{$("phair").style.opacity=0;$("ptip").style.opacity=0;});
   }
 }
@@ -2860,22 +3222,25 @@ async function flythrough(layout){
   if(rawpos.length<3)return;
   const nDaysF=(()=>{const s=new Set();for(const p of rawpos){const d=(p[1]||"").slice(0,10);if(d)s.add(d);}return s.size||1;})();
   const mime=pickVideoMime();
-  const busy=$("flyBusy"),busyTxt=$("flyBusyTxt"),flybtns=[...document.querySelectorAll(".flybtn")];
-  const setBusy=t=>{busy.hidden=false;busyTxt.textContent=t;};
-  const endBusy=()=>{busy.hidden=true;flybtns.forEach(x=>x.disabled=false);};
-  if(!mime){setBusy("No recorder support");setTimeout(()=>busy.hidden=true,2000);return;}
+  const busy=$("flyBusy"),busyTxt=$("flyBusyTxt"),cancelBtn=$("flyCancelBtn"),flybtns=[...document.querySelectorAll(".flybtn")];
+  let aborted=false, activeRec=null;
+  const setBusy=t=>{busy.hidden=false;busyTxt.textContent=t;if(cancelBtn)cancelBtn.hidden=false;};
+  const endBusy=()=>{busy.hidden=true;if(cancelBtn)cancelBtn.hidden=true;flybtns.forEach(x=>x.disabled=false);};
+  if(cancelBtn){cancelBtn.onclick=()=>{aborted=true;try{if(activeRec&&activeRec.state!=="inactive")activeRec.stop();}catch(e){}endBusy();showToast("Render video dibatalkan");};}
+  if(!mime){setBusy("No recorder support");setTimeout(endBusy,2000);return;}
   flybtns.forEach(x=>x.disabled=true);
   let src=rawpos;
   if(CUSTOM.autoValhalla){
     setBusy("Matching roads…");
     try{const M=await ensureMatched(); if(M&&M.pos.length>2)src=M.pos;}catch(e){}
+    if(aborted){endBusy();return;}
   }
   const pos=thinFly(src);
   const dayOf=p=>(p[1]&&String(p[1]).slice(0,10))||p[7]||a;
   const flyDaySet=[...new Set(pos.map(dayOf).filter(Boolean))].sort();
   const flyDayIdx=new Map(flyDaySet.map((d,i)=>[d,i]));
   let dayWx=null;
-  if(CUSTOM.showWeather&&CUSTOM.flyBg==="map"&&a!==b){ setBusy("Fetching weather…"); try{ dayWx=await getDailyWx(rawpos,a,b);}catch(e){} }
+  if(CUSTOM.showWeather&&CUSTOM.flyBg==="map"&&a!==b){ setBusy("Fetching weather…"); try{ dayWx=await getDailyWx(rawpos,a,b);}catch(e){} if(aborted){endBusy();return;} }
   const [W,H]={vertical:[1080,1920],square:[1080,1080],horizontal:[1920,1080]}[layout], P=cardPalette();
   const flyBgMode=CUSTOM.flyBg||"map";
   const skipTiles=flyBgMode!=="map"||P.noMap;
@@ -2919,8 +3284,10 @@ async function flythrough(layout){
           im.onload=()=>{otiles.push({im,x:X,y:Y,s:ostep+of});res();};im.onerror=()=>res();im.src=cartoUrl(`https://a.basemaps.cartocdn.com/${baseStyle}/${oz}/${wtx}/${oty}.png`);}));
       }
     await Promise.all(jobs);
+    if(aborted){endBusy();return;}
   }
   await loadCities();
+  if(aborted){endBusy();return;}
   // major cities within the view, in world px — drawn as crisp vector labels, filtered/faded by zoom
   const kmPerPx=Math.cos((minLa+maxLa)/2*Math.PI/180)*40075/scale;
   const cityPts=(CITIES||[]).filter(c=>c[1]>=minLa-0.8&&c[1]<=maxLa+0.8&&c[2]>=minLo-1.0&&c[2]<=maxLo+1.0)
@@ -3140,6 +3507,7 @@ async function flythrough(layout){
   let rec,parts=[],VTRACK=null;
   try{const stream=cv.captureStream(0); VTRACK=stream.getVideoTracks()[0];   // manual capture: one frame per fixed sim step
     rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:16e6});
+    activeRec=rec;
   }catch(e){setBusy("Recorder failed");setTimeout(endBusy,2000);return;}
   rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data);};
   const done=new Promise(res=>rec.onstop=res);   // (recorder started after the warm-up below)
@@ -3228,6 +3596,7 @@ async function flythrough(layout){
   warm=false;
   const STEP=1000/30, TOTAL=DRAW+SETTLE+ZOUT+HOLD;
   function pace(){
+    if(aborted){try{if(rec.state!=="inactive")rec.stop();}catch(e){}return;}
     const nw=performance.now();
     if(nw>=nextP-1){
       simT+=STEP; frame();
@@ -3240,6 +3609,7 @@ async function flythrough(layout){
   rec.onstart=()=>{nextP=performance.now()+100;requestAnimationFrame(pace);};
   rec.start(1000);   // timeslice ensures reliable flush on Chrome/headless and mobile browsers
   await done;
+  if(aborted){endBusy();showToast("Render video dibatalkan");return;}
 // Pure-JS in-place fMP4 duration & 30fps patcher:
 // Chromium MediaRecorder outputs fragmented MP4 with mvhd.duration=0 and mdhd.duration≈0.2s,
 // causing Android Gallery / Instagram / WhatsApp Story to truncate clips to 3–6 seconds.
@@ -3328,11 +3698,15 @@ async function patchMp4DurationAndFps(blob, fps){
   }
 }
 
+  if(aborted){endBusy();showToast("Render video dibatalkan");return;}
   let outBlob=new Blob(parts,{type:mime});
   const ext=mime.indexOf("mp4")>=0?"mp4":"webm";
   if(ext==="mp4"){ setBusy("Fixing MP4 metadata…"); outBlob=await patchMp4DurationAndFps(outBlob,30); }
-  saveBlob(`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}${flyBgMode==="chroma"?"-green":""}.${ext}`,outBlob);
+  if(aborted){endBusy();showToast("Render video dibatalkan");return;}
+  const fname=`ride-${a}${a!==b?"_"+b:""}-flythrough-${layout}${flyBgMode==="chroma"?"-green":""}.${ext}`;
+  saveBlob(fname,outBlob);
   endBusy();
+  showToast(`Tersimpan: ${fname}`);
 }
 document.querySelectorAll(".flybtn").forEach(b=>b.addEventListener("click",()=>flythrough(b.dataset.layout)));
 
@@ -3361,7 +3735,7 @@ function cacheCurrent(name){try{CACHE.put({name,savedAt:Date.now(),data:DATA});}
   const when=new Date(c.savedAt).toLocaleDateString();
   btn.hidden=false; btn.innerHTML=`↻ Restore last import <span class="fmt">${esc(c.name)} · ${when}</span>`;
   btn.addEventListener("click",()=>{DATA=c.data;DATA.semanticSegments=DATA.semanticSegments||[];DATA.rawSignals=DATA.rawSignals||[];index();
-    drop.classList.add("loaded");drop.querySelector(".big").textContent="Restored "+c.name;drop.querySelector(".small").textContent="from your last session";btn.hidden=true;clr.hidden=true;});
+    drop.classList.add("loaded");drop.querySelector(".big").textContent="Restored "+c.name;drop.querySelector(".small").textContent="from your last session";btn.hidden=true;clr.hidden=true;showToast("Data terakhir dipulihkan");});
   const clr=document.createElement("button"); clr.className="export"; clr.style.marginTop="6px"; clr.textContent="✕ clear cached import";
   clr.addEventListener("click",async()=>{await CACHE.clear();btn.hidden=true;clr.hidden=true;});
   btn.after(clr);
@@ -3498,8 +3872,126 @@ function cacheCurrent(name){try{CACHE.put({name,savedAt:Date.now(),data:DATA});}
   syncUI();
 })();
 
-// ---- Strava-Style Transparent Overlay & Photo Compositor Studio ----
-let ovPhoto=null, ovOffX=0, ovOffY=0, ovDragging=false, ovDragStart=[0,0];
+// ---- v3.0 UX Helpers: Toast, Mobile Tabs, Mini Style Preview & Map Touch Lock ----
+let _toastTimer=null;
+function showToast(msg){
+  const el=$("uxToast"); if(!el)return;
+  el.textContent=msg;
+  el.classList.add("show");
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
+}
+
+let mapLockedMobile=false;
+function applyMapTouchLock(locked){
+  const btn=$("mapLockBtn"), mapEl=$("map");
+  if(!btn)return;
+  const isMob=window.innerWidth<=880;
+  if(!isMob||document.fullscreenElement){
+    btn.hidden=true;
+    if(LMAP){LMAP.dragging.enable();LMAP.scrollWheelZoom.enable();}
+    if(mapEl)mapEl.style.touchAction="";
+    return;
+  }
+  btn.hidden=false;
+  mapLockedMobile=!!locked;
+  if(mapLockedMobile){
+    if(LMAP){LMAP.dragging.disable();LMAP.scrollWheelZoom.disable();}
+    if(mapEl)mapEl.style.touchAction="pan-y";
+    btn.textContent="🔒 Geser peta";
+    btn.classList.remove("unlocked");
+  }else{
+    if(LMAP){LMAP.dragging.enable();}
+    if(mapEl)mapEl.style.touchAction="none";
+    btn.textContent="🔓 Kunci scroll";
+    btn.classList.add("unlocked");
+  }
+}
+
+function setMobileTab(tab){
+  const valid=["data","map","style","export"].includes(tab)?tab:"data";
+  document.body.dataset.activeTab=valid;
+  document.querySelectorAll("#mobileNav button[data-tab]").forEach(b=>{
+    b.setAttribute("aria-pressed",b.dataset.tab===valid?"true":"false");
+  });
+  if(window.innerWidth<=880){
+    window.scrollTo(0,0);
+    if(valid==="style"&&$("customCfg"))$("customCfg").open=true;
+    if(valid==="map"){
+      requestAnimationFrame(()=>setTimeout(()=>{
+        if(LMAP){LMAP.invalidateSize();if(DATA)drawMap(slice().pos);applyMapTouchLock(mapLockedMobile);}
+      },60));
+    }
+  }
+}
+
+function updateMiniPreview(pos){
+  const svg=$("miniRouteSvg"), info=$("miniStatsTxt"), mmInfo=$("mmInfo");
+  const kmTxt=$("sKm")?$("sKm").textContent:"—";
+  const mvTxt=$("sMove")?$("sMove").textContent:"—";
+  if(info){
+    info.textContent=(pos&&pos.length>1)?`${kmTxt} ${IMP()?"mi":"km"} · ${mvTxt}`:"Load a file to preview";
+  }
+  if(mmInfo){
+    if(pos&&pos.length>1){
+      const a=$("d1").value, b=$("d2").value;
+      mmInfo.textContent=(a===b?a:`${a.slice(5)} → ${b.slice(5)}`)+` · ${kmTxt}${IMP()?"mi":"km"}`;
+    }else mmInfo.textContent="No dates selected";
+  }
+  if(!svg)return;
+  svg.innerHTML="";
+  if(!pos||pos.length<2)return;
+  let minLa=90,maxLa=-90,minLo=180,maxLo=-180;
+  for(const p of pos){minLa=Math.min(minLa,p[2]);maxLa=Math.max(maxLa,p[2]);minLo=Math.min(minLo,p[3]);maxLo=Math.max(maxLo,p[3]);}
+  const padLa=(maxLa-minLa)*0.12||0.001, padLo=(maxLo-minLo)*0.12||0.001;
+  minLa-=padLa;maxLa+=padLa;minLo-=padLo;maxLo+=padLo;
+  const kx=Math.cos((minLa+maxLa)/2*Math.PI/180);
+  const spanX=(maxLo-minLo)*kx||1e-6, spanY=(maxLa-minLa)||1e-6;
+  const W=100,H=80,sc=Math.min(W/spanX,H/spanY);
+  const X=lo=>(W-spanX*sc)/2+(lo-minLo)*kx*sc;
+  const Y=la=>(H-spanY*sc)/2+(maxLa-la)*sc;
+  const daySet=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
+  const dayIdxMap=new Map(daySet.map((d,i)=>[d,i]));
+  const step=Math.max(1,Math.floor(pos.length/160));
+  const sw=Math.max(1.4,Math.min(4.2,2*(Number(CUSTOM.lineWidth)||1)));
+  let runCol=null,runAct=null,pts=[],html="";
+  const flush=()=>{
+    if(pts.length>1&&runCol){
+      const dash=(runAct==="onfoot"&&CUSTOM.footDashed)?` stroke-dasharray="${(sw*1.8).toFixed(1)} ${(sw*1.5).toFixed(1)}"`:"";
+      html+=`<polyline fill="none" stroke="${runCol}" stroke-width="${runAct==="onfoot"?(sw*0.85).toFixed(1):sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${dash} points="${pts.join(" ")}"/>`;
+    }
+    pts=[];
+  };
+  for(let i=step;i<pos.length;i+=step){
+    const A=pos[i-step],B=pos[i];
+    if(B[0]-A[0]>GAP||B[0]<=A[0]){flush();runCol=null;continue;}
+    let kmh=(B[4]||A[4]||0)*3.6; if(!kmh)kmh=hav(A[2],A[3],B[2],B[3])/((B[0]-A[0])/36e5);
+    const act=B[7]||A[7]||"riding";
+    const di=dayIdxMap.get((B[1]||"").slice(0,10))||0;
+    const col=routeColor(kmh,di,act);
+    if(col!==runCol||act!==runAct){flush();runCol=col;runAct=act;pts.push(`${X(A[3]).toFixed(1)},${Y(A[2]).toFixed(1)}`);}
+    pts.push(`${X(B[3]).toFixed(1)},${Y(B[2]).toFixed(1)}`);
+  }
+  flush();
+  svg.innerHTML=html;
+}
+
+// ---- Strava-Style Transparent Overlay & Photo Compositor Studio (v3.0) ----
+let ovPhoto=null, ovOffX=0, ovOffY=0, ovDragging=false, ovDragStart=[0,0,0,0];
+const ovPointers=new Map();
+let ovPinchStart=null, ovLastAnchor={W:1080,H:1920,ax:540,ay:1700};
+const ovState={
+  template:"bottom-strip",
+  aspect:"story",
+  theme:"white",
+  customColor:"",
+  scrimDir:"auto",
+  photoZoom:1,
+  photoPanX:0,
+  photoPanY:0,
+  lineWidth:1.0
+};
+
 function drawRouteVector(ctx,pos,box,opts){
   if(pos.length<2)return;
   let[minLa,maxLa,minLo,maxLo]=[90,-90,180,-180];
@@ -3514,7 +4006,6 @@ function drawRouteVector(ctx,pos,box,opts){
   const daySet=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
   const dayIdxMap=new Map(daySet.map((d,i)=>[d,i]));
   const lw=opts.lineWidth||6;
-  // Render onto an offscreen canvas first so drop-shadow applies cleanly ONCE to the whole route (no blotchy overlaps!)
   const off=document.createElement("canvas");
   off.width=ctx.canvas.width; off.height=ctx.canvas.height;
   const oc=off.getContext("2d");
@@ -3551,11 +4042,32 @@ function drawRouteVector(ctx,pos,box,opts){
   ctx.restore();
 }
 
-function renderOverlayPreview(){
+function clampOvOffset(W,H,ax,ay){
+  ovOffX=Math.max(-W*0.42,Math.min(W*0.42,ovOffX));
+  ovOffY=Math.max(-(ay-H*0.07),Math.min(H*0.95-ay,ovOffY));
+}
+
+function ovComputeDims(){
+  const asp=ovState.aspect;
+  if(ovPhoto&&asp==="orig"){
+    const maxDim=1920, r=ovPhoto.naturalWidth/ovPhoto.naturalHeight;
+    if(r>=1){const W=Math.min(maxDim,ovPhoto.naturalWidth);return[W,Math.round(W/r)];}
+    const H=Math.min(maxDim,ovPhoto.naturalHeight);return[Math.round(H*r),H];
+  }
+  return {story:[1080,1920],feed:[1080,1350],square:[1080,1080],wide:[1920,1080]}[asp]||[1080,1920];
+}
+
+function roundRectPath(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function renderOverlayPreview(forExport){
   const cv=$("ovCanvas"); if(!cv||!DATA)return;
-  const tpl=$("ovTemplate").value;
-  const asp=$("ovAspect").value;
-  const thm=$("ovTheme").value;
+  const tpl=ovState.template;
+  const thm=ovState.theme;
   const shadow=$("ovShadow").checked;
   const dots=$("ovDots").checked;
   const showAct=$("ovShowAct").checked;
@@ -3563,33 +4075,74 @@ function renderOverlayPreview(){
   const scale=(Number($("ovScale").value)||100)/100;
   const opac=(Number($("ovOpac").value)||100)/100;
   const scrim=(Number($("ovScrim").value)||0)/100;
+  const lwMul=Number($("ovLineW").value)||1.0;
   const titleOverride=($("ovTitle").value||"").trim();
+  const eyebrowOverride=($("ovEyebrow").value||"").trim();
 
   if($("ovScaleVal"))$("ovScaleVal").textContent=Math.round(scale*100);
   if($("ovOpacVal"))$("ovOpacVal").textContent=Math.round(opac*100);
   if($("ovScrimVal"))$("ovScrimVal").textContent=Math.round(scrim*100);
-  if($("ovDownload"))$("ovDownload").textContent=ovPhoto?"↓ Download Photo + Overlay (JPG)":"↓ Download Transparent PNG";
+  if($("ovLineWVal"))$("ovLineWVal").textContent=lwMul.toFixed(1);
+  if($("ovPhotoZoomVal"))$("ovPhotoZoomVal").textContent=Math.round(ovState.photoZoom*100);
+  if($("ovPhotoPanXVal"))$("ovPhotoPanXVal").textContent=Math.round(ovState.photoPanX);
+  if($("ovPhotoPanYVal"))$("ovPhotoPanYVal").textContent=Math.round(ovState.photoPanY);
+  if($("ovDownload"))$("ovDownload").textContent=ovPhoto?"↓ Save JPG":"↓ Save PNG";
+  if($("ovPickPhoto"))$("ovPickPhoto").textContent=ovPhoto?"🔄 Ganti Foto":"📷 Pilih Foto dari Galeri";
+  if($("ovStagePhotoCta"))$("ovStagePhotoCta").hidden=!!ovPhoto;
+  if($("ovClearPhoto"))$("ovClearPhoto").hidden=!ovPhoto;
+  if($("ovPhotoFrameWrap"))$("ovPhotoFrameWrap").hidden=!ovPhoto;
+  if($("ovScrimWrap"))$("ovScrimWrap").hidden=!ovPhoto;
+  const origPill=document.querySelector('#ovAspectPills [data-aspect="orig"]');
+  if(origPill)origPill.hidden=!ovPhoto;
 
-  let W=1080,H=1920;
-  if(ovPhoto){
-    const maxDim=1920, r=ovPhoto.naturalWidth/ovPhoto.naturalHeight;
-    if(r>=1){W=Math.min(maxDim,ovPhoto.naturalWidth);H=Math.round(W/r);}
-    else{H=Math.min(maxDim,ovPhoto.naturalHeight);W=Math.round(H*r);}
-  }else{
-    [W,H]={story:[1080,1920],feed:[1080,1350],square:[1080,1080],wide:[1920,1080]}[asp]||[1080,1920];
-  }
-  cv.width=W; cv.height=H;
+  const [W,H]=ovComputeDims();
+  if(cv.width!==W)cv.width=W;
+  if(cv.height!==H)cv.height=H;
   const ctx=cv.getContext("2d");
   ctx.clearRect(0,0,W,H);
 
-  // Background photo + subtle gradient scrim for readability
+  const badge=$("ovDimBadge");
+  if(badge){
+    const rLabel={orig:"Asli",story:"9:16",feed:"4:5",square:"1:1",wide:"16:9"}[ovState.aspect]||"";
+    badge.textContent=`${rLabel} · ${W}×${H} · ${ovPhoto?"JPG":"PNG"}`;
+  }
+
+  const u=Math.min(W,H);
+  const M=Math.round(u*0.055);
+  let ax=W/2, ay=H/2;
+  if(tpl==="bottom-strip"||tpl==="glass-bar"){ax=W/2; ay=H-M-u*0.015;}
+  else if(tpl==="corner-stack"){ax=M+u*0.20; ay=H-M-u*0.03;}
+  ovLastAnchor={W,H,ax,ay};
+  clampOvOffset(W,H,ax,ay);
+
+  // Background photo with cover-crop + zoom/pan framing
   if(ovPhoto){
-    ctx.drawImage(ovPhoto,0,0,W,H);
-    if(scrim>0){
-      const g=ctx.createLinearGradient(0,H*0.42,0,H);
-      g.addColorStop(0,"rgba(0,0,0,0)");
-      g.addColorStop(1,`rgba(0,0,0,${scrim})`);
-      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    const iw=ovPhoto.naturalWidth, ih=ovPhoto.naturalHeight;
+    const baseSc=Math.max(W/iw,H/ih)*ovState.photoZoom;
+    const dw=iw*baseSc, dh=ih*baseSc;
+    const maxPanX=Math.max(0,(dw-W)/2), maxPanY=Math.max(0,(dh-H)/2);
+    const dx=(W-dw)/2-(ovState.photoPanX/100)*maxPanX;
+    const dy=(H-dh)/2-(ovState.photoPanY/100)*maxPanY;
+    ctx.drawImage(ovPhoto,dx,dy,dw,dh);
+
+    // Adaptive photo scrim gradient
+    let effDir=ovState.scrimDir;
+    if(effDir==="auto"){
+      const ovCY=ay+ovOffY-(tpl==="bottom-strip"||tpl==="glass-bar"?u*0.11:tpl==="corner-stack"?u*0.30:0);
+      effDir=ovCY<H*0.38?"top":ovCY>H*0.60?"bottom":"full";
+    }
+    if(scrim>0&&effDir!=="off"){
+      if(effDir==="bottom"){
+        const g=ctx.createLinearGradient(0,H*0.38,0,H);
+        g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${scrim})`);
+        ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      }else if(effDir==="top"){
+        const g=ctx.createLinearGradient(0,0,0,H*0.62);
+        g.addColorStop(0,`rgba(0,0,0,${scrim})`);g.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      }else{
+        ctx.fillStyle=`rgba(0,0,0,${scrim*0.58})`;ctx.fillRect(0,0,W,H);
+      }
     }
   }
 
@@ -3597,139 +4150,438 @@ function renderOverlayPreview(){
   if(thm==="black"){fg="#111317";sub="rgba(17,19,23,0.72)";accent="#111317";stroke="#111317";footCol="#0284C7";shCol="rgba(255,255,255,0.6)";}
   else if(thm==="strava"){accent="#FC4C02";stroke="#FC4C02";footCol="#FFFFFF";}
   else if(thm==="custom"){const cp=cardPalette();fg=cp.fg;accent=cp.accent;stroke=CUSTOM.routeMode==="solid"?CUSTOM.solidColor:cp.accent;footCol=CUSTOM.footColor;}
+  if(ovState.customColor){accent=ovState.customColor;stroke=ovState.customColor;}
 
   const {pos:rawPos,a,b}=slice();
   const pos=applyPrivacyTrim(rawPos);
-  const kmTxt=$("sKm").textContent+(IMP()?" mi":" km");
-  const moveTxt=$("sMove").textContent;
-  const elevTxt=$("sClimb").textContent+(IMP()?" ft":" m");
-  const avgTxt=$("sAvg").textContent+(IMP()?" mph":" km/h");
+  const kmTxt=($("sKm").textContent||"—")+(IMP()?" mi":" km");
+  const moveTxt=$("sMove").textContent||"—";
+  const elevTxt=($("sClimb").textContent||"—")+(IMP()?" ft":" m");
+  const avgTxt=($("sAvg").textContent||"—")+(IMP()?" mph":" km/h");
+  const maxTxt=($("sMax").textContent||"—")+(IMP()?" mph":" km/h");
+  const twTxt=$("sTwist").textContent||"—";
+  const bendsTxt=$("sBends").textContent||"—";
+
+  // Collect chosen stats (max 4 shown cleanly)
+  let items=[];
+  if($("ovStDist").checked)items.push(["DISTANCE",kmTxt]);
+  if($("ovStTime").checked)items.push(["TIME",moveTxt]);
+  if($("ovStElev").checked)items.push(["ELEV",elevTxt]);
+  if($("ovStAvg").checked)items.push(["AVG",avgTxt]);
+  if($("ovStMax").checked)items.push(["MAX",maxTxt]);
+  if($("ovStTwist").checked&&twTxt!=="—")items.push(["TWIST",twTxt]);
+  if($("ovStBends").checked&&bendsTxt!=="—")items.push(["BENDS",bendsTxt.split(" ")[0]]);
+  if(!items.length)items=[["DISTANCE",kmTxt]];
+  items=items.slice(0,4);
+
   const cond=(w,s)=>`${w} ${Math.round(s)}px 'Saira Condensed','Archivo',sans-serif`;
   const mono=s=>`600 ${Math.round(s)}px 'IBM Plex Mono',monospace`;
   const dfmt=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
   const ovDays=[...new Set(pos.map(p=>(p[1]||"").slice(0,10)).filter(Boolean))].sort();
   const ovA=ovDays.length?ovDays[0]:a, ovB=ovDays.length?ovDays[ovDays.length-1]:b;
   const title=titleOverride||(CUSTOM.customTitle&&CUSTOM.customTitle.trim())||(ovA===ovB?dfmt(ovA):dfmt(ovA)+" — "+dfmt(ovB));
-
+  const eyebrow=(eyebrowOverride||CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase();
   const actLine=(showAct&&LAST_ACT_SUMMARY&&(LAST_ACT_SUMMARY.onfoot.km>0.05||LAST_ACT_SUMMARY.other.km>0.05))
     ? [`🏍 ${LAST_ACT_SUMMARY.riding.km.toFixed(1)} km`, LAST_ACT_SUMMARY.onfoot.km>0.05?`🥾 ${LAST_ACT_SUMMARY.onfoot.km.toFixed(2)} km`:null, LAST_ACT_SUMMARY.other.km>0.05?`🚗 ${LAST_ACT_SUMMARY.other.km.toFixed(1)} km`:null].filter(Boolean).join("  ·  ")
     : "";
 
-  // Draw overlay layer transformed by user drag & scale
-  const u=Math.min(W,H);
+  const fitText=(text,fontBase,maxW,minPx)=>{
+    let sz=Math.round(fontBase);
+    ctx.font=cond(800,sz);
+    while(sz>minPx&&ctx.measureText(text).width>maxW){sz-=2;ctx.font=cond(800,sz);}
+    return ctx.font;
+  };
+
   ctx.save();
   ctx.globalAlpha=opac;
-  ctx.translate(W/2+ovOffX, H/2+ovOffY);
-  ctx.scale(scale, scale);
-  ctx.translate(-W/2, -H/2);
-  if(shadow){ctx.shadowColor=shCol;ctx.shadowBlur=18;ctx.shadowOffsetY=2;}
-  const M=Math.round(u*0.065);
+  ctx.translate(ax+ovOffX,ay+ovOffY);
+  ctx.scale(scale,scale);
+  ctx.translate(-ax,-ay);
+  if(shadow&&tpl!=="glass-bar"){ctx.shadowColor=shCol;ctx.shadowBlur=18;ctx.shadowOffsetY=2;}
   ctx.textBaseline="top";
 
   if(tpl==="route-only"){
     const box={x:M,y:H*0.14,w:W-2*M,h:H*0.72};
-    drawRouteVector(ctx,pos,box,{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0085*(Number(CUSTOM.lineWidth)||1)),dots,shadow,shadowCol:shCol,useCustom});
+    drawRouteVector(ctx,pos,box,{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0085*lwMul),dots,shadow,shadowCol:shCol,useCustom});
     if(titleOverride){
-      ctx.textAlign="center";ctx.fillStyle=fg;ctx.font=cond(800,u*0.055);ctx.fillText(title,W/2,H*0.88);
+      ctx.textAlign="center";ctx.fillStyle=fg;fitText(title,u*0.055,W-2*M,18);ctx.fillText(title,W/2,H*0.87);
       ctx.textAlign="left";
     }
-  }else if(tpl==="bottom-strip"){
-    const routeW=Math.round(u*0.24), routeH=Math.round(u*0.24);
-    const gap=Math.round(u*0.032);
-    const textW=W-2*M-routeW-gap;
-    const baseY=H-M-u*0.22;
-    drawRouteVector(ctx,pos,{x:W-M-routeW,y:baseY-u*0.04,w:routeW,h:routeH},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0055),dots,shadow,shadowCol:shCol,useCustom});
-    ctx.fillStyle=accent;ctx.font=mono(u*0.02);ctx.fillText((CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase(),M,baseY-u*0.035);
-    ctx.fillStyle=fg;ctx.font=cond(800,u*0.048);ctx.fillText(title,M,baseY-u*0.002);
-    const items=[["DISTANCE",kmTxt],["TIME",moveTxt],["ELEV",elevTxt]];
-    const colW=textW/3;
-    const sy=baseY+u*0.072;
-    const vFont=cond(800,Math.min(u*0.047,colW*0.25));
+  }else if(tpl==="bottom-strip"||tpl==="glass-bar"){
+    const maxBlockW=Math.min(W-2*M,(W-2*M*0.35)/Math.max(1,scale));
+    const bx=W/2-maxBlockW/2;
+    const pad=tpl==="glass-bar"?Math.round(u*0.032):0;
+    const innerW=maxBlockW-pad*2;
+    const blockH=Math.round(u*(actLine?0.235:0.20))+pad*2;
+    const by=ay-blockH;
+
+    if(tpl==="glass-bar"){
+      ctx.save();
+      roundRectPath(ctx,bx,by,maxBlockW,blockH,Math.round(u*0.03));
+      ctx.fillStyle=thm==="black"?"rgba(255,255,255,0.78)":"rgba(12,15,22,0.68)";
+      ctx.shadowColor="rgba(0,0,0,0.35)";ctx.shadowBlur=22;ctx.shadowOffsetY=6;
+      ctx.fill();
+      ctx.lineWidth=Math.max(1.5,u*0.0022);
+      ctx.strokeStyle=thm==="black"?"rgba(17,19,23,0.18)":"rgba(255,255,255,0.18)";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const routeW=Math.round(Math.min(u*0.23,innerW*0.27)), routeH=Math.round(Math.min(u*0.18,blockH-pad*2));
+    const gap=Math.round(u*0.028);
+    const textW=innerW-routeW-gap;
+    drawRouteVector(ctx,pos,{x:bx+maxBlockW-pad-routeW,y:by+pad+(blockH-pad*2-routeH)/2,w:routeW,h:routeH},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0055*lwMul),dots,shadow:tpl==="bottom-strip"&&shadow,shadowCol:shCol,useCustom});
+
+    ctx.fillStyle=accent;ctx.font=mono(u*0.019);ctx.fillText(eyebrow,bx+pad,by+pad);
+    ctx.fillStyle=fg;ctx.font=fitText(title,u*0.046,textW,16);ctx.fillText(title,bx+pad,by+pad+u*0.028);
+    const colW=textW/items.length;
+    const sy=by+pad+u*0.095;
     items.forEach(([k,v],i)=>{
-      const x=M+i*colW;
-      ctx.fillStyle=sub;ctx.font=mono(u*0.0155);ctx.fillText(k,x,sy);
-      ctx.fillStyle=fg;ctx.font=vFont;ctx.fillText(v,x,sy+u*0.024);
+      const x=bx+pad+i*colW;
+      ctx.fillStyle=sub;ctx.font=mono(u*0.0145);ctx.fillText(k,x,sy);
+      ctx.fillStyle=fg;ctx.font=fitText(v,u*0.045,colW*0.92,15);ctx.fillText(v,x,sy+u*0.022);
     });
-    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.0175);ctx.fillText(actLine,M,sy+u*0.095);}
+    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.0165);ctx.fillText(actLine,bx+pad,sy+u*0.088);}
   }else if(tpl==="corner-stack"){
-    const sx=M, sy=H-M-u*0.56;
-    drawRouteVector(ctx,pos,{x:sx,y:sy-u*0.24,w:u*0.32,h:u*0.22},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0055),dots,shadow,shadowCol:shCol,useCustom});
-    const rows=[["DISTANCE",kmTxt],["MOVING TIME",moveTxt],["AVG SPEED",avgTxt],["ELEVATION",elevTxt]];
-    rows.forEach(([k,v],i)=>{
-      const y=sy+i*u*0.12;
-      ctx.fillStyle=sub;ctx.font=mono(u*0.019);ctx.fillText(k,sx,y);
-      ctx.fillStyle=fg;ctx.font=cond(800,u*0.072);ctx.fillText(v,sx,y+u*0.025);
+    const sx=M, rowH=u*0.112, stackH=items.length*rowH+u*0.30;
+    const syTop=ay-stackH;
+    drawRouteVector(ctx,pos,{x:sx,y:syTop,w:u*0.34,h:u*0.21},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(3,u*0.0058*lwMul),dots,shadow,shadowCol:shCol,useCustom});
+    const sy=syTop+u*0.23;
+    items.forEach(([k,v],i)=>{
+      const y=sy+i*rowH;
+      ctx.fillStyle=sub;ctx.font=mono(u*0.0185);ctx.fillText(k,sx,y);
+      ctx.fillStyle=fg;ctx.font=fitText(v,u*0.068,W*0.58,18);ctx.fillText(v,sx,y+u*0.023);
     });
-    ctx.fillStyle=accent;ctx.font=mono(u*0.02);ctx.fillText(title.toUpperCase(),sx,sy+4*u*0.12+u*0.01);
-    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.018);ctx.fillText(actLine,sx,sy+4*u*0.12+u*0.042);}
+    const footY=sy+items.length*rowH+u*0.005;
+    ctx.fillStyle=accent;ctx.font=mono(u*0.019);ctx.fillText(title.toUpperCase(),sx,footY);
+    if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.017);ctx.fillText(actLine,sx,footY+u*0.032);}
   }else{
-    // full-clear: header + big route silhouette + stats grid, zero solid box
+    // full-clear
     ctx.textAlign="center";
-    ctx.fillStyle=accent;ctx.font=mono(u*0.024);ctx.fillText((CUSTOM.eyebrow||"TIMELINE ROADBOOK").toUpperCase(),W/2,M);
-    ctx.fillStyle=fg;ctx.font=cond(800,u*0.072);ctx.fillText(title,W/2,M+u*0.036);
+    ctx.fillStyle=accent;ctx.font=mono(u*0.024);ctx.fillText(eyebrow,W/2,M);
+    ctx.fillStyle=fg;ctx.font=fitText(title,u*0.072,W-2*M,20);ctx.fillText(title,W/2,M+u*0.036);
     if(actLine){ctx.fillStyle=sub;ctx.font=mono(u*0.021);ctx.fillText(actLine,W/2,M+u*0.122);}
     const rTop=M+(actLine?u*0.17:u*0.14), rH=H-rTop-M-u*0.26;
-    drawRouteVector(ctx,pos,{x:M,y:rTop,w:W-2*M,h:Math.max(120,rH)},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0075*(Number(CUSTOM.lineWidth)||1)),dots,shadow,shadowCol:shCol,useCustom});
+    drawRouteVector(ctx,pos,{x:M,y:rTop,w:W-2*M,h:Math.max(120,rH)},{stroke,footColor:footCol,accent,fg,lineWidth:Math.max(4,u*0.0075*lwMul),dots,shadow,shadowCol:shCol,useCustom});
     const gridY=H-M-u*0.21;
-    const items=[["DISTANCE",kmTxt],["TIME",moveTxt],["ELEV",elevTxt]];
-    const cw=(W-2*M)/3;
+    const cw=(W-2*M)/items.length;
     items.forEach(([k,v],i)=>{
       const cx=M+cw*i+cw/2;
-      ctx.fillStyle=sub;ctx.font=mono(u*0.021);ctx.fillText(k,cx,gridY);
-      ctx.fillStyle=fg;ctx.font=cond(800,u*0.08);ctx.fillText(v,cx,gridY+u*0.03);
+      ctx.fillStyle=sub;ctx.font=mono(u*0.020);ctx.fillText(k,cx,gridY);
+      ctx.fillStyle=fg;ctx.font=fitText(v,u*0.078,cw*0.92,18);ctx.fillText(v,cx,gridY+u*0.028);
     });
-    const tw=$("sTwist").textContent;
-    if(tw&&tw!=="—"){
-      ctx.fillStyle=accent;ctx.font=mono(u*0.021);ctx.fillText(`TWISTINESS ${tw}  ·  ${$("sBends").textContent} BENDS`,W/2,gridY+u*0.135);
+    if(twTxt!=="—"){
+      ctx.fillStyle=accent;ctx.font=mono(u*0.020);ctx.fillText(`TWISTINESS ${twTxt}  ·  ${bendsTxt} BENDS`,W/2,gridY+u*0.132);
     }
     ctx.textAlign="left";
   }
   ctx.restore();
+
+  // Center snap guide (preview only, never exported!)
+  if(!forExport&&ovDragging&&Math.abs(ovOffX)<2){
+    ctx.save();
+    ctx.strokeStyle="rgba(252,76,2,0.88)";
+    ctx.lineWidth=Math.max(2,u*0.003);
+    ctx.setLineDash([12,10]);
+    ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function closeOverlayStudio(){
+  const modal=$("ovModal"); if(!modal)return;
+  modal.hidden=true;
+  document.body.classList.remove("modal-open");
+}
+
+function setOvTab(tab){
+  document.querySelectorAll('.ov-tabs button[data-ovtab]').forEach(b=>b.setAttribute("aria-selected",b.dataset.ovtab===tab?"true":"false"));
+  document.querySelectorAll('.ov-pane[data-pane]').forEach(p=>p.classList.toggle("active",p.dataset.pane===tab));
+}
+
+function syncOvSwatches(){
+  document.querySelectorAll("#ovColorSwatches .ov-sw").forEach(b=>{
+    b.classList.toggle("active",ovState.customColor&&b.dataset.col.toUpperCase()===ovState.customColor.toUpperCase());
+  });
 }
 
 (function initOverlayStudio(){
   const modal=$("ovModal"), openBtn=$("openOverlayBtn"), closeBtn=$("ovClose");
   if(!modal||!openBtn)return;
-  const open=()=>{modal.hidden=false;renderOverlayPreview();};
-  const close=()=>{modal.hidden=true;};
+  const open=()=>{
+    if(!DATA)return;
+    modal.hidden=false;
+    document.body.classList.add("modal-open");
+    renderOverlayPreview();
+  };
   openBtn.addEventListener("click",open);
-  closeBtn.addEventListener("click",close);
-  modal.addEventListener("click",e=>{if(e.target===modal)close();});
-  ["ovTemplate","ovAspect","ovTheme","ovTitle","ovShadow","ovDots","ovShowAct","ovUseCustomRoute","ovScale","ovOpac","ovScrim"].forEach(id=>{
-    const el=$(id); if(el) el.addEventListener("input",renderOverlayPreview);
-    if(el&&el.tagName==="SELECT") el.addEventListener("change",renderOverlayPreview);
-  });
+  if($("mmOvBtn"))$("mmOvBtn").addEventListener("click",open);
+  closeBtn.addEventListener("click",closeOverlayStudio);
+  modal.addEventListener("click",e=>{if(e.target===modal)closeOverlayStudio();});
+
+  // Tabs
+  document.querySelectorAll('.ov-tabs button[data-ovtab]').forEach(b=>b.addEventListener("click",()=>setOvTab(b.dataset.ovtab)));
+
+  // Photo picker buttons (fix hidden input[type=file])
+  const triggerPick=()=>{$("ovPhotoInp").click();};
+  $("ovPickPhoto").addEventListener("click",triggerPick);
+  $("ovStagePhotoCta").addEventListener("click",triggerPick);
   $("ovPhotoInp").addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0]; if(!f)return;
     const url=URL.createObjectURL(f);
     const im=new Image();
-    im.onload=()=>{ovPhoto=im;ovOffX=0;ovOffY=0;$("ovClearPhoto").hidden=false;renderOverlayPreview();URL.revokeObjectURL(url);};
+    im.onload=()=>{
+      ovPhoto=im; ovOffX=0; ovOffY=0;
+      ovState.photoZoom=1; ovState.photoPanX=0; ovState.photoPanY=0;
+      $("ovPhotoZoom").value="100"; $("ovPhotoPanX").value="0"; $("ovPhotoPanY").value="0";
+      ovState.aspect="orig";
+      document.querySelectorAll("#ovAspectPills .ov-pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.aspect==="orig"?"true":"false"));
+      renderOverlayPreview();
+      URL.revokeObjectURL(url);
+      showToast("Foto dimuat (100% lokal)");
+    };
     im.src=url;
   });
-  $("ovClearPhoto").addEventListener("click",()=>{ovPhoto=null;$("ovPhotoInp").value="";$("ovClearPhoto").hidden=true;renderOverlayPreview();});
-  $("ovResetPos").addEventListener("click",()=>{ovOffX=0;ovOffY=0;renderOverlayPreview();});
-  $("ovDownload").addEventListener("click",()=>{
-    renderOverlayPreview();
-    const cv=$("ovCanvas"), a=$("d1").value, b=$("d2").value, tpl=$("ovTemplate").value;
-    const mime=ovPhoto?"image/jpeg":"image/png", ext=ovPhoto?"jpg":"png";
-    cv.toBlob(blob=>{if(blob)saveBlob(`ride-${a}${a!==b?"_"+b:""}-${ovPhoto?"photo":"overlay"}-${tpl}.${ext}`,blob);},mime,0.94);
+  $("ovClearPhoto").addEventListener("click",()=>{
+    ovPhoto=null; $("ovPhotoInp").value="";
+    if(ovState.aspect==="orig"){
+      ovState.aspect="story";
+      document.querySelectorAll("#ovAspectPills .ov-pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.aspect==="story"?"true":"false"));
+    }
+    ovOffX=0; ovOffY=0; renderOverlayPreview();
+    showToast("Mode PNG transparan aktif");
   });
-  // Pointer drag to reposition overlay
+
+  // Aspect pills
+  document.querySelectorAll("#ovAspectPills .ov-pill").forEach(b=>b.addEventListener("click",()=>{
+    ovState.aspect=b.dataset.aspect;
+    document.querySelectorAll("#ovAspectPills .ov-pill").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    ovOffX=0; ovOffY=0;
+    renderOverlayPreview();
+  }));
+
+  // Photo framing
+  $("ovPhotoZoom").addEventListener("input",e=>{ovState.photoZoom=(Number(e.target.value)||100)/100;renderOverlayPreview();});
+  $("ovPhotoPanX").addEventListener("input",e=>{ovState.photoPanX=Number(e.target.value)||0;renderOverlayPreview();});
+  $("ovPhotoPanY").addEventListener("input",e=>{ovState.photoPanY=Number(e.target.value)||0;renderOverlayPreview();});
+  $("ovResetPhotoFrame").addEventListener("click",()=>{
+    ovState.photoZoom=1; ovState.photoPanX=0; ovState.photoPanY=0;
+    $("ovPhotoZoom").value="100"; $("ovPhotoPanX").value="0"; $("ovPhotoPanY").value="0";
+    renderOverlayPreview();
+  });
+
+  // Scrim direction pills
+  document.querySelectorAll("#ovScrimDirPills .ov-pill").forEach(b=>b.addEventListener("click",()=>{
+    ovState.scrimDir=b.dataset.scrimdir;
+    document.querySelectorAll("#ovScrimDirPills .ov-pill").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    renderOverlayPreview();
+  }));
+
+  // Templates
+  document.querySelectorAll("#ovTplGrid .ov-tpl-card").forEach(b=>b.addEventListener("click",()=>{
+    ovState.template=b.dataset.tpl;
+    document.querySelectorAll("#ovTplGrid .ov-tpl-card").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    ovOffX=0; ovOffY=0;
+    renderOverlayPreview();
+  }));
+
+  // Themes
+  document.querySelectorAll("#ovThemePills .ov-pill").forEach(b=>b.addEventListener("click",()=>{
+    ovState.theme=b.dataset.ovtheme;
+    ovState.customColor=""; syncOvSwatches();
+    document.querySelectorAll("#ovThemePills .ov-pill").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    renderOverlayPreview();
+  }));
+
+  // Color swatches
+  document.querySelectorAll("#ovColorSwatches .ov-sw").forEach(b=>b.addEventListener("click",()=>{
+    ovState.customColor=b.dataset.col;
+    $("ovRouteCol").value=b.dataset.col;
+    syncOvSwatches(); renderOverlayPreview();
+  }));
+  $("ovRouteCol").addEventListener("input",e=>{ovState.customColor=e.target.value;syncOvSwatches();renderOverlayPreview();});
+  $("ovRouteColAuto").addEventListener("click",()=>{ovState.customColor="";syncOvSwatches();renderOverlayPreview();});
+
+  // Position 1-tap presets
+  document.querySelectorAll("[data-pos]").forEach(b=>b.addEventListener("click",()=>{
+    const [W,H]=ovComputeDims(), u=Math.min(W,H), M=Math.round(u*0.055);
+    const {ax,ay}=ovLastAnchor;
+    const preset=b.dataset.pos;
+    if(preset==="bottom"){ovOffX=0;ovOffY=(H-M-u*0.015)-ay;}
+    else if(preset==="top"){ovOffX=0;ovOffY=(M+u*0.26)-ay;}
+    else if(preset==="center"){ovOffX=W/2-ax;ovOffY=H/2-ay;}
+    else if(preset==="top-left"){ovOffX=(M+u*0.20)-ax;ovOffY=(M+u*0.52)-ay;}
+    else if(preset==="bottom-left"){ovOffX=(M+u*0.20)-ax;ovOffY=(H-M-u*0.03)-ay;}
+    clampOvOffset(W,H,ax,ay);
+    renderOverlayPreview();
+  }));
+  $("ovResetPos").addEventListener("click",()=>{
+    ovOffX=0; ovOffY=0; $("ovScale").value="100"; renderOverlayPreview();
+  });
+
+  // Reactive controls
+  ["ovTitle","ovEyebrow","ovShadow","ovDots","ovShowAct","ovUseCustomRoute","ovScale","ovOpac","ovScrim","ovLineW",
+   "ovStDist","ovStTime","ovStElev","ovStAvg","ovStMax","ovStTwist","ovStBends"].forEach(id=>{
+    const el=$(id); if(el)el.addEventListener("input",()=>renderOverlayPreview());
+    if(el&&el.type==="checkbox")el.addEventListener("change",()=>renderOverlayPreview());
+  });
+
+  // Export actions
+  const exportBlob=cb=>{
+    renderOverlayPreview(true);
+    const cv=$("ovCanvas"), a=$("d1").value, b=$("d2").value;
+    const mime=ovPhoto?"image/jpeg":"image/png", ext=ovPhoto?"jpg":"png";
+    const fname=`ride-${a}${a!==b?"_"+b:""}-${ovPhoto?"photo":"overlay"}-${ovState.template}.${ext}`;
+    cv.toBlob(blob=>{if(blob)cb(blob,fname,mime);},mime,0.94);
+  };
+  $("ovDownload").addEventListener("click",()=>exportBlob((blob,fname)=>{
+    saveBlob(fname,blob); showToast(`Tersimpan: ${fname}`);
+  }));
+  $("ovShareBtn").addEventListener("click",()=>exportBlob(async(blob,fname,mime)=>{
+    const file=new File([blob],fname,{type:mime});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:"Ride Overlay"});return;}
+      catch(e){if(e.name==="AbortError")return;}
+    }
+    saveBlob(fname,blob);
+    showToast("Browser belum support Share Sheet — file di-download");
+  }));
+  $("ovCopyPng").addEventListener("click",async()=>{
+    renderOverlayPreview(true);
+    const cv=$("ovCanvas");
+    if(!navigator.clipboard||typeof ClipboardItem==="undefined"){showToast("Clipboard tidak tersedia — pakai Save");return;}
+    cv.toBlob(async blob=>{
+      if(!blob)return;
+      try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);showToast("PNG tersalin ke clipboard!");}
+      catch(e){showToast("Gagal copy PNG — gunakan Save PNG");}
+    },"image/png");
+  });
+
+  // Pointer drag (1 finger) + Pinch-to-scale (2 fingers) on #ovCanvas
   const cv=$("ovCanvas");
-  cv.addEventListener("pointerdown",e=>{ovDragging=true;ovDragStart=[e.clientX,e.clientY,ovOffX,ovOffY];cv.setPointerCapture(e.pointerId);});
+  const dist2=(p1,p2)=>Math.hypot(p2.x-p1.x,p2.y-p1.y);
+  cv.addEventListener("pointerdown",e=>{
+    cv.setPointerCapture(e.pointerId);
+    ovPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ovPointers.size===1){
+      ovDragging=true;
+      ovDragStart=[e.clientX,e.clientY,ovOffX,ovOffY];
+      ovPinchStart=null;
+    }else if(ovPointers.size===2){
+      ovDragging=false;
+      const pts=[...ovPointers.values()];
+      ovPinchStart={dist:Math.max(10,dist2(pts[0],pts[1])),scale:Number($("ovScale").value)||100};
+    }
+  });
   cv.addEventListener("pointermove",e=>{
+    if(!ovPointers.has(e.pointerId))return;
+    ovPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ovPointers.size===2&&ovPinchStart){
+      const pts=[...ovPointers.values()];
+      const ratio=dist2(pts[0],pts[1])/ovPinchStart.dist;
+      const ns=Math.max(40,Math.min(140,Math.round((ovPinchStart.scale*ratio)/5)*5));
+      $("ovScale").value=String(ns);
+      renderOverlayPreview();
+      return;
+    }
     if(!ovDragging)return;
     const rect=cv.getBoundingClientRect(), sx=cv.width/(rect.width||1), sy=cv.height/(rect.height||1);
     ovOffX=ovDragStart[2]+(e.clientX-ovDragStart[0])*sx;
     ovOffY=ovDragStart[3]+(e.clientY-ovDragStart[1])*sy;
+    const {W,H,ax,ay}=ovLastAnchor;
+    if(Math.abs(ovOffX)<W*0.028)ovOffX=0;
+    clampOvOffset(W,H,ax,ay);
     renderOverlayPreview();
   });
-  const endDrag=()=>{ovDragging=false;};
-  cv.addEventListener("pointerup",endDrag); cv.addEventListener("pointercancel",endDrag);
+  const endPtr=e=>{
+    ovPointers.delete(e.pointerId);
+    if(ovPointers.size===0){ovDragging=false;ovPinchStart=null;renderOverlayPreview();}
+    else if(ovPointers.size===1){
+      const rem=[...ovPointers.values()][0];
+      ovDragging=true;ovPinchStart=null;ovDragStart=[rem.x,rem.y,ovOffX,ovOffY];
+    }
+  };
+  cv.addEventListener("pointerup",endPtr);
+  cv.addEventListener("pointercancel",endPtr);
 })();
+
+// ---- Ride Card Live Preview Modal ----
+let cpLayout="vertical";
+function closeCardPreview(){
+  const m=$("cardPrevModal"); if(!m)return;
+  m.hidden=true;
+  if($("ovModal").hidden)document.body.classList.remove("modal-open");
+}
+async function renderCardPreviewModal(layout){
+  if(!DATA)return;
+  cpLayout=layout||cpLayout||"vertical";
+  document.querySelectorAll("[data-cplayout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cplayout===cpLayout?"true":"false"));
+  const st=$("cpStatus"), cv=$("cpCanvas");
+  st.hidden=false; st.textContent="Rendering preview…";
+  try{
+    const {pos,a,b}=slice();
+    const days=new Set(); for(const p of pos){const d=(p[1]||"").slice(0,10);if(d)days.add(d);}
+    const nDays=days.size||1;
+    let dayWx=null;
+    if(CUSTOM.showWeather&&a!==b&&nDays>1){try{dayWx=await getDailyWx(pos,a,b);}catch(e){}}
+    const [W,H]={vertical:[1080,1920],square:[1080,1080],horizontal:[1920,1080]}[cpLayout];
+    cv.width=W; cv.height=H;
+    const ctx=cv.getContext("2d");
+    await renderCard(ctx,cpLayout,W,H,pos,{track:true,nDays,dayWx});
+    st.hidden=true;
+  }catch(e){st.textContent="Preview failed: "+e.message;}
+}
+(function initCardPreviewModal(){
+  const m=$("cardPrevModal"), openBtn=$("previewCardBtn");
+  if(!m||!openBtn)return;
+  openBtn.addEventListener("click",()=>{
+    if(!DATA)return;
+    m.hidden=false;
+    document.body.classList.add("modal-open");
+    renderCardPreviewModal(cpLayout);
+  });
+  $("cpClose").addEventListener("click",closeCardPreview);
+  m.addEventListener("click",e=>{if(e.target===m)closeCardPreview();});
+  document.querySelectorAll("[data-cplayout]").forEach(b=>b.addEventListener("click",()=>renderCardPreviewModal(b.dataset.cplayout)));
+  const cpExport=asShare=>{
+    const cv=$("cpCanvas"), a=$("d1").value, b=$("d2").value;
+    const fname=`ride-${a}${a!==b?"_"+b:""}-${cpLayout}.png`;
+    cv.toBlob(async blob=>{
+      if(!blob)return;
+      if(asShare){
+        const file=new File([blob],fname,{type:"image/png"});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          try{await navigator.share({files:[file],title:"Ride card"});return;}
+          catch(e){if(e.name==="AbortError")return;}
+        }
+      }
+      saveBlob(fname,blob);
+      showToast(`Tersimpan: ${fname}`);
+    },"image/png");
+  };
+  $("cpDownload").addEventListener("click",()=>cpExport(false));
+  $("cpShare").addEventListener("click",()=>cpExport(true));
+})();
+
+// Global Escape handler & mobile nav listeners
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if($("ovModal")&&!$("ovModal").hidden)closeOverlayStudio();
+    if($("cardPrevModal")&&!$("cardPrevModal").hidden)closeCardPreview();
+  }
+});
+document.querySelectorAll("#mobileNav button[data-tab]").forEach(b=>b.addEventListener("click",()=>setMobileTab(b.dataset.tab)));
+if($("miniGoMap"))$("miniGoMap").addEventListener("click",()=>setMobileTab("map"));
+if($("mmAllBtn"))$("mmAllBtn").addEventListener("click",()=>{const allBtn=document.querySelector('.chip[data-r="all"]');if(allBtn)allBtn.click();});
+if($("mapLockBtn"))$("mapLockBtn").addEventListener("click",()=>applyMapTouchLock(!mapLockedMobile));
+window.addEventListener("resize",()=>{
+  if(LMAP)LMAP.invalidateSize();
+  applyMapTouchLock(window.innerWidth<=880?mapLockedMobile:false);
+});
 
 applyTheme(curTheme());
 setUnits(UNIT);
+setMobileTab("data");
 $("mapToggle").click(); // map view is the default; falls back to abstract if tiles unreachable
 </script>
 </body>
